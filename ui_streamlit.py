@@ -241,25 +241,20 @@ def team_rest_days(league_hist: pd.DataFrame, team: str, match_date_str: str) ->
     return days, days <= 1
 
 
-def h2h_summary_and_df(
-    source_hist: pd.DataFrame, home: str, away: str, limit: int = 10
+def venue_last_matches_summary(
+    source_hist: pd.DataFrame, home: str, limit: int = 5
 ) -> tuple[dict[str, object], pd.DataFrame]:
     empty_stats: dict[str, object] = {
         "games": 0,
         "avg_total": None,
         "home_gf_avg": None,
         "away_gf_avg": None,
-        "home_goals_sum": 0,
-        "away_goals_sum": 0,
         "goals_seq": "",
     }
-    if source_hist.empty or not home or not away:
+    if source_hist.empty or not home:
         return empty_stats, pd.DataFrame()
-    hn, an = _norm_team(home), _norm_team(away)
-    mask = ((source_hist["home_norm"] == hn) & (source_hist["away_norm"] == an)) | (
-        (source_hist["home_norm"] == an) & (source_hist["away_norm"] == hn)
-    )
-    sub = source_hist.loc[mask].dropna(subset=["home_goals_num", "away_goals_num"]).tail(limit)
+    hn = _norm_team(home)
+    sub = source_hist[source_hist["home_norm"] == hn].dropna(subset=["home_goals_num", "away_goals_num"]).tail(limit)
     if sub.empty:
         return empty_stats, pd.DataFrame()
 
@@ -273,13 +268,9 @@ def h2h_summary_and_df(
         ag = float(r["away_goals_num"])
         tot = hg + ag
         totals.append(tot)
+        h_goals.append(hg)
+        a_goals.append(ag)
         seq_items.append(f"{int(hg)}:{int(ag)} ({int(tot)})")
-        if r["home_norm"] == hn:
-            h_goals.append(hg)
-            a_goals.append(ag)
-        else:
-            h_goals.append(ag)
-            a_goals.append(hg)
 
     n = len(totals)
     stats: dict[str, object] = {
@@ -287,8 +278,6 @@ def h2h_summary_and_df(
         "avg_total": sum(totals) / n,
         "home_gf_avg": sum(h_goals) / n,
         "away_gf_avg": sum(a_goals) / n,
-        "home_goals_sum": int(sum(h_goals)),
-        "away_goals_sum": int(sum(a_goals)),
         "goals_seq": "  •  ".join(reversed(seq_items)),
     }
 
@@ -359,7 +348,7 @@ def _fmt_l10(stats: tuple[float | None, float | None, float | None, int]) -> tup
 
 def main() -> None:
     st.set_page_config(page_title="Hockey-Goals", layout="wide")
-    st.title("Hockey-Goals — L10 w lidze, H2H i EV%")
+    st.title("Hockey-Goals — L10 w lidze, gospodarz i EV%")
 
     registry = load_registry()
     hist = load_history()
@@ -439,7 +428,7 @@ def main() -> None:
             away_team = teams_pool[1] if len(teams_pool) > 1 else home_team
             match_date = datetime.today().strftime("%Y-%m-%d")
 
-        st.caption(f"Liga: {selected_league}  •  Data: {match_date}  •  Średnie liczone wyłącznie z meczów tej ligi")
+        st.caption(f"Liga: {selected_league}  •  Data: {match_date}  •  Średnie liczone z ostatnich 10 meczów w lidze")
 
         h_l10 = league_last_n_stats(league_hist, home_team, last_n=10)
         a_l10 = league_last_n_stats(league_hist, away_team, last_n=10)
@@ -450,30 +439,30 @@ def main() -> None:
         al_val, al_sub = _fmt_l10(a_l10)
 
         m1, m2 = st.columns(2)
-        m1.metric(f"{home_team} — L10 w lidze", hl_val, hl_sub)
-        m2.metric(f"{away_team} — L10 w lidze", al_val, al_sub)
+        m1.metric(f"{home_team} — śr. L10", hl_val, hl_sub)
+        m2.metric(f"{away_team} — śr. L10", al_val, al_sub)
 
         r1, r2 = st.columns(2)
         r1.metric(f"Odpoczynek {home_team}", f"{h_rest} d" if h_rest is not None else "—", "Back-to-back" if h_b2b else "OK")
         r2.metric(f"Odpoczynek {away_team}", f"{a_rest} d" if a_rest is not None else "—", "Back-to-back" if a_b2b else "OK")
 
         st.divider()
-        st.subheader("Head-to-head — bramki w ostatnich meczach")
-        h2h_scope = "liga"
-        h2h_stats, h2h_df = h2h_summary_and_df(league_hist, home_team, away_team, limit=10)
-        if int(h2h_stats["games"] or 0) == 0 and not hist.empty:
-            h2h_stats, h2h_df = h2h_summary_and_df(hist, home_team, away_team, limit=10)
-            h2h_scope = "wszystkie pliki (2022–2026)"
+        st.subheader(f"Ostatnie 5 meczów u gospodarza ({home_team})")
+        venue_scope = "liga"
+        v_stats, v_df = venue_last_matches_summary(league_hist, home_team, limit=5)
+        if int(v_stats["games"] or 0) == 0 and not hist.empty:
+            v_stats, v_df = venue_last_matches_summary(hist, home_team, limit=5)
+            venue_scope = "wszystkie pliki (2022–2026)"
 
-        if int(h2h_stats["games"] or 0) == 0:
-            st.caption("Brak meczów H2H dla tej pary w załadowanych plikach (2022–2026).")
+        if int(v_stats["games"] or 0) == 0:
+            st.caption("Brak domowych meczów tego gospodarza w załadowanych plikach (2022–2026).")
         else:
-            st.caption(f"Źródło H2H: {h2h_scope}  •  Ostatnie wyniki (suma): {h2h_stats['goals_seq']}")
-            h1, h2, h3 = st.columns(3)
-            h1.metric("Śr. bramek H2H", f"{float(h2h_stats['avg_total']):.2f}", f"mecze: {h2h_stats['games']}")
-            h2.metric(f"{home_team} w H2H", f"{float(h2h_stats['home_gf_avg']):.2f}", f"suma: {h2h_stats['home_goals_sum']}")
-            h3.metric(f"{away_team} w H2H", f"{float(h2h_stats['away_gf_avg']):.2f}", f"suma: {h2h_stats['away_goals_sum']}")
-            st.dataframe(h2h_df, use_container_width=True, hide_index=True)
+            st.caption(f"Źródło: {venue_scope}  •  Ostatnie wyniki (suma): {v_stats['goals_seq']}")
+            v1, v2, v3 = st.columns(3)
+            v1.metric("Śr. bramek w domu", f"{float(v_stats['avg_total']):.2f}", f"mecze: {v_stats['games']}")
+            v2.metric("Śr. gospodarza", f"{float(v_stats['home_gf_avg']):.2f}", "GF w domu")
+            v3.metric("Śr. rywali", f"{float(v_stats['away_gf_avg']):.2f}", "GA w domu")
+            st.dataframe(v_df, use_container_width=True, hide_index=True)
 
         st.divider()
         st.subheader("Kalkulator linii i EV%")
