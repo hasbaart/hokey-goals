@@ -52,6 +52,14 @@ NHL_ABBREV_MAP: dict[str, str] = {
     "WPG": "Winnipeg Jets",
 }
 
+TEAM_DISPLAY_ALIASES: dict[str, str] = {
+    "tampa bay": "Tampa Bay Lightning",
+    "st. louis": "St. Louis Blues",
+    "st louis": "St. Louis Blues",
+    "columbus": "Columbus Blue Jackets",
+    "montreal": "Montreal Canadiens",
+}
+
 LEAGUE_ALIASES: dict[str, str] = {
     "czechy 1": "Czechy 1",
     "extraliga": "Czechy 1",
@@ -103,12 +111,22 @@ def _norm_league(name: str) -> str:
     return LEAGUE_ALIASES.get(raw, str(name or "").strip())
 
 
-def _norm_team(name: str) -> str:
-    raw = str(name or "").strip()
+def display_team_name(name: str) -> str:
+    raw = " ".join(str(name or "").strip().split())
+    if not raw:
+        return ""
     upper = raw.upper()
     if upper in NHL_ABBREV_MAP:
-        raw = NHL_ABBREV_MAP[upper]
-    cleaned = _strip_accents(raw.lower())
+        return NHL_ABBREV_MAP[upper]
+    key = _strip_accents(raw.lower())
+    if key in TEAM_DISPLAY_ALIASES:
+        return TEAM_DISPLAY_ALIASES[key]
+    return raw
+
+
+def _norm_team(name: str) -> str:
+    full = display_team_name(name)
+    cleaned = _strip_accents(full.lower())
     return " ".join(cleaned.split())
 
 
@@ -153,6 +171,8 @@ def load_history(years: tuple[int, ...] = (2022, 2023, 2024, 2025, 2026)) -> pd.
     df["home_goals_num"] = pd.to_numeric(df["home_goals"], errors="coerce")
     df["away_goals_num"] = pd.to_numeric(df["away_goals"], errors="coerce")
     df["league_canon"] = df["league"].map(_norm_league)
+    df["home_display"] = df["home_team"].map(display_team_name)
+    df["away_display"] = df["away_team"].map(display_team_name)
     df["home_norm"] = df["home_team"].map(_norm_team)
     df["away_norm"] = df["away_team"].map(_norm_team)
     return df.dropna(subset=["date_dt"]).sort_values("date_dt")
@@ -222,33 +242,38 @@ def team_rest_days(league_hist: pd.DataFrame, team: str, match_date_str: str) ->
 
 
 def h2h_summary_and_df(
-    league_hist: pd.DataFrame, home: str, away: str, limit: int = 10
-) -> tuple[dict[str, float | int | None], pd.DataFrame]:
-    empty_stats: dict[str, float | int | None] = {
+    source_hist: pd.DataFrame, home: str, away: str, limit: int = 10
+) -> tuple[dict[str, object], pd.DataFrame]:
+    empty_stats: dict[str, object] = {
         "games": 0,
         "avg_total": None,
         "home_gf_avg": None,
         "away_gf_avg": None,
-        "home_goals_sum": 0.0,
-        "away_goals_sum": 0.0,
+        "home_goals_sum": 0,
+        "away_goals_sum": 0,
+        "goals_seq": "",
     }
-    if league_hist.empty or not home or not away:
+    if source_hist.empty or not home or not away:
         return empty_stats, pd.DataFrame()
     hn, an = _norm_team(home), _norm_team(away)
-    mask = ((league_hist["home_norm"] == hn) & (league_hist["away_norm"] == an)) | (
-        (league_hist["home_norm"] == an) & (league_hist["away_norm"] == hn)
+    mask = ((source_hist["home_norm"] == hn) & (source_hist["away_norm"] == an)) | (
+        (source_hist["home_norm"] == an) & (source_hist["away_norm"] == hn)
     )
-    sub = league_hist.loc[mask].dropna(subset=["home_goals_num", "away_goals_num"]).tail(limit)
+    sub = source_hist.loc[mask].dropna(subset=["home_goals_num", "away_goals_num"]).tail(limit)
     if sub.empty:
         return empty_stats, pd.DataFrame()
 
     totals: list[float] = []
     h_goals: list[float] = []
     a_goals: list[float] = []
+    seq_items: list[str] = []
+
     for _, r in sub.iterrows():
         hg = float(r["home_goals_num"])
         ag = float(r["away_goals_num"])
-        totals.append(hg + ag)
+        tot = hg + ag
+        totals.append(tot)
+        seq_items.append(f"{int(hg)}:{int(ag)} ({int(tot)})")
         if r["home_norm"] == hn:
             h_goals.append(hg)
             a_goals.append(ag)
@@ -257,17 +282,26 @@ def h2h_summary_and_df(
             a_goals.append(hg)
 
     n = len(totals)
-    stats: dict[str, float | int | None] = {
+    stats: dict[str, object] = {
         "games": n,
         "avg_total": sum(totals) / n,
         "home_gf_avg": sum(h_goals) / n,
         "away_gf_avg": sum(a_goals) / n,
-        "home_goals_sum": sum(h_goals),
-        "away_goals_sum": sum(a_goals),
+        "home_goals_sum": int(sum(h_goals)),
+        "away_goals_sum": int(sum(a_goals)),
+        "goals_seq": "  •  ".join(reversed(seq_items)),
     }
-    cols = ["date", "league", "home_team", "away_team", "home_goals", "away_goals", "game_state"]
-    available = [c for c in cols if c in sub.columns]
-    return stats, sub[available].iloc[::-1]
+
+    view = pd.DataFrame(
+        {
+            "date": sub["date"],
+            "home_team": sub["home_display"] if "home_display" in sub.columns else sub["home_team"].map(display_team_name),
+            "away_team": sub["away_display"] if "away_display" in sub.columns else sub["away_team"].map(display_team_name),
+            "wynik": [f"{int(hg)}:{int(ag)}" for hg, ag in zip(sub["home_goals_num"], sub["away_goals_num"])],
+            "suma": (sub["home_goals_num"] + sub["away_goals_num"]).astype(int),
+        }
+    ).iloc[::-1]
+    return stats, view
 
 
 def poisson_over_prob(lam: float, line: float) -> float:
@@ -354,7 +388,10 @@ def main() -> None:
             if not daily.empty and "league_canon" in daily.columns
             else pd.DataFrame()
         )
-        today_pairs = [f"{r['home_team']} vs {r['away_team']}" for _, r in daily_filtered.iterrows()]
+        today_pairs = [
+            f"{display_team_name(r['home_team'])} vs {display_team_name(r['away_team'])}"
+            for _, r in daily_filtered.iterrows()
+        ]
         st.text_area("Lista na dziś", value="\n".join(today_pairs[:20]), height=160)
 
     league_hist = (
@@ -366,8 +403,8 @@ def main() -> None:
     match_choices: dict[str, tuple[str, str, str]] = {}
     if not daily_filtered.empty:
         for idx, r in daily_filtered.iterrows():
-            h = str(r.get("home_team", "")).strip()
-            a = str(r.get("away_team", "")).strip()
+            h = display_team_name(r.get("home_team", ""))
+            a = display_team_name(r.get("away_team", ""))
             d = str(r.get("date", "")).strip() or datetime.today().strftime("%Y-%m-%d")
             st_txt = str(r.get("game_state", "")).strip()
             if h and a:
@@ -393,8 +430,8 @@ def main() -> None:
             teams_pool = sorted(
                 list(
                     dict.fromkeys(
-                        (league_hist["home_team"].dropna().astype(str).tolist() if not league_hist.empty else [])
-                        + (league_hist["away_team"].dropna().astype(str).tolist() if not league_hist.empty else [])
+                        (league_hist["home_display"].dropna().astype(str).tolist() if not league_hist.empty else [])
+                        + (league_hist["away_display"].dropna().astype(str).tolist() if not league_hist.empty else [])
                     )
                 )
             )
@@ -421,15 +458,21 @@ def main() -> None:
         r2.metric(f"Odpoczynek {away_team}", f"{a_rest} d" if a_rest is not None else "—", "Back-to-back" if a_b2b else "OK")
 
         st.divider()
-        st.subheader("Head-to-head (bramki w lidze)")
+        st.subheader("Head-to-head — bramki w ostatnich meczach")
+        h2h_scope = "liga"
         h2h_stats, h2h_df = h2h_summary_and_df(league_hist, home_team, away_team, limit=10)
+        if int(h2h_stats["games"] or 0) == 0 and not hist.empty:
+            h2h_stats, h2h_df = h2h_summary_and_df(hist, home_team, away_team, limit=10)
+            h2h_scope = "wszystkie pliki (2022–2026)"
+
         if int(h2h_stats["games"] or 0) == 0:
-            st.caption("Brak meczów H2H dla tej pary w wybranej lidze (2022–2026).")
+            st.caption("Brak meczów H2H dla tej pary w załadowanych plikach (2022–2026).")
         else:
+            st.caption(f"Źródło H2H: {h2h_scope}  •  Ostatnie wyniki (suma): {h2h_stats['goals_seq']}")
             h1, h2, h3 = st.columns(3)
             h1.metric("Śr. bramek H2H", f"{float(h2h_stats['avg_total']):.2f}", f"mecze: {h2h_stats['games']}")
-            h2.metric(f"{home_team} w H2H", f"{float(h2h_stats['home_gf_avg']):.2f}", f"suma: {int(h2h_stats['home_goals_sum'])}")
-            h3.metric(f"{away_team} w H2H", f"{float(h2h_stats['away_gf_avg']):.2f}", f"suma: {int(h2h_stats['away_goals_sum'])}")
+            h2.metric(f"{home_team} w H2H", f"{float(h2h_stats['home_gf_avg']):.2f}", f"suma: {h2h_stats['home_goals_sum']}")
+            h3.metric(f"{away_team} w H2H", f"{float(h2h_stats['away_gf_avg']):.2f}", f"suma: {h2h_stats['away_goals_sum']}")
             st.dataframe(h2h_df, use_container_width=True, hide_index=True)
 
         st.divider()
