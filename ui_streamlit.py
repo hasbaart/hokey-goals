@@ -101,17 +101,9 @@ def load_daily() -> pd.DataFrame:
     return pd.read_csv(DAILY_PATH, low_memory=False)
 
 
-def team_goal_stats(hist: pd.DataFrame, team: str, n: int = 10) -> tuple[float | None, float | None, int]:
-    if hist.empty or not team:
-        return None, None, 0
-    tn = _norm_team(team)
-    sub = (
-        hist[(hist["home_norm"] == tn) | (hist["away_norm"] == tn)]
-        .dropna(subset=["home_goals_num", "away_goals_num"])
-        .tail(n)
-    )
+def _calc_gf_ga_total(sub: pd.DataFrame, tn: str) -> tuple[float | None, float | None, float | None, int]:
     if sub.empty:
-        return None, None, 0
+        return None, None, None, 0
     gf: list[float] = []
     ga: list[float] = []
     for _, row in sub.iterrows():
@@ -121,7 +113,36 @@ def team_goal_stats(hist: pd.DataFrame, team: str, n: int = 10) -> tuple[float |
         else:
             gf.append(float(row["away_goals_num"]))
             ga.append(float(row["home_goals_num"]))
-    return sum(gf) / len(gf), sum(ga) / len(ga), len(gf)
+    n = len(gf)
+    avg_gf = sum(gf) / n
+    avg_ga = sum(ga) / n
+    avg_tot = sum(g + a for g, a in zip(gf, ga)) / n
+    return avg_gf, avg_ga, avg_tot, n
+
+
+def team_goal_summary(
+    hist: pd.DataFrame, team: str, current_year: int = 2026, last_n: int = 10
+) -> dict[str, tuple[float | None, float | None, float | None, int]]:
+    tn = _norm_team(team)
+    empty = (None, None, None, 0)
+    if hist.empty or not team:
+        return {"season": empty, "last_n": empty}
+
+    valid = hist[(hist["home_norm"] == tn) | (hist["away_norm"] == tn)].dropna(
+        subset=["home_goals_num", "away_goals_num"]
+    )
+    if valid.empty:
+        return {"season": empty, "last_n": empty}
+
+    season_sub = valid[valid["season_year"] == current_year] if "season_year" in valid.columns else valid
+    if season_sub.empty:
+        season_sub = valid
+
+    last_sub = valid.tail(last_n)
+    return {
+        "season": _calc_gf_ga_total(season_sub, tn),
+        "last_n": _calc_gf_ga_total(last_sub, tn),
+    }
 
 
 def team_rest_days(hist: pd.DataFrame, team: str, match_date_str: str) -> tuple[int | None, bool]:
@@ -198,9 +219,16 @@ def append_coupon_log(coupon_rows: list[dict[str, object]], ako: float, stake: f
             )
 
 
+def _fmt_avg(stats: tuple[float | None, float | None, float | None, int]) -> tuple[str, str]:
+    gf, ga, tot, n = stats
+    if gf is None or ga is None or tot is None:
+        return "—", "brak historii"
+    return f"{tot:.2f}", f"strzelone {gf:.2f} / stracone {ga:.2f} (n={n})"
+
+
 def main() -> None:
     st.set_page_config(page_title="Hockey-Goals", layout="wide")
-    st.title("Hockey-Goals — GF/GA, B2B i EV%")
+    st.title("Hockey-Goals — średnie bramek i EV%")
 
     registry = load_registry()
     hist = load_history()
@@ -216,8 +244,6 @@ def main() -> None:
     with st.sidebar:
         st.header("Liga i filtry")
         selected_league = st.selectbox("Liga", league_options)
-        window_n = st.slider("Okno GF/GA (ostatnie N meczów)", min_value=5, max_value=25, value=10)
-
         daily_filtered = daily[daily["league"].astype(str) == selected_league] if not daily.empty else pd.DataFrame()
         today_pairs = [f"{r['home_team']} vs {r['away_team']}" for _, r in daily_filtered.iterrows()]
         st.text_area("Lista na dziś", value="\n".join(today_pairs[:20]), height=160)
@@ -226,78 +252,68 @@ def main() -> None:
     if league_hist.empty:
         league_hist = hist
 
-    teams_pool = sorted(
-        list(
-            dict.fromkeys(
-                (daily_filtered["home_team"].dropna().astype(str).tolist() if not daily_filtered.empty else [])
-                + (daily_filtered["away_team"].dropna().astype(str).tolist() if not daily_filtered.empty else [])
-                + (league_hist["home_team"].dropna().astype(str).tolist() if not league_hist.empty else [])
-                + (league_hist["away_team"].dropna().astype(str).tolist() if not league_hist.empty else [])
-            )
-        )
-    )
+    match_choices: dict[str, tuple[str, str, str]] = {}
+    if not daily_filtered.empty:
+        for idx, r in daily_filtered.iterrows():
+            h = str(r.get("home_team", "")).strip()
+            a = str(r.get("away_team", "")).strip()
+            d = str(r.get("date", "")).strip() or datetime.today().strftime("%Y-%m-%d")
+            st_txt = str(r.get("game_state", "")).strip()
+            if h and a:
+                label = f"{d} | {h} vs {a}" + (f" ({st_txt})" if st_txt else "")
+                match_choices[f"{label} #{idx}"] = (h, a, d)
 
     col_left, col_right = st.columns([2, 1])
 
     with col_left:
-        st.subheader("Mecz dnia — bramki i odpoczynek")
+        st.subheader("Mecz dnia")
 
-        match_choices: dict[str, tuple[str, str, str]] = {}
-        if not daily_filtered.empty:
-            for idx, r in daily_filtered.iterrows():
-                h = str(r.get("home_team", "")).strip()
-                a = str(r.get("away_team", "")).strip()
-                d = str(r.get("date", "")).strip() or datetime.today().strftime("%Y-%m-%d")
-                st_txt = str(r.get("game_state", "")).strip()
-                if h and a:
-                    label = f"{d} | {h} vs {a}" + (f" ({st_txt})" if st_txt else "")
-                    match_choices[f"{label} #{idx}"] = (h, a, d)
+        if match_choices:
+            match_labels = list(match_choices.keys())
+            picked_label = st.selectbox(
+                "Dzisiejsze mecze (z pliku)",
+                match_labels,
+                index=0,
+                format_func=lambda x: x.split(" #")[0],
+            )
+            home_team, away_team, match_date = match_choices[picked_label]
+        else:
+            st.warning("Brak dzisiejszych meczów w pliku dla wybranej ligi.")
+            teams_pool = sorted(
+                list(
+                    dict.fromkeys(
+                        (league_hist["home_team"].dropna().astype(str).tolist() if not league_hist.empty else [])
+                        + (league_hist["away_team"].dropna().astype(str).tolist() if not league_hist.empty else [])
+                    )
+                )
+            )
+            home_team = teams_pool[0] if teams_pool else "Home"
+            away_team = teams_pool[1] if len(teams_pool) > 1 else home_team
+            match_date = datetime.today().strftime("%Y-%m-%d")
 
-        match_labels = ["— Ręczny wybór —"] + list(match_choices.keys())
-        picked_label = st.selectbox(
-            "Dzisiejsze mecze (z pliku)",
-            match_labels,
-            index=1 if len(match_labels) > 1 else 0,
-            format_func=lambda x: x.split(" #")[0],
-            help=f"Załadowano dla ligi {selected_league}: {len(match_choices)}",
-        )
+        st.caption(f"Data meczu: {match_date}  •  GF = strzelone, GA = stracone, suma = łączna średnia bramek w meczu")
 
-        default_home = teams_pool[0] if teams_pool else "Home"
-        default_away = teams_pool[1] if len(teams_pool) > 1 else default_home
-        default_date = datetime.today().strftime("%Y-%m-%d")
-
-        if picked_label != "— Ręczny wybór —" and picked_label in match_choices:
-            h_pick, a_pick, d_pick = match_choices[picked_label]
-            default_home = h_pick
-            default_away = a_pick
-            default_date = d_pick
-
-        home_options = list(dict.fromkeys(([default_home] if default_home else []) + teams_pool)) or ["Home"]
-        away_options = list(dict.fromkeys(([default_away] if default_away else []) + teams_pool)) or ["Away"]
-
-        c1, c2, c3 = st.columns([2, 2, 1.2])
-        home_team = c1.selectbox("Gospodarze", home_options, index=0)
-        away_team = c2.selectbox("Goście", away_options, index=0)
-        match_date = c3.text_input("Data", value=default_date)
-
-        h_gf, h_ga, h_n = team_goal_stats(league_hist, home_team, n=window_n)
-        a_gf, a_ga, a_n = team_goal_stats(league_hist, away_team, n=window_n)
+        h_sum = team_goal_summary(league_hist, home_team, current_year=2026, last_n=10)
+        a_sum = team_goal_summary(league_hist, away_team, current_year=2026, last_n=10)
         h_rest, h_b2b = team_rest_days(league_hist, home_team, match_date)
         a_rest, a_b2b = team_rest_days(league_hist, away_team, match_date)
 
-        m1, m2, m3, m4 = st.columns(4)
-        m1.metric(
-            "GF/GA gospodarze",
-            f"{h_gf:.2f} / {h_ga:.2f}" if h_gf is not None and h_ga is not None else "—",
-            f"n={h_n}",
-        )
-        m2.metric(
-            "GF/GA goście",
-            f"{a_gf:.2f} / {a_ga:.2f}" if a_gf is not None and a_ga is not None else "—",
-            f"n={a_n}",
-        )
-        m3.metric("Odpoczynek dom", f"{h_rest} d" if h_rest is not None else "—", "B2B" if h_b2b else "OK")
-        m4.metric("Odpoczynek goście", f"{a_rest} d" if a_rest is not None else "—", "B2B" if a_b2b else "OK")
+        hs_val, hs_sub = _fmt_avg(h_sum["season"])
+        hl_val, hl_sub = _fmt_avg(h_sum["last_n"])
+        as_val, as_sub = _fmt_avg(a_sum["season"])
+        al_val, al_sub = _fmt_avg(a_sum["last_n"])
+
+        m1, m2 = st.columns(2)
+        m1.metric(f"{home_team} — średnia sezon", hs_val, hs_sub)
+        m2.metric(f"{home_team} — ostatnie 10", hl_val, hl_sub)
+
+        m3, m4 = st.columns(2)
+        m3.metric(f"{away_team} — średnia sezon", as_val, as_sub)
+        m4.metric(f"{away_team} — ostatnie 10", al_val, al_sub)
+
+        r1, r2 = st.columns(2)
+        r1.metric(f"Odpoczynek {home_team}", f"{h_rest} d" if h_rest is not None else "—", "Back-to-back" if h_b2b else "OK")
+        r2.metric(f"Odpoczynek {away_team}", f"{a_rest} d" if a_rest is not None else "—", "Back-to-back" if a_b2b else "OK")
 
         st.divider()
         st.subheader("Kalkulator linii i EV%")
@@ -307,6 +323,8 @@ def main() -> None:
         line = k2.selectbox("Linia", lines, index=lines.index(4.5))
         odds = k3.number_input("Kurs", min_value=1.01, max_value=20.0, value=1.85, step=0.05)
 
+        h_gf, h_ga, _, _ = h_sum["last_n"]
+        a_gf, a_ga, _, _ = a_sum["last_n"]
         if h_gf is not None and h_ga is not None and a_gf is not None and a_ga is not None:
             lam_h = max(0.5, (h_gf + a_ga) / 2.0)
             lam_a = max(0.5, (a_gf + h_ga) / 2.0)
