@@ -3,7 +3,11 @@ on:
   workflow_dispatch:
     inputs:
       history_years:
-        description: "Opcjonalny backfill lat startu sezonu, np. 2022,2023,2024,2025"
+        description: "Opcjonalny backfill lat startu sezonu EU, np. 2022,2023,2024,2025"
+        required: false
+        default: ""
+      nhl_seasons:
+        description: "Opcjonalny backfill sezonów NHL, np. 20222023,20232024,20242025,20252026,20262027"
         required: false
         default: ""
   schedule:
@@ -21,6 +25,7 @@ jobs:
       - run: pip install requests beautifulsoup4
       - env:
           HISTORY_YEARS: ${{ inputs.history_years }}
+          NHL_BACKFILL_SEASONS: ${{ inputs.nhl_seasons }}
           NHL_GITHUB_URL: ${{ vars.NHL_GITHUB_URL }}
           BE_URL_AUSTRIA: ${{ vars.BE_URL_AUSTRIA }}
           BE_URL_CZECHY_1: ${{ vars.BE_URL_CZECHY_1 }}
