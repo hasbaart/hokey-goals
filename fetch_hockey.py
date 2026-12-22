@@ -1,11 +1,14 @@
 from __future__ import annotations
 
 import csv
-from datetime import date, timedelta
+import os
+import re
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 import requests
+from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
@@ -13,6 +16,17 @@ MATCHES_DIR = DATA_DIR / "hockey"
 DAILY_PATH = DATA_DIR / "daily_matches.csv"
 
 NHL_SCORE_URL = "https://api-web.nhle.com/v1/score/{day}"
+NHL_GITHUB_URL = os.environ.get("NHL_GITHUB_URL", "").strip()
+
+# Wpisz tu dokładne adresy /results/ z BetExplorer dla lig, które chcesz zasilać
+BETEXPLORER_URLS: dict[str, str] = {
+    "Austria": os.environ.get("BE_URL_AUSTRIA", ""),
+    "Czechy 1": os.environ.get("BE_URL_CZECHY_1", ""),
+    "Dania": os.environ.get("BE_URL_DANIA", ""),
+    "Polska": os.environ.get("BE_URL_POLSKA", ""),
+    "Slowacja 1": os.environ.get("BE_URL_SLOWACJA_1", ""),
+    "Szwajcaria": os.environ.get("BE_URL_SZWAJCARIA", ""),
+}
 
 FIELDS = [
     "date",
@@ -24,6 +38,14 @@ FIELDS = [
     "game_state",
 ]
 
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    ),
+    "Accept-Language": "en-US,en;q=0.9",
+}
+
 
 def _team_name(team_obj: dict[str, Any]) -> str:
     place = (team_obj.get("placeName") or {}).get("default", "")
@@ -32,99 +54,43 @@ def _team_name(team_obj: dict[str, Any]) -> str:
     return full or str(team_obj.get("abbrev", "Unknown"))
 
 
-def fetch_nhl_day(target_date: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    url = NHL_SCORE_URL.format(day=target_date)
-    resp = requests.get(url, timeout=20)
-    resp.raise_for_status()
-    data = resp.json()
-
-    finished: list[dict[str, Any]] = []
-    upcoming: list[dict[str, Any]] = []
-
-    for g in data.get("games", []):
-        home = g.get("homeTeam", {})
-        away = g.get("awayTeam", {})
-        state = str(g.get("gameState", ""))
-        row = {
-            "date": target_date,
-            "league": "NHL",
-            "home_team": _team_name(home),
-            "away_team": _team_name(away),
-            "home_goals": home.get("score", ""),
-            "away_goals": away.get("score", ""),
-            "game_state": state,
-        }
-        if state in {"FINAL", "OFF"}:
-            finished.append(row)
-        else:
-            upcoming.append(row)
-
-    return finished, upcoming
-
-
-def _load_existing(path: Path) -> list[dict[str, Any]]:
-    if not path.exists():
-        return []
-    with path.open("r", encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f))
-
-
-def _save_rows(path: Path, rows: list[dict[str, Any]]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS)
-        w.writeheader()
-        for r in rows:
-            w.writerow({k: r.get(k, "") for k in FIELDS})
-
-
-def main() -> None:
-    MATCHES_DIR.mkdir(parents=True, exist_ok=True)
-    today = date.today()
-    today_str = today.isoformat()
-
-    # 1. Aktualizacja historii NHL z ostatnich 7 dni
-    by_year: dict[int, list[dict[str, Any]]] = {}
-    for offset in range(7, -1, -1):
-        d = today - timedelta(days=offset)
-        d_str = d.isoformat()
+def _parse_date_token(token: str, fallback_year: int) -> str | None:
+    token = token.strip()
+    for fmt in ("%d.%m.%Y", "%Y-%m-%d", "%d %b %Y", "%d.%m."):
         try:
-            finished_nhl, _ = fetch_nhl_day(d_str)
-            for row in finished_nhl:
-                by_year.setdefault(d.year, []).append(row)
-        except Exception as exc:
-            print(f"[WARN] NHL {d_str}: {exc}")
-
-    for yr, new_rows in by_year.items():
-        path = MATCHES_DIR / f"hockey_matches_{yr}.csv"
-        existing = {
-            (r.get("date", ""), r.get("league", ""), r.get("home_team", ""), r.get("away_team", "")): r
-            for r in _load_existing(path)
-        }
-        for r in new_rows:
-            key = (r["date"], r["league"], r["home_team"], r["away_team"])
-            existing[key] = r
-        merged = sorted(existing.values(), key=lambda x: (x["date"], x["league"], x["home_team"]))
-        _save_rows(path, merged)
-        print(f"[OK] {path.name}: {len(merged)} meczów")
-
-    # 2. Aktualizacja daily_matches.csv: podmieniamy tylko NHL, zostawiamy ręczne ligi europejskie
-    manual_non_nhl = [
-        r for r in _load_existing(DAILY_PATH)
-        if str(r.get("league", "")).strip().upper() != "NHL"
-    ]
-    nhl_today: list[dict[str, Any]] = []
-    try:
-        fin_n, up_n = fetch_nhl_day(today_str)
-        nhl_today = up_n + fin_n
-    except Exception as exc:
-        print(f"[WARN] NHL daily {today_str}: {exc}")
-
-    merged_daily = manual_non_nhl + nhl_today
-    if merged_daily:
-        _save_rows(DAILY_PATH, merged_daily)
-        print(f"[OK] {DAILY_PATH.name}: {len(merged_daily)} meczów ({len(manual_non_nhl)} ręcznych EU + {len(nhl_today)} NHL)")
+            dt = datetime.strptime(token, fmt)
+            if fmt == "%d.%m.":
+                dt = dt.replace(year=fallback_year)
+            return dt.date().isoformat()
+        except ValueError:
+            continue
+    return None
 
 
-if __name__ == "__main__":
-    main()
+def fetch_betexplorer_league(league: str, url: str) -> list[dict[str, Any]]:
+    if not url:
+        return []
+
+    resp = requests.get(url, headers=HEADERS, timeout=25)
+    resp.raise_for_status()
+    soup = BeautifulSoup(resp.text, "html.parser")
+
+    rows: list[dict[str, Any]] = []
+    current_date: str | None = None
+    fallback_year = date.today().year
+
+    for tr in soup.select("table.table-main tr"):
+        # Nagłówek daty (jeśli występuje w osobnym wierszu)
+        date_cell = tr.select_one("th.h-text-left, td.table-main__date")
+        if date_cell:
+            parsed = _parse_date_token(date_cell.get_text(" ", strip=True), fallback_year)
+            if parsed:
+                current_date = parsed
+
+        cells = [c.get_text(" ", strip=True) for c in tr.find_all(["td", "th"])]
+        if len(cells) < 3:
+            continue
+
+        # Szukamy pary drużyn i wyniku w formacie "4:1" / "3:2 OT"
+        match_text = " ".join(cells)
+        score_match = re.search(r"\b(\d{1,2})\s*[:\-
