@@ -244,7 +244,8 @@ def main() -> None:
 
     scope = st.selectbox("Dla kogo liczymy", [f"Drużyna 1 ({team_a})", f"Drużyna 2 ({team_b})", "Suma meczu (T1 + T2)"])
     c1, c2, c3 = st.columns(3)
-    line = c1.number_input("Linia bramek (over)", 0.5, 15.5, 5.5, 0.5)
+    line_options = [round(3.5 + 1.0 * i, 1) for i in range(13)]  # 3.5, 4.5, ..., 15.5
+    line = c1.selectbox("Linia bramek (over)", line_options, index=1)
     prob = c2.number_input("Prawdopodobieństwo (0-1)", 0.01, 0.99, 0.55, 0.01)
     odds = c3.number_input("Kurs", 1.01, 15.0, 1.95, 0.05)
 
