@@ -68,4 +68,244 @@ def load_registry() -> pd.DataFrame:
 
 
 @st.cache_data(ttl=3600)
-def load_history(
+def load_history(years: tuple[int, ...] = (2022, 2023, 2024, 2025, 2026)) -> pd.DataFrame:
+    frames: list[pd.DataFrame] = []
+    if MATCHES_DIR.exists():
+        for y in years:
+            p = MATCHES_DIR / f"hockey_matches_{y}.csv"
+            if p.exists():
+                tmp = pd.read_csv(p, low_memory=False)
+                tmp["season_year"] = y
+                frames.append(tmp)
+    if not frames:
+        return pd.DataFrame(columns=["date", "league", "home_team", "away_team", "home_goals", "away_goals", "game_state", "season_year"])
+    df = pd.concat(frames, ignore_index=True)
+    df["date_dt"] = pd.to_datetime(df["date"], errors="coerce")
+    df["home_goals_num"] = pd.to_numeric(df["home_goals"], errors="coerce")
+    df["away_goals_num"] = pd.to_numeric(df["away_goals"], errors="coerce")
+    df["home_norm"] = df["home_team"].map(_norm_team)
+    df["away_norm"] = df["away_team"].map(_norm_team)
+    return df.dropna(subset=["date_dt"]).sort_values("date_dt")
+
+
+@st.cache_data(ttl=300)
+def load_daily() -> pd.DataFrame:
+    if not DAILY_PATH.exists():
+        return pd.DataFrame(columns=["date", "league", "home_team", "away_team", "home_goals", "away_goals", "game_state"])
+    return pd.read_csv(DAILY_PATH, low_memory=False)
+
+
+def team_goal_stats(hist: pd.DataFrame, team: str, n: int = 10) -> tuple[float | None, float | None, int]:
+    if hist.empty or not team:
+        return None, None, 0
+    tn = _norm_team(team)
+    sub = hist[(hist["home_norm"] == tn) | (hist["away_norm"] == tn)].dropna(subset=["home_goals_num", "away_goals_num"]).tail(n)
+    if sub.empty:
+        return None, None, 0
+    gf: list[float] = []
+    ga: list[float] = []
+    for _, row in sub.iterrows():
+        if row["home_norm"] == tn:
+            gf.append(float(row["home_goals_num"]))
+            ga.append(float(row["away_goals_num"]))
+        else:
+            gf.append(float(row["away_goals_num"]))
+            ga.append(float(row["home_goals_num"]))
+    return sum(gf) / len(gf), sum(ga) / len(ga), len(gf)
+
+
+def team_rest_days(hist: pd.DataFrame, team: str, match_date_str: str) -> tuple[int | None, bool]:
+    if hist.empty or not team:
+        return None, False
+    try:
+        target = pd.to_datetime(match_date_str)
+    except Exception:
+        target = pd.Timestamp.today().normalize()
+    tn = _norm_team(team)
+    sub = hist[((hist["home_norm"] == tn) | (hist["away_norm"] == tn)) & (hist["date_dt"] < target)]
+    if sub.empty:
+        return None, False
+    last_dt = sub["date_dt"].max()
+    days = int((target.normalize() - last_dt.normalize()).days)
+    return days, days <= 1
+
+
+def h2h_history(hist: pd.DataFrame, home: str, away: str, limit: int = 8) -> pd.DataFrame:
+    if hist.empty or not home or not away:
+        return pd.DataFrame()
+    hn, an = _norm_team(home), _norm_team(away)
+    mask = ((hist["home_norm"] == hn) & (hist["away_norm"] == an)) | ((hist["home_norm"] == an) & (hist["away_norm"] == hn))
+    cols = ["date", "league", "home_team", "away_team", "home_goals", "away_goals", "game_state"]
+    available = [c for c in cols if c in hist.columns]
+    return hist.loc[mask, available].tail(limit).iloc[::-1]
+
+
+def poisson_over_prob(lam_home: float, lam_away: float, line: float) -> float:
+    total_lam = max(0.2, lam_home + lam_away)
+    cutoff = math.floor(line)
+    cdf = sum(math.exp(-total_lam) * (total_lam**k) / math.factorial(k) for k in range(cutoff + 1))
+    return max(0.0, min(1.0, 1.0 - cdf))
+
+
+def append_coupon_log(coupon_rows: list[dict[str, object]], ako: float, stake: float) -> None:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    file_exists = RESULTS_LOG_PATH.exists()
+    fieldnames = ["timestamp", "league", "match", "market", "line", "odds", "prob_pct", "ev_pct", "ako", "stake", "status"]
+    with RESULTS_LOG_PATH.open("a", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        if not file_exists:
+            writer.writeheader()
+        ts = datetime.now().isoformat(timespec="seconds")
+        for r in coupon_rows:
+            writer.writerow(
+                {
+                    "timestamp": ts,
+                    "league": r["league"],
+                    "match": r["match"],
+                    "market": r["market"],
+                    "line": r["line"],
+                    "odds": r["odds"],
+                    "prob_pct": r["prob_pct"],
+                    "ev_pct": r["ev_pct"],
+                    "ako": round(ako, 3),
+                    "stake": stake,
+                    "status": "PENDING",
+                }
+            )
+
+
+def main() -> None:
+    st.set_page_config(page_title="Hockey-Goals", layout="wide")
+    st.title("Hockey-Goals — GF/GA, B2B i EV%")
+
+    registry = load_registry()
+    hist = load_history()
+    daily = load_daily()
+
+    if "coupon" not in st.session_state:
+        st.session_state.coupon = []
+
+    leagues_from_reg = registry["league"].dropna().astype(str).tolist() if not registry.empty else []
+    leagues_from_daily = daily["league"].dropna().astype(str).tolist() if not daily.empty else []
+    league_options = list(dict.fromkeys(leagues_from_reg + leagues_from_daily)) or ["NHL"]
+
+    with st.sidebar:
+        st.header("Liga i filtry")
+        selected_league = st.selectbox("Liga", league_options)
+        window_n = st.slider("Okno GF/GA (ostatnie N meczów)", min_value=5, max_value=25, value=10)
+
+        daily_filtered = daily[daily["league"].astype(str) == selected_league] if not daily.empty else pd.DataFrame()
+        today_pairs = [
+            f"{r['home_team']} vs {r['away_team']}"
+            for _, r in daily_filtered.iterrows()
+        ]
+        default_today_text = "\n".join(today_pairs[:12])
+        st.text_area("Lista na dziś", value=default_today_text, height=150)
+
+    league_hist = hist[hist["league"].astype(str) == selected_league] if not hist.empty else pd.DataFrame()
+    if league_hist.empty:
+        league_hist = hist
+
+    teams_pool = sorted(
+        list(
+            dict.fromkeys(
+                (daily_filtered["home_team"].dropna().astype(str).tolist() if not daily_filtered.empty else [])
+                + (daily_filtered["away_team"].dropna().astype(str).tolist() if not daily_filtered.empty else [])
+                + (league_hist["home_team"].dropna().astype(str).tolist() if not league_hist.empty else [])
+                + (league_hist["away_team"].dropna().astype(str).tolist() if not league_hist.empty else [])
+            )
+        )
+    )
+
+    col_left, col_right = st.columns([2, 1])
+
+    with col_left:
+        st.subheader("Mecz dnia — bramki i odpoczynek")
+        c1, c2, c3 = st.columns([2, 2, 1.2])
+        home_team = c1.selectbox("Gospodarze", teams_pool if teams_pool else ["Home"])
+        away_team = c2.selectbox("Goście", teams_pool if teams_pool else ["Away"], index=1 if len(teams_pool) > 1 else 0)
+        match_date = c3.text_input("Data", value=datetime.today().strftime("%Y-%m-%d"))
+
+        h_gf, h_ga, h_n = team_goal_stats(league_hist, home_team, n=window_n)
+        a_gf, a_ga, a_n = team_goal_stats(league_hist, away_team, n=window_n)
+        h_rest, h_b2b = team_rest_days(league_hist, home_team, match_date)
+        a_rest, a_b2b = team_rest_days(league_hist, away_team, match_date)
+
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("GF/GA gospodarze", f"{h_gf:.2f} / {h_ga:.2f}" if h_gf is not None and h_ga is not None else "—", f"n={h_n}")
+        m2.metric("GF/GA goście", f"{a_gf:.2f} / {a_ga:.2f}" if a_gf is not None and a_ga is not None else "—", f"n={a_n}")
+        m3.metric("Odpoczynek dom", f"{h_rest} d" if h_rest is not None else "—", "B2B" if h_b2b else "OK")
+        m4.metric("Odpoczynek goście", f"{a_rest} d" if a_rest is not None else "—", "B2B" if a_b2b else "OK")
+
+        st.divider()
+        st.subheader("Kalkulator linii i EV%")
+        lines = [round(3.5 + i * 1.0, 1) for i in range(13)]  # 3.5 .. 15.5 krok 1.0
+        k1, k2, k3, k4 = st.columns(4)
+        market = k1.selectbox("Rynek", ["Over", "Under"])
+        line = k2.selectbox("Linia", lines, index=lines.index(4.5))
+        odds = k3.number_input("Kurs", min_value=1.01, max_value=20.0, value=1.85, step=0.05)
+
+        if h_gf is not None and h_ga is not None and a_gf is not None and a_ga is not None:
+            lam_h = max(0.5, (h_gf + a_ga) / 2.0)
+            lam_a = max(0.5, (a_gf + h_ga) / 2.0)
+            p_over = poisson_over_prob(lam_h, lam_a, line)
+            model_prob = p_over if market == "Over" else (1.0 - p_over)
+            default_prob_pct = round(model_prob * 100.0, 1)
+        else:
+            default_prob_pct = 50.0
+
+        prob_pct = k4.number_input("Prawdopodobieństwo (%)", min_value=1.0, max_value=99.0, value=float(default_prob_pct), step=0.5)
+        prob = prob_pct / 100.0
+        fair_odds = (1.0 / prob) if prob > 0 else 0.0
+        ev_pct = (prob * odds - 1.0) * 100.0
+
+        e1, e2, e3 = st.columns(3)
+        e1.metric("Fair Odds", f"{fair_odds:.2f}")
+        e2.metric("EV%", f"{ev_pct:+.2f}%")
+        e3.metric("Status", "+EV" if ev_pct > 0 else "PASS / FOMO")
+
+        if st.button("Dodaj do kuponu", type="primary"):
+            st.session_state.coupon.append(
+                {
+                    "league": selected_league,
+                    "match": f"{home_team} vs {away_team}",
+                    "market": market,
+                    "line": line,
+                    "odds": float(odds),
+                    "prob_pct": float(prob_pct),
+                    "ev_pct": round(ev_pct, 2),
+                }
+            )
+            st.rerun()
+
+        st.divider()
+        st.subheader("H2H (ostatnie mecze)")
+        h2h_df = h2h_history(league_hist, home_team, away_team, limit=8)
+        if h2h_df.empty:
+            st.caption("Brak historycznych meczów H2H w załadowanym oknie (2022–2026).")
+        else:
+            st.dataframe(h2h_df, use_container_width=True, hide_index=True)
+
+    with col_right:
+        st.subheader("Kupon testowy")
+        coupon = st.session_state.coupon
+        if not coupon:
+            st.info("Brak pozycji na kuponie.")
+        else:
+            st.dataframe(pd.DataFrame(coupon), use_container_width=True, hide_index=True)
+            ako = math.prod(float(item["odds"]) for item in coupon)
+            stake = st.number_input("Stawka", min_value=1.0, max_value=10000.0, value=10.0, step=1.0)
+            st.metric("AKO", f"{ako:.2f}")
+            st.metric("Potencjalny zwrot", f"{ako * stake:.2f}")
+
+            b1, b2 = st.columns(2)
+            if b1.button("Zapisz kupon do logu"):
+                append_coupon_log(coupon, ako=ako, stake=stake)
+                st.success("Zapisano do data/results_log.csv")
+            if b2.button("Wyczyść kupon"):
+                st.session_state.coupon = []
+                st.rerun()
+
+
+if __name__ == "__main__":
+    main()
