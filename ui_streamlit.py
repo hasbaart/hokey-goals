@@ -63,7 +63,9 @@ def _norm_team(name: str) -> str:
 @st.cache_data(ttl=3600)
 def load_registry() -> pd.DataFrame:
     if not REGISTRY_PATH.exists():
-        return pd.DataFrame(columns=["league", "typical_start", "rink_type", "pace_index", "altitude_m", "notes"])
+        return pd.DataFrame(
+            columns=["league", "typical_start", "rink_type", "pace_index", "altitude_m", "notes"]
+        )
     return pd.read_csv(REGISTRY_PATH)
 
 
@@ -78,7 +80,9 @@ def load_history(years: tuple[int, ...] = (2022, 2023, 2024, 2025, 2026)) -> pd.
                 tmp["season_year"] = y
                 frames.append(tmp)
     if not frames:
-        return pd.DataFrame(columns=["date", "league", "home_team", "away_team", "home_goals", "away_goals", "game_state", "season_year"])
+        return pd.DataFrame(
+            columns=["date", "league", "home_team", "away_team", "home_goals", "away_goals", "game_state", "season_year"]
+        )
     df = pd.concat(frames, ignore_index=True)
     df["date_dt"] = pd.to_datetime(df["date"], errors="coerce")
     df["home_goals_num"] = pd.to_numeric(df["home_goals"], errors="coerce")
@@ -91,7 +95,9 @@ def load_history(years: tuple[int, ...] = (2022, 2023, 2024, 2025, 2026)) -> pd.
 @st.cache_data(ttl=300)
 def load_daily() -> pd.DataFrame:
     if not DAILY_PATH.exists():
-        return pd.DataFrame(columns=["date", "league", "home_team", "away_team", "home_goals", "away_goals", "game_state"])
+        return pd.DataFrame(
+            columns=["date", "league", "home_team", "away_team", "home_goals", "away_goals", "game_state"]
+        )
     return pd.read_csv(DAILY_PATH, low_memory=False)
 
 
@@ -99,7 +105,11 @@ def team_goal_stats(hist: pd.DataFrame, team: str, n: int = 10) -> tuple[float |
     if hist.empty or not team:
         return None, None, 0
     tn = _norm_team(team)
-    sub = hist[(hist["home_norm"] == tn) | (hist["away_norm"] == tn)].dropna(subset=["home_goals_num", "away_goals_num"]).tail(n)
+    sub = (
+        hist[(hist["home_norm"] == tn) | (hist["away_norm"] == tn)]
+        .dropna(subset=["home_goals_num", "away_goals_num"])
+        .tail(n)
+    )
     if sub.empty:
         return None, None, 0
     gf: list[float] = []
@@ -134,7 +144,9 @@ def h2h_history(hist: pd.DataFrame, home: str, away: str, limit: int = 8) -> pd.
     if hist.empty or not home or not away:
         return pd.DataFrame()
     hn, an = _norm_team(home), _norm_team(away)
-    mask = ((hist["home_norm"] == hn) & (hist["away_norm"] == an)) | ((hist["home_norm"] == an) & (hist["away_norm"] == hn))
+    mask = ((hist["home_norm"] == hn) & (hist["away_norm"] == an)) | (
+        (hist["home_norm"] == an) & (hist["away_norm"] == hn)
+    )
     cols = ["date", "league", "home_team", "away_team", "home_goals", "away_goals", "game_state"]
     available = [c for c in cols if c in hist.columns]
     return hist.loc[mask, available].tail(limit).iloc[::-1]
@@ -150,7 +162,19 @@ def poisson_over_prob(lam_home: float, lam_away: float, line: float) -> float:
 def append_coupon_log(coupon_rows: list[dict[str, object]], ako: float, stake: float) -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     file_exists = RESULTS_LOG_PATH.exists()
-    fieldnames = ["timestamp", "league", "match", "market", "line", "odds", "prob_pct", "ev_pct", "ako", "stake", "status"]
+    fieldnames = [
+        "timestamp",
+        "league",
+        "match",
+        "market",
+        "line",
+        "odds",
+        "prob_pct",
+        "ev_pct",
+        "ako",
+        "stake",
+        "status",
+    ]
     with RESULTS_LOG_PATH.open("a", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         if not file_exists:
@@ -195,12 +219,8 @@ def main() -> None:
         window_n = st.slider("Okno GF/GA (ostatnie N meczów)", min_value=5, max_value=25, value=10)
 
         daily_filtered = daily[daily["league"].astype(str) == selected_league] if not daily.empty else pd.DataFrame()
-        today_pairs = [
-            f"{r['home_team']} vs {r['away_team']}"
-            for _, r in daily_filtered.iterrows()
-        ]
-        default_today_text = "\n".join(today_pairs[:12])
-        st.text_area("Lista na dziś", value=default_today_text, height=150)
+        today_pairs = [f"{r['home_team']} vs {r['away_team']}" for _, r in daily_filtered.iterrows()]
+        st.text_area("Lista na dziś", value="\n".join(today_pairs[:20]), height=160)
 
     league_hist = hist[hist["league"].astype(str) == selected_league] if not hist.empty else pd.DataFrame()
     if league_hist.empty:
@@ -221,10 +241,44 @@ def main() -> None:
 
     with col_left:
         st.subheader("Mecz dnia — bramki i odpoczynek")
+
+        match_choices: dict[str, tuple[str, str, str]] = {}
+        if not daily_filtered.empty:
+            for idx, r in daily_filtered.iterrows():
+                h = str(r.get("home_team", "")).strip()
+                a = str(r.get("away_team", "")).strip()
+                d = str(r.get("date", "")).strip() or datetime.today().strftime("%Y-%m-%d")
+                st_txt = str(r.get("game_state", "")).strip()
+                if h and a:
+                    label = f"{d} | {h} vs {a}" + (f" ({st_txt})" if st_txt else "")
+                    match_choices[f"{label} #{idx}"] = (h, a, d)
+
+        match_labels = ["— Ręczny wybór —"] + list(match_choices.keys())
+        picked_label = st.selectbox(
+            "Dzisiejsze mecze (z pliku)",
+            match_labels,
+            index=1 if len(match_labels) > 1 else 0,
+            format_func=lambda x: x.split(" #")[0],
+            help=f"Załadowano dla ligi {selected_league}: {len(match_choices)}",
+        )
+
+        default_home = teams_pool[0] if teams_pool else "Home"
+        default_away = teams_pool[1] if len(teams_pool) > 1 else default_home
+        default_date = datetime.today().strftime("%Y-%m-%d")
+
+        if picked_label != "— Ręczny wybór —" and picked_label in match_choices:
+            h_pick, a_pick, d_pick = match_choices[picked_label]
+            default_home = h_pick
+            default_away = a_pick
+            default_date = d_pick
+
+        home_options = list(dict.fromkeys(([default_home] if default_home else []) + teams_pool)) or ["Home"]
+        away_options = list(dict.fromkeys(([default_away] if default_away else []) + teams_pool)) or ["Away"]
+
         c1, c2, c3 = st.columns([2, 2, 1.2])
-        home_team = c1.selectbox("Gospodarze", teams_pool if teams_pool else ["Home"])
-        away_team = c2.selectbox("Goście", teams_pool if teams_pool else ["Away"], index=1 if len(teams_pool) > 1 else 0)
-        match_date = c3.text_input("Data", value=datetime.today().strftime("%Y-%m-%d"))
+        home_team = c1.selectbox("Gospodarze", home_options, index=0)
+        away_team = c2.selectbox("Goście", away_options, index=0)
+        match_date = c3.text_input("Data", value=default_date)
 
         h_gf, h_ga, h_n = team_goal_stats(league_hist, home_team, n=window_n)
         a_gf, a_ga, a_n = team_goal_stats(league_hist, away_team, n=window_n)
@@ -232,14 +286,22 @@ def main() -> None:
         a_rest, a_b2b = team_rest_days(league_hist, away_team, match_date)
 
         m1, m2, m3, m4 = st.columns(4)
-        m1.metric("GF/GA gospodarze", f"{h_gf:.2f} / {h_ga:.2f}" if h_gf is not None and h_ga is not None else "—", f"n={h_n}")
-        m2.metric("GF/GA goście", f"{a_gf:.2f} / {a_ga:.2f}" if a_gf is not None and a_ga is not None else "—", f"n={a_n}")
+        m1.metric(
+            "GF/GA gospodarze",
+            f"{h_gf:.2f} / {h_ga:.2f}" if h_gf is not None and h_ga is not None else "—",
+            f"n={h_n}",
+        )
+        m2.metric(
+            "GF/GA goście",
+            f"{a_gf:.2f} / {a_ga:.2f}" if a_gf is not None and a_ga is not None else "—",
+            f"n={a_n}",
+        )
         m3.metric("Odpoczynek dom", f"{h_rest} d" if h_rest is not None else "—", "B2B" if h_b2b else "OK")
         m4.metric("Odpoczynek goście", f"{a_rest} d" if a_rest is not None else "—", "B2B" if a_b2b else "OK")
 
         st.divider()
         st.subheader("Kalkulator linii i EV%")
-        lines = [round(3.5 + i * 1.0, 1) for i in range(13)]  # 3.5 .. 15.5 krok 1.0
+        lines = [round(3.5 + i * 1.0, 1) for i in range(13)]
         k1, k2, k3, k4 = st.columns(4)
         market = k1.selectbox("Rynek", ["Over", "Under"])
         line = k2.selectbox("Linia", lines, index=lines.index(4.5))
@@ -254,7 +316,9 @@ def main() -> None:
         else:
             default_prob_pct = 50.0
 
-        prob_pct = k4.number_input("Prawdopodobieństwo (%)", min_value=1.0, max_value=99.0, value=float(default_prob_pct), step=0.5)
+        prob_pct = k4.number_input(
+            "Prawdopodobieństwo (%)", min_value=1.0, max_value=99.0, value=float(default_prob_pct), step=0.5
+        )
         prob = prob_pct / 100.0
         fair_odds = (1.0 / prob) if prob > 0 else 0.0
         ev_pct = (prob * odds - 1.0) * 100.0
