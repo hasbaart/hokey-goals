@@ -1,0 +1,5 @@
+date,league,home_team,away_team,home_goals,away_goals,game_state
+2025-11-10,NHL,Boston Bruins,Toronto Maple Leafs,4,2,FINAL
+2025-11-11,NHL,Toronto Maple Leafs,Montreal Canadiens,3,4,FINAL
+2025-11-12,NHL,Colorado Avalanche,Dallas Stars,5,3,FINAL
+2025-11-13,NHL,Dallas Stars,Winnipeg Jets,2,3,FINAL
