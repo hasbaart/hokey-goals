@@ -1,6 +1,11 @@
 name: Sync Hockey CSVs
 on:
   workflow_dispatch:
+    inputs:
+      history_years:
+        description: "Opcjonalny backfill lat startu sezonu, np. 2022,2023,2024,2025"
+        required: false
+        default: ""
   schedule:
     - cron: "0 10 * * *"
 permissions:
@@ -13,9 +18,25 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests
+      - run: pip install requests beautifulsoup4
       - env:
-          HOCKEY_API_KEY: ${{ secrets.HOCKEY_API_KEY }}
+          HISTORY_YEARS: ${{ inputs.history_years }}
+          NHL_GITHUB_URL: ${{ vars.NHL_GITHUB_URL }}
+          BE_URL_AUSTRIA: ${{ vars.BE_URL_AUSTRIA }}
+          BE_URL_CZECHY_1: ${{ vars.BE_URL_CZECHY_1 }}
+          BE_URL_CZECHY_2: ${{ vars.BE_URL_CZECHY_2 }}
+          BE_URL_DANIA: ${{ vars.BE_URL_DANIA }}
+          BE_URL_FINLANDIA_1: ${{ vars.BE_URL_FINLANDIA_1 }}
+          BE_URL_FINLANDIA_2: ${{ vars.BE_URL_FINLANDIA_2 }}
+          BE_URL_FRANCJA: ${{ vars.BE_URL_FRANCJA }}
+          BE_URL_KAZACHSTAN: ${{ vars.BE_URL_KAZACHSTAN }}
+          BE_URL_NIEMCY: ${{ vars.BE_URL_NIEMCY }}
+          BE_URL_NORWEGIA: ${{ vars.BE_URL_NORWEGIA }}
+          BE_URL_POLSKA: ${{ vars.BE_URL_POLSKA }}
+          BE_URL_SLOWACJA_1: ${{ vars.BE_URL_SLOWACJA_1 }}
+          BE_URL_SLOWACJA_2: ${{ vars.BE_URL_SLOWACJA_2 }}
+          BE_URL_SZWAJCARIA: ${{ vars.BE_URL_SZWAJCARIA }}
+          BE_URL_WLOCHY: ${{ vars.BE_URL_WLOCHY }}
         run: python fetch_hockey.py
       - run: |
           git config user.name "github-actions[bot]"
