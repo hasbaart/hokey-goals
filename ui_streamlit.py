@@ -130,6 +130,11 @@ def _norm_team(name: str) -> str:
     return " ".join(cleaned.split())
 
 
+def _season_start_year(dt: pd.Timestamp) -> int:
+    # Sezon hokejowy zaczyna się zwykle jesienią (lipiec-grudzień -> rok startu, styczeń-czerwiec -> rok-1)
+    return dt.year if dt.month >= 7 else dt.year - 1
+
+
 @st.cache_data(ttl=3600)
 def load_registry() -> pd.DataFrame:
     if not REGISTRY_PATH.exists():
@@ -175,7 +180,9 @@ def load_history(years: tuple[int, ...] = (2022, 2023, 2024, 2025, 2026)) -> pd.
     df["away_display"] = df["away_team"].map(display_team_name)
     df["home_norm"] = df["home_team"].map(_norm_team)
     df["away_norm"] = df["away_team"].map(_norm_team)
-    return df.dropna(subset=["date_dt"]).sort_values("date_dt")
+    df = df.dropna(subset=["date_dt"]).sort_values("date_dt")
+    df["season_key"] = df["date_dt"].map(_season_start_year)
+    return df
 
 
 @st.cache_data(ttl=300)
@@ -209,6 +216,25 @@ def _calc_gf_ga_total(sub: pd.DataFrame, tn: str) -> tuple[float | None, float |
     return avg_gf, avg_ga, avg_tot, n
 
 
+def league_baseline_team_goals(league_hist: pd.DataFrame, fallback_team_avg: float = 3.05) -> float:
+    if league_hist.empty:
+        return fallback_team_avg
+    valid = league_hist.dropna(subset=["home_goals_num", "away_goals_num"])
+    if valid.empty:
+        return fallback_team_avg
+    avg_total = float((valid["home_goals_num"] + valid["away_goals_num"]).mean())
+    return max(1.5, avg_total / 2.0)
+
+
+def shrink_to_league(
+    val: float | None, n: int, league_team_avg: float, prior_strength: float = 10.0
+) -> float:
+    if val is None or n <= 0:
+        return league_team_avg
+    weight = n / (n + prior_strength)
+    return weight * val + (1.0 - weight) * league_team_avg
+
+
 def league_last_n_stats(
     league_hist: pd.DataFrame, team: str, last_n: int = 10
 ) -> tuple[float | None, float | None, float | None, int]:
@@ -221,6 +247,42 @@ def league_last_n_stats(
     if valid.empty:
         return None, None, None, 0
     return _calc_gf_ga_total(valid.tail(last_n), tn)
+
+
+def venue_split_stats(
+    league_hist: pd.DataFrame,
+    team: str,
+    side: str,
+    match_date_str: str,
+    last_n: int = 10,
+) -> dict[str, tuple[float | None, float | None, float | None, int]]:
+    empty = (None, None, None, 0)
+    if league_hist.empty or not team:
+        return {"season": empty, "last_n": empty}
+    tn = _norm_team(team)
+    try:
+        target_dt = pd.to_datetime(match_date_str)
+    except Exception:
+        target_dt = pd.Timestamp.today()
+    season_yr = _season_start_year(target_dt)
+
+    valid = league_hist.dropna(subset=["home_goals_num", "away_goals_num"])
+    if side == "home":
+        side_df = valid[valid["home_norm"] == tn]
+    else:
+        side_df = valid[valid["away_norm"] == tn]
+
+    if side_df.empty:
+        return {"season": empty, "last_n": empty}
+
+    season_df = side_df[side_df["season_key"] == season_yr]
+    if season_df.empty:
+        season_df = side_df
+
+    return {
+        "season": _calc_gf_ga_total(season_df, tn),
+        "last_n": _calc_gf_ga_total(side_df.tail(last_n), tn),
+    }
 
 
 def team_rest_days(league_hist: pd.DataFrame, team: str, match_date_str: str) -> tuple[int | None, bool]:
@@ -241,9 +303,9 @@ def team_rest_days(league_hist: pd.DataFrame, team: str, match_date_str: str) ->
     return days, days <= 1
 
 
-def venue_last_matches_summary(
-    source_hist: pd.DataFrame, home: str, away: str, limit: int = 5
-) -> tuple[dict[str, object], pd.DataFrame]:
+def h2h_at_home_summary(
+    source_hist: pd.DataFrame, home: str, away: str, limit: int = 10
+) -> tuple[dict[str, object], pd.DataFrame, str]:
     empty_stats: dict[str, object] = {
         "games": 0,
         "avg_total": None,
@@ -252,15 +314,25 @@ def venue_last_matches_summary(
         "goals_seq": "",
     }
     if source_hist.empty or not home or not away:
-        return empty_stats, pd.DataFrame()
+        return empty_stats, pd.DataFrame(), "brak"
     hn, an = _norm_team(home), _norm_team(away)
+
     sub = (
         source_hist[(source_hist["home_norm"] == hn) & (source_hist["away_norm"] == an)]
         .dropna(subset=["home_goals_num", "away_goals_num"])
         .tail(limit)
     )
+    scope = "u gospodarza (H2H)"
+
     if sub.empty:
-        return empty_stats, pd.DataFrame()
+        mask = ((source_hist["home_norm"] == hn) & (source_hist["away_norm"] == an)) | (
+            (source_hist["home_norm"] == an) & (source_hist["away_norm"] == hn)
+        )
+        sub = source_hist.loc[mask].dropna(subset=["home_goals_num", "away_goals_num"]).tail(limit)
+        scope = "dom + wyjazd (fallback H2H)"
+
+    if sub.empty:
+        return empty_stats, pd.DataFrame(), "brak"
 
     totals: list[float] = []
     h_goals: list[float] = []
@@ -272,9 +344,13 @@ def venue_last_matches_summary(
         ag = float(r["away_goals_num"])
         tot = hg + ag
         totals.append(tot)
-        h_goals.append(hg)
-        a_goals.append(ag)
         seq_items.append(f"{int(hg)}:{int(ag)} ({int(tot)})")
+        if r["home_norm"] == hn:
+            h_goals.append(hg)
+            a_goals.append(ag)
+        else:
+            h_goals.append(ag)
+            a_goals.append(hg)
 
     n = len(totals)
     stats: dict[str, object] = {
@@ -298,7 +374,7 @@ def venue_last_matches_summary(
             "suma": (sub["home_goals_num"] + sub["away_goals_num"]).astype(int),
         }
     ).iloc[::-1]
-    return stats, view
+    return stats, view, scope
 
 
 def poisson_over_prob(lam: float, line: float) -> float:
@@ -347,16 +423,16 @@ def append_coupon_log(coupon_rows: list[dict[str, object]], ako: float, stake: f
             )
 
 
-def _fmt_l10(stats: tuple[float | None, float | None, float | None, int]) -> tuple[str, str]:
+def _fmt_stats(stats: tuple[float | None, float | None, float | None, int], label_empty: str = "brak danych") -> tuple[str, str]:
     gf, ga, tot, n = stats
     if gf is None or ga is None or tot is None:
-        return "—", "brak meczów w lidze"
-    return f"{tot:.2f}", f"strzelone {gf:.2f} / stracone {ga:.2f} (n={n})"
+        return "—", label_empty
+    return f"{tot:.2f}", f"GF {gf:.2f} / GA {ga:.2f} (n={n})"
 
 
 def main() -> None:
     st.set_page_config(page_title="Hockey-Goals", layout="wide")
-    st.title("Hockey-Goals — L10 w lidze, H2H u gospodarza i EV%")
+    st.title("Hockey-Goals — shrinkage do ligi, split dom/wyjazd i H2H")
 
     registry = load_registry()
     hist = load_history()
@@ -380,6 +456,9 @@ def main() -> None:
     with st.sidebar:
         st.header("Liga i filtry")
         selected_league = st.selectbox("Liga", league_options)
+        prior_strength = st.slider("Siła ściągania do ligi (prior)", min_value=2.0, max_value=30.0, value=12.0, step=1.0)
+        h2h_weight = st.slider("Waga H2H u gospodarza w sygnale", min_value=0.0, max_value=0.40, value=0.15, step=0.05)
+
         daily_filtered = (
             daily[daily["league_canon"].astype(str) == selected_league]
             if not daily.empty and "league_canon" in daily.columns
@@ -396,6 +475,7 @@ def main() -> None:
         if not hist.empty and "league_canon" in hist.columns
         else pd.DataFrame()
     )
+    league_team_avg = league_baseline_team_goals(league_hist, fallback_team_avg=3.05)
 
     match_choices: dict[str, tuple[str, str, str]] = {}
     if not daily_filtered.empty:
@@ -436,51 +516,101 @@ def main() -> None:
             away_team = teams_pool[1] if len(teams_pool) > 1 else home_team
             match_date = datetime.today().strftime("%Y-%m-%d")
 
-        st.caption(f"Liga: {selected_league}  •  Data: {match_date}  •  Średnie liczone z ostatnich 10 meczów w lidze")
+        st.caption(
+            f"Liga: {selected_league}  •  Data: {match_date}  •  Średnia ligowa (na drużynę): {league_team_avg:.2f} GF"
+        )
 
+        # L10 w lidze
         h_l10 = league_last_n_stats(league_hist, home_team, last_n=10)
         a_l10 = league_last_n_stats(league_hist, away_team, last_n=10)
+
+        # Split dom/wyjazd: sezon + L10
+        h_home_split = venue_split_stats(league_hist, home_team, "home", match_date, last_n=10)
+        a_away_split = venue_split_stats(league_hist, away_team, "away", match_date, last_n=10)
+
         h_rest, h_b2b = team_rest_days(league_hist, home_team, match_date)
         a_rest, a_b2b = team_rest_days(league_hist, away_team, match_date)
 
-        hl_val, hl_sub = _fmt_l10(h_l10)
-        al_val, al_sub = _fmt_l10(a_l10)
+        hl_val, hl_sub = _fmt_stats(h_l10, "brak L10")
+        al_val, al_sub = _fmt_stats(a_l10, "brak L10")
+        hs_val, hs_sub = _fmt_stats(h_home_split["season"], "brak sezonu dom")
+        hhl_val, hhl_sub = _fmt_stats(h_home_split["last_n"], "brak L10 dom")
+        as_val, as_sub = _fmt_stats(a_away_split["season"], "brak sezonu wyjazd")
+        aal_val, aal_sub = _fmt_stats(a_away_split["last_n"], "brak L10 wyjazd")
 
         m1, m2 = st.columns(2)
-        m1.metric(f"{home_team} — śr. L10", hl_val, hl_sub)
-        m2.metric(f"{away_team} — śr. L10", al_val, al_sub)
+        m1.metric(f"{home_team} — L10 (suma)", hl_val, hl_sub)
+        m2.metric(f"{away_team} — L10 (suma)", al_val, al_sub)
+
+        s1, s2 = st.columns(2)
+        s1.metric(f"{home_team} — dom sezon", hs_val, hs_sub)
+        s2.metric(f"{home_team} — dom L10", hhl_val, hhl_sub)
+
+        s3, s4 = st.columns(2)
+        s3.metric(f"{away_team} — wyjazd sezon", as_val, as_sub)
+        s4.metric(f"{away_team} — wyjazd L10", aal_val, aal_sub)
 
         r1, r2 = st.columns(2)
-        r1.metric(
-            f"Odpoczynek {home_team}",
-            f"{h_rest} d" if h_rest is not None else "—",
-            "Back-to-back" if h_b2b else "OK",
-        )
-        r2.metric(
-            f"Odpoczynek {away_team}",
-            f"{a_rest} d" if a_rest is not None else "—",
-            "Back-to-back" if a_b2b else "OK",
-        )
+        r1.metric(f"Odpoczynek {home_team}", f"{h_rest} d" if h_rest is not None else "—", "B2B" if h_b2b else "OK")
+        r2.metric(f"Odpoczynek {away_team}", f"{a_rest} d" if a_rest is not None else "—", "B2B" if a_b2b else "OK")
 
         st.divider()
-        st.subheader(f"Ostatnie mecze {home_team} vs {away_team} u gospodarza")
-        venue_scope = "liga"
-        v_stats, v_df = venue_last_matches_summary(league_hist, home_team, away_team, limit=5)
-        if int(v_stats["games"] or 0) == 0 and not hist.empty:
-            v_stats, v_df = venue_last_matches_summary(hist, home_team, away_team, limit=5)
-            venue_scope = "wszystkie pliki (2022–2026)"
+        st.subheader(f"Head-to-head — do 10 ostatnich meczów u gospodarza ({home_team})")
+        h2h_stats, h2h_df, h2h_scope = h2h_at_home_summary(league_hist, home_team, away_team, limit=10)
+        if int(h2h_stats["games"] or 0) == 0 and not hist.empty:
+            h2h_stats, h2h_df, h2h_scope = h2h_at_home_summary(hist, home_team, away_team, limit=10)
 
-        if int(v_stats["games"] or 0) == 0:
-            st.caption(
-                f"Brak meczów {home_team} vs {away_team} rozegranych w domu u gospodarza (2022–2026)."
-            )
+        if int(h2h_stats["games"] or 0) == 0:
+            st.caption("Brak meczów H2H w załadowanym archiwum (do uzupełnienia backfill NHL 2022–2026).")
         else:
-            st.caption(f"Źródło: {venue_scope}  •  Ostatnie wyniki (suma): {v_stats['goals_seq']}")
-            v1, v2, v3 = st.columns(3)
-            v1.metric("Śr. bramek H2H (dom)", f"{float(v_stats['avg_total']):.2f}", f"mecze: {v_stats['games']}")
-            v2.metric(f"Śr. {home_team}", f"{float(v_stats['home_gf_avg']):.2f}", "GF u siebie")
-            v3.metric(f"Śr. {away_team}", f"{float(v_stats['away_gf_avg']):.2f}", "GA u siebie")
-            st.dataframe(v_df, use_container_width=True, hide_index=True)
+            st.caption(f"Źródło: {h2h_scope}  •  Wyniki (suma): {h2h_stats['goals_seq']}")
+            h1, h2, h3 = st.columns(3)
+            h1.metric("Śr. bramek H2H", f"{float(h2h_stats['avg_total']):.2f}", f"mecze: {h2h_stats['games']}")
+            h2.metric(f"GF {home_team} (H2H)", f"{float(h2h_stats['home_gf_avg']):.2f}", "w domu")
+            h3.metric(f"GF {away_team} (H2H)", f"{float(h2h_stats['away_gf_avg']):.2f}", "u gospodarza")
+            st.dataframe(h2h_df, use_container_width=True, hide_index=True)
+
+        # Sygnał łączony ze ściąganiem do średniej ligi
+        h_l10_gf, h_l10_ga, _, h_l10_n = h_l10
+        a_l10_gf, a_l10_ga, _, a_l10_n = a_l10
+        hs_gf, hs_ga, _, hs_n = h_home_split["season"]
+        hhl_gf, hhl_ga, _, hhl_n = h_home_split["last_n"]
+        as_gf, as_ga, _, as_n = a_away_split["season"]
+        aal_gf, aal_ga, _, aal_n = a_away_split["last_n"]
+
+        h_gf_shrunk = (
+            0.40 * shrink_to_league(h_l10_gf, h_l10_n, league_team_avg, prior_strength)
+            + 0.35 * shrink_to_league(hs_gf, hs_n, league_team_avg, prior_strength)
+            + 0.25 * shrink_to_league(hhl_gf, hhl_n, league_team_avg, prior_strength)
+        )
+        h_ga_shrunk = (
+            0.40 * shrink_to_league(h_l10_ga, h_l10_n, league_team_avg, prior_strength)
+            + 0.35 * shrink_to_league(hs_ga, hs_n, league_team_avg, prior_strength)
+            + 0.25 * shrink_to_league(hhl_ga, hhl_n, league_team_avg, prior_strength)
+        )
+        a_gf_shrunk = (
+            0.40 * shrink_to_league(a_l10_gf, a_l10_n, league_team_avg, prior_strength)
+            + 0.35 * shrink_to_league(as_gf, as_n, league_team_avg, prior_strength)
+            + 0.25 * shrink_to_league(aal_gf, aal_n, league_team_avg, prior_strength)
+        )
+        a_ga_shrunk = (
+            0.40 * shrink_to_league(a_l10_ga, a_l10_n, league_team_avg, prior_strength)
+            + 0.35 * shrink_to_league(as_ga, as_n, league_team_avg, prior_strength)
+            + 0.25 * shrink_to_league(aal_ga, aal_n, league_team_avg, prior_strength)
+        )
+
+        lam_home = max(0.5, (h_gf_shrunk + a_ga_shrunk) / 2.0)
+        lam_away = max(0.5, (a_gf_shrunk + h_ga_shrunk) / 2.0)
+        lam_total = lam_home + lam_away
+
+        if int(h2h_stats["games"] or 0) > 0 and h2h_stats["avg_total"] is not None:
+            h2h_tot = float(h2h_stats["avg_total"])
+            h2h_n = int(h2h_stats["games"])
+            eff_w = h2h_weight * (h2h_n / (h2h_n + 4.0))
+            lam_total = (1.0 - eff_w) * lam_total + eff_w * h2h_tot
+            ratio = lam_total / max(1.0, (lam_home + lam_away))
+            lam_home *= ratio
+            lam_away *= ratio
 
         st.divider()
         st.subheader("Kalkulator linii i EV%")
@@ -490,7 +620,7 @@ def main() -> None:
 
         if market == "Suma Over":
             lines = [round(3.5 + i * 1.0, 1) for i in range(13)]
-            default_line = 4.5
+            default_line = 5.5
         else:
             lines = [round(0.5 + i * 1.0, 1) for i in range(8)]
             default_line = 2.5
@@ -498,32 +628,29 @@ def main() -> None:
         line = k2.selectbox("Linia", lines, index=lines.index(default_line))
         odds = k3.number_input("Kurs", min_value=1.01, max_value=20.0, value=1.85, step=0.05)
 
-        h_gf, h_ga, _, _ = h_l10
-        a_gf, a_ga, _, _ = a_l10
-        if h_gf is not None and h_ga is not None and a_gf is not None and a_ga is not None:
-            lam_h = max(0.5, (h_gf + a_ga) / 2.0)
-            lam_a = max(0.5, (a_gf + h_ga) / 2.0)
-            if market == "Gospodarze Over":
-                model_prob = poisson_over_prob(lam_h, line)
-            elif market == "Goście Over":
-                model_prob = poisson_over_prob(lam_a, line)
-            else:
-                model_prob = poisson_over_prob(lam_h + lam_a, line)
-            default_prob_pct = round(model_prob * 100.0, 1)
+        if market == "Gospodarze Over":
+            model_prob = poisson_over_prob(lam_home, line)
+            proj_txt = f"λ dom: {lam_home:.2f}"
+        elif market == "Goście Over":
+            model_prob = poisson_over_prob(lam_away, line)
+            proj_txt = f"λ goście: {lam_away:.2f}"
         else:
-            default_prob_pct = 50.0
+            model_prob = poisson_over_prob(lam_total, line)
+            proj_txt = f"λ suma: {lam_total:.2f}"
 
         prob_pct = k4.number_input(
-            "Prawdopodobieństwo (%)", min_value=1.0, max_value=99.0, value=float(default_prob_pct), step=0.5
+            "Prawdopodobieństwo (%)", min_value=1.0, max_value=99.0, value=round(model_prob * 100.0, 1), step=0.5
         )
         prob = prob_pct / 100.0
         fair_odds = (1.0 / prob) if prob > 0 else 0.0
         ev_pct = (prob * odds - 1.0) * 100.0
 
+        st.caption(f"Sygnał modelu ({proj_txt}) • Fair z modelu: {(1.0 / model_prob):.2f}" if model_prob > 0 else f"Sygnał: {proj_txt}")
+
         e1, e2, e3 = st.columns(3)
         e1.metric("Fair Odds", f"{fair_odds:.2f}")
         e2.metric("EV%", f"{ev_pct:+.2f}%")
-        e3.metric("Status", "+EV" if ev_pct > 0 else "PASS / FOMO")
+        e3.metric("Status", "+EV" if ev_pct >= 3.0 else ("BORDERLINE" if ev_pct > 0 else "PASS / FOMO"))
 
         if st.button("Dodaj do kuponu", type="primary"):
             st.session_state.coupon.append(
