@@ -1,8 +1,7 @@
 from __future__ import annotations
 
 import csv
-import os
-from datetime import date, datetime, timedelta
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -14,7 +13,6 @@ MATCHES_DIR = DATA_DIR / "hockey"
 DAILY_PATH = DATA_DIR / "daily_matches.csv"
 
 NHL_SCORE_URL = "https://api-web.nhle.com/v1/score/{day}"
-API_SPORTS_GAMES_URL = "https://v1.hockey.api-sports.io/games"
 
 FIELDS = [
     "date",
@@ -64,51 +62,11 @@ def fetch_nhl_day(target_date: str) -> tuple[list[dict[str, Any]], list[dict[str
     return finished, upcoming
 
 
-def fetch_api_sports_day(target_date: str, api_key: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    headers = {"x-apisports-key": api_key}
-    resp = requests.get(API_SPORTS_GAMES_URL, params={"date": target_date}, headers=headers, timeout=20)
-    resp.raise_for_status()
-    payload = resp.json()
-
-    finished: list[dict[str, Any]] = []
-    upcoming: list[dict[str, Any]] = []
-
-    for g in payload.get("response", []):
-        league_name = str((g.get("league") or {}).get("name", "HOCKEY"))
-        teams = g.get("teams") or {}
-        scores = g.get("scores") or {}
-        status = str(((g.get("status") or {}).get("short")) or "")
-        row = {
-            "date": target_date,
-            "league": league_name,
-            "home_team": str((teams.get("home") or {}).get("name", "Unknown")),
-            "away_team": str((teams.get("away") or {}).get("name", "Unknown")),
-            "home_goals": scores.get("home", "") if scores.get("home") is not None else "",
-            "away_goals": scores.get("away", "") if scores.get("away") is not None else "",
-            "game_state": status,
-        }
-        if status in {"FT", "AOT", "AP", "FINAL"}:
-            finished.append(row)
-        else:
-            upcoming.append(row)
-
-    return finished, upcoming
-
-
-def _load_existing(path: Path) -> dict[tuple[str, str, str, str], dict[str, Any]]:
-    rows: dict[tuple[str, str, str, str], dict[str, Any]] = {}
+def _load_existing(path: Path) -> list[dict[str, Any]]:
     if not path.exists():
-        return rows
+        return []
     with path.open("r", encoding="utf-8", newline="") as f:
-        for r in csv.DictReader(f):
-            key = (
-                r.get("date", ""),
-                r.get("league", ""),
-                r.get("home_team", ""),
-                r.get("away_team", ""),
-            )
-            rows[key] = r
-    return rows
+        return list(csv.DictReader(f))
 
 
 def _save_rows(path: Path, rows: list[dict[str, Any]]) -> None:
@@ -124,31 +82,25 @@ def main() -> None:
     MATCHES_DIR.mkdir(parents=True, exist_ok=True)
     today = date.today()
     today_str = today.isoformat()
-    api_key = os.getenv("HOCKEY_API_KEY", "").strip()
 
+    # 1. Aktualizacja historii NHL z ostatnich 7 dni
     by_year: dict[int, list[dict[str, Any]]] = {}
     for offset in range(7, -1, -1):
-        d_str = (today - timedelta(days=offset)).isoformat()
-        yr = datetime.strptime(d_str, "%Y-%m-%d").year
-
+        d = today - timedelta(days=offset)
+        d_str = d.isoformat()
         try:
             finished_nhl, _ = fetch_nhl_day(d_str)
             for row in finished_nhl:
-                by_year.setdefault(yr, []).append(row)
+                by_year.setdefault(d.year, []).append(row)
         except Exception as exc:
             print(f"[WARN] NHL {d_str}: {exc}")
 
-        if api_key:
-            try:
-                finished_api, _ = fetch_api_sports_day(d_str, api_key)
-                for row in finished_api:
-                    by_year.setdefault(yr, []).append(row)
-            except Exception as exc:
-                print(f"[WARN] API-Sports {d_str}: {exc}")
-
     for yr, new_rows in by_year.items():
         path = MATCHES_DIR / f"hockey_matches_{yr}.csv"
-        existing = _load_existing(path)
+        existing = {
+            (r.get("date", ""), r.get("league", ""), r.get("home_team", ""), r.get("away_team", "")): r
+            for r in _load_existing(path)
+        }
         for r in new_rows:
             key = (r["date"], r["league"], r["home_team"], r["away_team"])
             existing[key] = r
@@ -156,25 +108,22 @@ def main() -> None:
         _save_rows(path, merged)
         print(f"[OK] {path.name}: {len(merged)} meczów")
 
-    daily_all: list[dict[str, Any]] = []
+    # 2. Aktualizacja daily_matches.csv: podmieniamy tylko NHL, zostawiamy ręczne ligi europejskie
+    manual_non_nhl = [
+        r for r in _load_existing(DAILY_PATH)
+        if str(r.get("league", "")).strip().upper() != "NHL"
+    ]
+    nhl_today: list[dict[str, Any]] = []
     try:
         fin_n, up_n = fetch_nhl_day(today_str)
-        daily_all.extend(up_n + fin_n)
+        nhl_today = up_n + fin_n
     except Exception as exc:
         print(f"[WARN] NHL daily {today_str}: {exc}")
 
-    if api_key:
-        try:
-            fin_a, up_a = fetch_api_sports_day(today_str, api_key)
-            daily_all.extend(up_a + fin_a)
-        except Exception as exc:
-            print(f"[WARN] API-Sports daily {today_str}: {exc}")
-    else:
-        print("[INFO] Brak HOCKEY_API_KEY — pomijam API-Sports (tryb NHL + ręczny daily_matches.csv)")
-
-    if daily_all:
-        _save_rows(DAILY_PATH, daily_all)
-        print(f"[OK] {DAILY_PATH.name}: {len(daily_all)} meczów na dziś ({today_str})")
+    merged_daily = manual_non_nhl + nhl_today
+    if merged_daily:
+        _save_rows(DAILY_PATH, merged_daily)
+        print(f"[OK] {DAILY_PATH.name}: {len(merged_daily)} meczów ({len(manual_non_nhl)} ręcznych EU + {len(nhl_today)} NHL)")
 
 
 if __name__ == "__main__":
