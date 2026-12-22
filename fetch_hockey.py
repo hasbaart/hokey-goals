@@ -3,6 +3,7 @@ from __future__ import annotations
 import csv
 import os
 import re
+import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -17,6 +18,13 @@ DAILY_PATH = DATA_DIR / "daily_matches.csv"
 
 NHL_SCORE_URL = "https://api-web.nhle.com/v1/score/{day}"
 NHL_GITHUB_URL = os.environ.get("NHL_GITHUB_URL", "").strip()
+
+NHL_TEAMS = [
+    "ANA", "BOS", "BUF", "CGY", "CAR", "CHI", "COL", "CBJ",
+    "DAL", "DET", "EDM", "FLA", "LAK", "MIN", "MTL", "NSH",
+    "NJD", "NYI", "NYR", "OTT", "PHI", "PIT", "SJS", "SEA",
+    "STL", "TBL", "TOR", "UTA", "VAN", "VGK", "WSH", "WPG",
+]
 
 LEAGUE_MAP: dict[str, str] = {
     "nhl": "NHL",
@@ -48,6 +56,4 @@ BETEXPLORER_URLS: dict[str, str] = {
     "Finlandia 1": os.environ.get("BE_URL_FINLANDIA_1", "").strip(),
     "Finlandia 2": os.environ.get("BE_URL_FINLANDIA_2", "").strip(),
     "Francja": os.environ.get("BE_URL_FRANCJA", "").strip(),
-    "Kazachstan": os.environ.get("BE_URL_KAZACHSTAN", "").strip(),
-    "Niemcy": os.environ.get("BE_URL_NIEMCY", "").strip(),
-    "Norwegia":
+    "Kazachstan": os.environ.get
