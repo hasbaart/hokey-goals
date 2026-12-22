@@ -14,7 +14,9 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests
-      - run: python fetch_hockey.py
+      - env:
+          HOCKEY_API_KEY: ${{ secrets.HOCKEY_API_KEY }}
+        run: python fetch_hockey.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
