@@ -270,8 +270,8 @@ def h2h_summary_and_df(
     return stats, sub[available].iloc[::-1]
 
 
-def poisson_over_prob(lam_home: float, lam_away: float, line: float) -> float:
-    total_lam = max(0.2, lam_home + lam_away)
+def poisson_over_prob(lam: float, line: float) -> float:
+    total_lam = max(0.2, lam)
     cutoff = math.floor(line)
     cdf = sum(math.exp(-total_lam) * (total_lam**k) / math.factorial(k) for k in range(cutoff + 1))
     return max(0.0, min(1.0, 1.0 - cdf))
@@ -434,10 +434,18 @@ def main() -> None:
 
         st.divider()
         st.subheader("Kalkulator linii i EV%")
-        lines = [round(3.5 + i * 1.0, 1) for i in range(13)]
+        market_options = ["Suma Over", "Gospodarze Over", "Goście Over"]
         k1, k2, k3, k4 = st.columns(4)
-        market = k1.selectbox("Rynek", ["Over", "Under"])
-        line = k2.selectbox("Linia", lines, index=lines.index(4.5))
+        market = k1.selectbox("Rynek", market_options, index=0)
+
+        if market == "Suma Over":
+            lines = [round(3.5 + i * 1.0, 1) for i in range(13)]
+            default_line = 4.5
+        else:
+            lines = [round(0.5 + i * 1.0, 1) for i in range(8)]
+            default_line = 2.5
+
+        line = k2.selectbox("Linia", lines, index=lines.index(default_line))
         odds = k3.number_input("Kurs", min_value=1.01, max_value=20.0, value=1.85, step=0.05)
 
         h_gf, h_ga, _, _ = h_l10
@@ -445,8 +453,12 @@ def main() -> None:
         if h_gf is not None and h_ga is not None and a_gf is not None and a_ga is not None:
             lam_h = max(0.5, (h_gf + a_ga) / 2.0)
             lam_a = max(0.5, (a_gf + h_ga) / 2.0)
-            p_over = poisson_over_prob(lam_h, lam_a, line)
-            model_prob = p_over if market == "Over" else (1.0 - p_over)
+            if market == "Gospodarze Over":
+                model_prob = poisson_over_prob(lam_h, line)
+            elif market == "Goście Over":
+                model_prob = poisson_over_prob(lam_a, line)
+            else:
+                model_prob = poisson_over_prob(lam_h + lam_a, line)
             default_prob_pct = round(model_prob * 100.0, 1)
         else:
             default_prob_pct = 50.0
