@@ -1,12 +1,29 @@
 date,league,home_team,away_team,home_goals,away_goals,game_state
-2026-12-22,NHL,TBL,STL,,,FUT
-2026-12-22,NHL,NYI,BOS,,,FUT
-2026-12-22,NHL,NYR,NJD,,,FUT
-2026-12-22,NHL,PIT,BUF,,,FUT
-2026-12-22,NHL,CBJ,MTL,,,FUT
-2026-12-22,NHL,DET,TOR,,,FUT
-2026-12-22,NHL,NSH,WPG,,,FUT
-2026-12-22,NHL,DAL,CGY,,,FUT
-2026-12-22,NHL,MIN,LAK,,,FUT
-2026-12-22,NHL,ANA,VGK,,,FUT
-2026-12-22,NHL,SEA,SJS,,,FUT
+2026-12-22,Austria,Graz,Valpusteria,,,NS
+2026-12-22,Austria,Black Wings Linz,Milano,,,NS
+2026-12-22,Austria,HK Olimpija,Vienna,,,NS
+2026-12-22,Austria,Innsbruck,Ferencvaros,,,NS
+2026-12-22,Austria,Villach,Fehervar AV19,,,NS
+2026-12-22,Austria,Vorarlberg,Bolzano,,,NS
+2026-12-22,Czechy 1,Czeskie Budziejowice,Olomuniec,,,NS
+2026-12-22,Czechy 1,Vitkovice,Litwinow,,,NS
+2026-12-22,Czechy 1,Kometa Brno,Mountfield HK,,,NS
+2026-12-22,Czechy 1,Liberec,Kladno,,,NS
+2026-12-22,Czechy 1,Pardubice,Karlowe Wary,,,NS
+2026-12-22,Czechy 1,Sparta Praga,Mlada Boleslaw,,,NS
+2026-12-22,Dania,Frederikshavn,Sonderjyske,,,NS
+2026-12-22,Dania,Rungsted,Aalborg,,,NS
+2026-12-22,Polska,Comarch Cracovia,Unia Oswiecim,,,NS
+2026-12-22,Polska,GKS Katowice,GKS Tychy,,,NS
+2026-12-22,Polska,KH Energa Torun,Podhale,,,NS
+2026-12-22,Polska,JKH GKS,Polonia Bytom,,,NS
+2026-12-22,Slowacja 1,Michalovce,Spisska Nova Ves,,,NS
+2026-12-22,Slowacja 1,B. Bystrica,Nitra,,,NS
+2026-12-22,Slowacja 1,Zilina,Slovan Bratyslawa,,,NS
+2026-12-22,Slowacja 1,L. Mikulas,Kosice,,,NS
+2026-12-22,Slowacja 1,Zvolen,Trencin,,,NS
+2026-12-22,Szwajcaria,Ajoie,Rapperswil-Jona,,,NS
+2026-12-22,Szwajcaria,Davos,Biel,,,NS
+2026-12-22,Szwajcaria,Kloten,Zurich,,,NS
+2026-12-22,Szwajcaria,Lugano,Ambri-Piotta,,,NS
+2026-12-22,Szwajcaria,Zug,Bern,,,NS
