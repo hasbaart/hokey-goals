@@ -569,6 +569,127 @@ def poisson_over_prob(lam: float, line: float) -> float:
     return max(0.0, min(1.0, 1.0 - cdf))
 
 
+def build_top10_over45(
+    hist: pd.DataFrame,
+    daily: pd.DataFrame,
+    target_date: str,
+    settlement: str = "REG",
+    prior_strength: float = 12.0,
+    h2h_weight: float = 0.15,
+    base_odds: float = 1.65,
+    line: float = 4.5,
+) -> pd.DataFrame:
+    if daily.empty:
+        return pd.DataFrame()
+
+    df_d = daily.copy()
+    df_d["date_str"] = pd.to_datetime(df_d["date"], errors="coerce").dt.strftime("%Y-%m-%d")
+    sub = df_d[(df_d["date_str"] == target_date) & (df_d["league_canon"].astype(str).str.upper() != "NHL")]
+    if sub.empty:
+        sub = df_d[df_d["league_canon"].astype(str).str.upper() != "NHL"]
+    if sub.empty:
+        return pd.DataFrame()
+
+    rows: list[dict[str, object]] = []
+    for _, r in sub.iterrows():
+        lg = str(r.get("league_canon") or r.get("league") or "").strip()
+        h = display_team_name(r.get("home_team", ""))
+        a = display_team_name(r.get("away_team", ""))
+        if not (lg and h and a):
+            continue
+
+        lg_hist = hist[hist["league_canon"].astype(str) == lg] if not hist.empty else pd.DataFrame()
+        lg_avg = league_baseline_team_goals(lg_hist, fallback_team_avg=3.05, settlement=settlement)
+
+        h_l10 = league_last_n_stats(lg_hist, h, last_n=10, settlement=settlement)
+        a_l10 = league_last_n_stats(lg_hist, a, last_n=10, settlement=settlement)
+        h_split = venue_split_stats(lg_hist, h, "home", target_date, last_n=10, settlement=settlement)
+        a_split = venue_split_stats(lg_hist, a, "away", target_date, last_n=10, settlement=settlement)
+
+        h_gf = (
+            0.40 * shrink_to_league(h_l10[0], h_l10[3], lg_avg, prior_strength)
+            + 0.35 * shrink_to_league(h_split["season"][0], h_split["season"][3], lg_avg, prior_strength)
+            + 0.25 * shrink_to_league(h_split["last_n"][0], h_split["last_n"][3], lg_avg, prior_strength)
+        )
+        h_ga = (
+            0.40 * shrink_to_league(h_l10[1], h_l10[3], lg_avg, prior_strength)
+            + 0.35 * shrink_to_league(h_split["season"][1], h_split["season"][3], lg_avg, prior_strength)
+            + 0.25 * shrink_to_league(h_split["last_n"][1], h_split["last_n"][3], lg_avg, prior_strength)
+        )
+        a_gf = (
+            0.40 * shrink_to_league(a_l10[0], a_l10[3], lg_avg, prior_strength)
+            + 0.35 * shrink_to_league(a_split["season"][0], a_split["season"][3], lg_avg, prior_strength)
+            + 0.25 * shrink_to_league(a_split["last_n"][0], a_split["last_n"][3], lg_avg, prior_strength)
+        )
+        a_ga = (
+            0.40 * shrink_to_league(a_l10[1], a_l10[3], lg_avg, prior_strength)
+            + 0.35 * shrink_to_league(a_split["season"][1], a_split["season"][3], lg_avg, prior_strength)
+            + 0.25 * shrink_to_league(a_split["last_n"][1], a_split["last_n"][3], lg_avg, prior_strength)
+        )
+
+        lam_total = max(1.0, (h_gf + a_ga) / 2.0 + (a_gf + h_ga) / 2.0)
+        h2h_stats, _, _ = h2h_at_home_summary(lg_hist, h, a, limit=10, settlement=settlement)
+        if int(h2h_stats["games"] or 0) > 0 and h2h_stats["avg_total"] is not None:
+            h2h_n = int(h2h_stats["games"])
+            eff_w = h2h_weight * (h2h_n / (h2h_n + 4.0))
+            lam_total = (1.0 - eff_w) * lam_total + eff_w * float(h2h_stats["avg_total"])
+
+        p_o45 = poisson_over_prob(lam_total, line)
+        h_tend = over_clearance_stats_reg(lg_hist, h, line=line, last_n=15, settlement=settlement)
+        a_tend = over_clearance_stats_reg(lg_hist, a, line=line, last_n=15, settlement=settlement)
+
+        q_avg = 0.5 * (float(h_tend["quality_idx"]) + float(a_tend["quality_idx"]))
+        ot_traps = int(h_tend["ot_trap_n"]) + int(a_tend["ot_trap_n"])
+        bare_avg = 0.5 * (float(h_tend["bare_share_pct"]) + float(a_tend["bare_share_pct"]))
+
+        ot_penalty = 0.03 * ot_traps if settlement == "REG" else 0.0
+        q_bonus = (q_avg - 50.0) * 0.0015
+        adj_prob = max(0.05, min(0.95, p_o45 + q_bonus - ot_penalty))
+        fair_odds = 1.0 / adj_prob
+        ev_pct = (adj_prob * base_odds - 1.0) * 100.0
+
+        if adj_prob >= 0.72 and ot_traps <= 2:
+            status = "TOP PICK"
+        elif settlement == "REG" and ot_traps >= 4:
+            status = "UWAGA OT/SO"
+        elif adj_prob >= 0.64:
+            status = "SOLID"
+        else:
+            status = "PASS / FOMO"
+
+        rows.append(
+            {
+                "date": target_date,
+                "league": lg,
+                "home_team": h,
+                "away_team": a,
+                "match": f"{h} vs {a}",
+                "lambda": round(lam_total, 2),
+                "prob_pct": round(adj_prob * 100.0, 1),
+                "fair_odds": round(fair_odds, 2),
+                "ev_pct": round(ev_pct, 1),
+                "q_idx": round(q_avg, 0),
+                "bare_pct": round(bare_avg, 0),
+                "ot_trap": ot_traps,
+                "status": status,
+            }
+        )
+
+    if not rows:
+        return pd.DataFrame()
+    out = pd.DataFrame(rows).sort_values(["prob_pct", "q_idx"], ascending=[False, False]).head(10).reset_index(drop=True)
+    out.insert(0, "rank", out.index + 1)
+    return out
+
+
+def _add_to_coupon(item: dict[str, object]) -> None:
+    coupon = st.session_state.coupon
+    key = (item["league"], item["match"], item["market"], item["settlement"], item["line"])
+    existing_keys = {(x["league"], x["match"], x["market"], x["settlement"], x["line"]) for x in coupon}
+    if key not in existing_keys:
+        coupon.append(item)
+
+
 def append_coupon_log(coupon_rows: list[dict[str, object]], ako: float, stake: float) -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     file_exists = RESULTS_LOG_PATH.exists()
@@ -673,29 +794,31 @@ def main() -> None:
             f"XLSX: {xlsx_used.name if xlsx_used else 'brak'}"
         )
 
-    league_hist = (
-        hist[hist["league_canon"].astype(str) == selected_league]
-        if not hist.empty and "league_canon" in hist.columns
-        else pd.DataFrame()
+    coupon_count = len(st.session_state.coupon)
+    tab_match, tab_top10, tab_coupon = st.tabs(
+        ["Mecz dnia", "Top 10", f"Kupon ({coupon_count})"]
     )
-    league_team_avg = league_baseline_team_goals(league_hist, fallback_team_avg=3.05, settlement=settlement)
 
-    match_choices: dict[str, tuple[str, str, str]] = {}
-    if not daily_filtered.empty:
-        for idx, r in daily_filtered.iterrows():
-            h = display_team_name(r.get("home_team", ""))
-            a = display_team_name(r.get("away_team", ""))
-            d = str(r.get("date", "")).strip() or datetime.today().strftime("%Y-%m-%d")
-            st_txt = str(r.get("game_state", "")).strip()
-            if h and a:
-                label = f"{d} | {h} vs {a}" + (f" ({st_txt})" if st_txt else "")
-                match_choices[f"{label} #{idx}"] = (h, a, d)
+    with tab_match:
+        league_hist = (
+            hist[hist["league_canon"].astype(str) == selected_league]
+            if not hist.empty and "league_canon" in hist.columns
+            else pd.DataFrame()
+        )
+        league_team_avg = league_baseline_team_goals(league_hist, fallback_team_avg=3.05, settlement=settlement)
 
-    col_left, col_right = st.columns([2, 1])
+        match_choices: dict[str, tuple[str, str, str]] = {}
+        if not daily_filtered.empty:
+            for idx, r in daily_filtered.iterrows():
+                h = display_team_name(r.get("home_team", ""))
+                a = display_team_name(r.get("away_team", ""))
+                d = str(r.get("date", "")).strip() or datetime.today().strftime("%Y-%m-%d")
+                st_txt = str(r.get("game_state", "")).strip()
+                if h and a:
+                    label = f"{d} | {h} vs {a}" + (f" ({st_txt})" if st_txt else "")
+                    match_choices[f"{label} #{idx}"] = (h, a, d)
 
-    with col_left:
         st.subheader("Mecz dnia")
-
         teams_pool = sorted(
             list(
                 dict.fromkeys(
@@ -895,7 +1018,7 @@ def main() -> None:
             )
 
         if st.button("Dodaj do kuponu", type="primary"):
-            st.session_state.coupon.append(
+            _add_to_coupon(
                 {
                     "league": selected_league,
                     "match": f"{home_team} vs {away_team}",
@@ -909,20 +1032,96 @@ def main() -> None:
             )
             st.rerun()
 
-    with col_right:
-        st.subheader("Kupon testowy")
+    with tab_top10:
+        st.subheader("Top 10 — Europa Over 4.5 (z danego dnia)")
+        available_dates = (
+            sorted(
+                pd.to_datetime(daily["date"], errors="coerce").dropna().dt.strftime("%Y-%m-%d").unique().tolist(),
+                reverse=True,
+            )
+            if not daily.empty and "date" in daily.columns
+            else []
+        )
+        default_date = "2026-12-28" if "2026-12-28" in available_dates else (
+            available_dates[0] if available_dates else datetime.today().strftime("%Y-%m-%d")
+        )
+
+        c_dt, c_od = st.columns([2, 1])
+        target_date = c_dt.selectbox(
+            "Dzień terminarza",
+            options=available_dates or [default_date],
+            index=(available_dates.index(default_date) if default_date in available_dates else 0),
+        )
+        base_odds = c_od.number_input("Kurs referencyjny Over 4.5", min_value=1.10, max_value=5.00, value=1.65, step=0.05)
+
+        top10_df = build_top10_over45(
+            hist=hist,
+            daily=daily,
+            target_date=target_date,
+            settlement=settlement,
+            prior_strength=prior_strength,
+            h2h_weight=h2h_weight,
+            base_odds=base_odds,
+            line=4.5,
+        )
+
+        if top10_df.empty:
+            st.info("Brak meczów europejskich dla wybranego dnia w daily_matches.csv.")
+        else:
+            st.dataframe(
+                top10_df[
+                    ["rank", "league", "match", "lambda", "prob_pct", "fair_odds", "ev_pct", "q_idx", "bare_pct", "ot_trap", "status"]
+                ],
+                use_container_width=True,
+                hide_index=True,
+            )
+            st.markdown("#### Szybkie dodawanie do zakładki Kupon")
+            for _, row in top10_df.iterrows():
+                col_txt, col_btn = st.columns([5, 1])
+                col_txt.write(
+                    f"**#{int(row['rank'])} | {row['league']}** — {row['match']} "
+                    f"(λ {row['lambda']:.2f}, P: {row['prob_pct']:.1f}%, Q: {int(row['q_idx'])}, OT trap: {int(row['ot_trap'])}, {row['status']})"
+                )
+                if col_btn.button("Do kuponu", key=f"top10_add_{int(row['rank'])}_{row['league']}_{row['match']}"):
+                    _add_to_coupon(
+                        {
+                            "league": str(row["league"]),
+                            "match": str(row["match"]),
+                            "market": "Suma Over",
+                            "settlement": settlement,
+                            "line": 4.5,
+                            "odds": float(base_odds),
+                            "prob_pct": float(row["prob_pct"]),
+                            "ev_pct": float(row["ev_pct"]),
+                        }
+                    )
+                    st.rerun()
+
+    with tab_coupon:
+        st.subheader("Kupon")
         coupon = st.session_state.coupon
         if not coupon:
-            st.info("Brak pozycji na kuponie.")
+            st.info("Kupon jest pusty. Wybierz mecz w zakładce Mecz dnia lub Top 10.")
         else:
             st.dataframe(pd.DataFrame(coupon), use_container_width=True, hide_index=True)
+            for idx, item in enumerate(list(coupon)):
+                c_info, c_rm = st.columns([6, 1])
+                c_info.write(
+                    f"{idx + 1}. **{item['league']}** — {item['match']} | {item['market']} {item['line']} "
+                    f"({item['settlement']}) @ **{item['odds']:.2f}**"
+                )
+                if c_rm.button("Usuń", key=f"rm_coupon_{idx}"):
+                    st.session_state.coupon.pop(idx)
+                    st.rerun()
+
             ako = math.prod(float(item["odds"]) for item in coupon)
             stake = st.number_input("Stawka", min_value=1.0, max_value=10000.0, value=10.0, step=1.0)
-            st.metric("AKO", f"{ako:.2f}")
-            st.metric("Potencjalny zwrot", f"{ako * stake:.2f}")
+            m_ako, m_ret = st.columns(2)
+            m_ako.metric("AKO", f"{ako:.2f}")
+            m_ret.metric("Potencjalny zwrot", f"{ako * stake:.2f}")
 
             b1, b2 = st.columns(2)
-            if b1.button("Zapisz kupon do logu"):
+            if b1.button("Zapisz kupon do logu", type="primary"):
                 append_coupon_log(coupon, ako=ako, stake=stake)
                 st.success("Zapisano do data/results_log.csv")
             if b2.button("Wyczyść kupon"):
@@ -930,6 +1129,7 @@ def main() -> None:
                 st.rerun()
 
         if sheets:
+            st.divider()
             with st.expander("Audyt / tabele z XLSX"):
                 sheet_name = st.selectbox("Arkusz", list(sheets.keys()))
                 st.dataframe(sheets[sheet_name], use_container_width=True, hide_index=True)
