@@ -452,17 +452,18 @@ def main() -> None:
 
     registry, hist, daily_csv, sheets = load_registry(), load_history(), load_daily(), load_repo_workbook_sheets()
     st.session_state.setdefault("coupon", [])
+    st.session_state.setdefault("selected_date", datetime.today().strftime("%Y-%m-%d"))
+    st.session_state.setdefault("last_league", "")
 
     with st.sidebar:
         st.header("Terminarz i filtry")
-        selected_date_dt = st.date_input("Data meczów", value=datetime.today().date())
-        selected_date = selected_date_dt.strftime("%Y-%m-%d")
+
         days_ahead = st.slider("Podgląd naprzód (dni)", 1, 14, 7, 1)
         live_nhl = st.checkbox("NHL na żywo (okno 7+ dni)", value=True)
 
         daily_frames = [daily_csv]
         if live_nhl:
-            nhl_live = fetch_nhl_window_live(selected_date, days_ahead=days_ahead)
+            nhl_live = fetch_nhl_window_live(datetime.today().strftime("%Y-%m-%d"), days_ahead=days_ahead)
             if not nhl_live.empty:
                 daily_frames.append(nhl_live)
         daily = pd.concat(daily_frames, ignore_index=True) if daily_frames else pd.DataFrame()
@@ -477,7 +478,59 @@ def main() -> None:
             + (daily["league_canon"].dropna().astype(str).tolist() if not daily.empty and "league_canon" in daily.columns else [])
         )) or ["NHL"]
 
-        selected_league = st.selectbox("Liga", league_options)
+        # 1. Najpierw wybór ligi
+        default_lg_idx = league_options.index("Norwegia") if "Norwegia" in league_options else 0
+        selected_league = st.selectbox("Liga", league_options, index=default_lg_idx)
+
+        # Daty meczów dla wybranej ligi
+        league_dates_counts: dict[str, int] = {}
+        if not daily.empty and "date_str" in daily.columns:
+            sub_lg = daily[daily["league_canon"].astype(str) == selected_league]
+            if not sub_lg.empty:
+                vc = sub_lg["date_str"].dropna().value_counts().sort_index()
+                league_dates_counts = {str(k): int(v) for k, v in vc.items()}
+
+        if st.session_state["last_league"] != selected_league:
+            st.session_state["last_league"] = selected_league
+            if league_dates_counts:
+                today_str = datetime.today().strftime("%Y-%m-%d")
+                next_d = today_str if today_str in league_dates_counts else next(iter(league_dates_counts))
+                st.session_state["selected_date"] = next_d
+                st.session_state["sidebar_date_input"] = datetime.strptime(next_d, "%Y-%m-%d").date()
+
+        # 2. Potem data meczów
+        current_dt = datetime.strptime(st.session_state["selected_date"], "%Y-%m-%d").date()
+        picked_dt = st.date_input("Data meczów", value=current_dt, key="sidebar_date_input")
+        selected_date = picked_dt.strftime("%Y-%m-%d")
+        st.session_state["selected_date"] = selected_date
+
+        # Czerwone podświetlenie dat z meczami dla wybranej ligi
+        if league_dates_counts:
+            st.caption(f"Dni z meczami ({selected_league}) — zaznaczone na czerwono:")
+            pills_html = []
+            for d_str, cnt in league_dates_counts.items():
+                is_active = d_str == selected_date
+                bg = "#dc2626" if is_active else "rgba(220, 38, 38, 0.22)"
+                border = "#fca5a5" if is_active else "#ef4444"
+                pills_html.append(
+                    f"<span style='display:inline-block;margin:2px;padding:4px 8px;border-radius:8px;"
+                    f"background:{bg};border:1px solid {border};color:#fff;font-size:12px;font-weight:600;'>"
+                    f"{d_str[5:]} ({cnt})</span>"
+                )
+            st.markdown("".join(pills_html), unsafe_allow_html=True)
+
+            date_list = list(league_dates_counts.keys())
+            for i in range(0, len(date_list), 3):
+                cols = st.columns(3)
+                for j, d_str in enumerate(date_list[i : i + 3]):
+                    label = f"🔴 {d_str[5:]}" if d_str == selected_date else d_str[5:]
+                    if cols[j].button(label, key=f"jump_date_{selected_league}_{d_str}", use_container_width=True):
+                        st.session_state["selected_date"] = d_str
+                        st.session_state["sidebar_date_input"] = datetime.strptime(d_str, "%Y-%m-%d").date()
+                        st.rerun()
+        else:
+            st.caption(f"Brak dat w terminarzu dla: {selected_league}")
+
         settlement = st.radio("Rozliczenie", ["REG", "FT"], index=0, horizontal=True)
         prior_strength = st.slider("Prior do ligi", 2.0, 30.0, 12.0, 1.0)
         h2h_weight = st.slider("Waga H2H", 0.0, 0.40, 0.15, 0.05)
@@ -506,64 +559,62 @@ def main() -> None:
             )
             for idx, r in daily_filtered.iterrows() if r.get("home_team") and r.get("away_team")
         }
-        teams_pool = sorted(list(dict.fromkeys((league_hist["home_display"].dropna().astype(str).tolist() if not league_hist.empty else []) + (league_hist["away_display"].dropna().astype(str).tolist() if not league_hist.empty else []))))
-        if match_choices:
+
+        if not match_choices:
+            label = "Brak meczów dzisiaj" if selected_date == datetime.today().strftime("%Y-%m-%d") else f"Brak meczów ({selected_date})"
+            st.info(label)
+        else:
             picked = st.selectbox("Mecze w wybranym dniu", list(match_choices.keys()), format_func=lambda x: x.split(" #")[0])
             home_team, away_team, match_date = match_choices[picked]
-        else:
-            c_h, c_a, c_d = st.columns(3)
-            home_team = c_h.selectbox("Gospodarze", teams_pool, index=0 if teams_pool else None)
-            away_team = c_a.selectbox("Goście", teams_pool, index=1 if len(teams_pool) > 1 else 0)
-            match_date = c_d.text_input("Data", value=selected_date)
 
-        h_l10, a_l10 = league_last_n_stats(league_hist, home_team, 10, settlement), league_last_n_stats(league_hist, away_team, 10, settlement)
-        h_sp, a_sp = venue_split_stats(league_hist, home_team, "home", match_date, 10, settlement), venue_split_stats(league_hist, away_team, "away", match_date, 10, settlement)
-        h_rest, h_b2b = team_rest_days(league_hist, home_team, match_date)
-        a_rest, a_b2b = team_rest_days(league_hist, away_team, match_date)
+            h_l10, a_l10 = league_last_n_stats(league_hist, home_team, 10, settlement), league_last_n_stats(league_hist, away_team, 10, settlement)
+            h_sp, a_sp = venue_split_stats(league_hist, home_team, "home", match_date, 10, settlement), venue_split_stats(league_hist, away_team, "away", match_date, 10, settlement)
+            h_rest, h_b2b = team_rest_days(league_hist, home_team, match_date)
+            a_rest, a_b2b = team_rest_days(league_hist, away_team, match_date)
 
-        m1, m2 = st.columns(2)
-        m1.metric(f"{home_team} — L10", *_fmt_stats(h_l10))
-        m2.metric(f"{away_team} — L10", *_fmt_stats(a_l10))
-        r1, r2 = st.columns(2)
-        r1.metric(f"Odpoczynek {home_team}", f"{h_rest} d" if h_rest is not None else "—", "B2B" if h_b2b else "OK")
-        r2.metric(f"Odpoczynek {away_team}", f"{a_rest} d" if a_rest is not None else "—", "B2B" if a_b2b else "OK")
+            m1, m2 = st.columns(2)
+            m1.metric(f"{home_team} — L10", *_fmt_stats(h_l10))
+            m2.metric(f"{away_team} — L10", *_fmt_stats(a_l10))
+            r1, r2 = st.columns(2)
+            r1.metric(f"Odpoczynek {home_team}", f"{h_rest} d" if h_rest is not None else "—", "B2B" if h_b2b else "OK")
+            r2.metric(f"Odpoczynek {away_team}", f"{a_rest} d" if a_rest is not None else "—", "B2B" if a_b2b else "OK")
 
-        h2h_stats, h2h_df, h2h_scope = h2h_at_home_summary(league_hist, home_team, away_team, 10, settlement)
-        if int(h2h_stats["games"] or 0) > 0:
-            st.caption(f"H2H ({h2h_scope}): {h2h_stats['goals_seq']}")
-            st.dataframe(h2h_df, use_container_width=True, hide_index=True)
+            h2h_stats, h2h_df, h2h_scope = h2h_at_home_summary(league_hist, home_team, away_team, 10, settlement)
+            if int(h2h_stats["games"] or 0) > 0:
+                st.caption(f"H2H ({h2h_scope}): {h2h_stats['goals_seq']}")
+                st.dataframe(h2h_df, use_container_width=True, hide_index=True)
 
-        h_gf = 0.4 * shrink_to_league(h_l10[0], h_l10[3], league_team_avg, prior_strength) + 0.35 * shrink_to_league(h_sp["season"][0], h_sp["season"][3], league_team_avg, prior_strength) + 0.25 * shrink_to_league(h_sp["last_n"][0], h_sp["last_n"][3], league_team_avg, prior_strength)
-        h_ga = 0.4 * shrink_to_league(h_l10[1], h_l10[3], league_team_avg, prior_strength) + 0.35 * shrink_to_league(h_sp["season"][1], h_sp["season"][3], league_team_avg, prior_strength) + 0.25 * shrink_to_league(h_sp["last_n"][1], h_sp["last_n"][3], league_team_avg, prior_strength)
-        a_gf = 0.4 * shrink_to_league(a_l10[0], a_l10[3], league_team_avg, prior_strength) + 0.35 * shrink_to_league(a_sp["season"][0], a_sp["season"][3], league_team_avg, prior_strength) + 0.25 * shrink_to_league(a_sp["last_n"][0], a_sp["last_n"][3], league_team_avg, prior_strength)
-        a_ga = 0.4 * shrink_to_league(a_l10[1], a_l10[3], league_team_avg, prior_strength) + 0.35 * shrink_to_league(a_sp["season"][1], a_sp["season"][3], league_team_avg, prior_strength) + 0.25 * shrink_to_league(a_sp["last_n"][1], a_sp["last_n"][3], league_team_avg, prior_strength)
-        lam_total = max(1.0, (h_gf + a_ga) / 2.0 + (a_gf + h_ga) / 2.0)
-        if int(h2h_stats["games"] or 0) > 0 and h2h_stats["avg_total"] is not None:
-            eff_w = h2h_weight * (int(h2h_stats["games"]) / (int(h2h_stats["games"]) + 4.0))
-            lam_total = (1.0 - eff_w) * lam_total + eff_w * float(h2h_stats["avg_total"])
+            h_gf = 0.4 * shrink_to_league(h_l10[0], h_l10[3], league_team_avg, prior_strength) + 0.35 * shrink_to_league(h_sp["season"][0], h_sp["season"][3], league_team_avg, prior_strength) + 0.25 * shrink_to_league(h_sp["last_n"][0], h_sp["last_n"][3], league_team_avg, prior_strength)
+            h_ga = 0.4 * shrink_to_league(h_l10[1], h_l10[3], league_team_avg, prior_strength) + 0.35 * shrink_to_league(h_sp["season"][1], h_sp["season"][3], league_team_avg, prior_strength) + 0.25 * shrink_to_league(h_sp["last_n"][1], h_sp["last_n"][3], league_team_avg, prior_strength)
+            a_gf = 0.4 * shrink_to_league(a_l10[0], a_l10[3], league_team_avg, prior_strength) + 0.35 * shrink_to_league(a_sp["season"][0], a_sp["season"][3], league_team_avg, prior_strength) + 0.25 * shrink_to_league(a_sp["last_n"][0], a_sp["last_n"][3], league_team_avg, prior_strength)
+            a_ga = 0.4 * shrink_to_league(a_l10[1], a_l10[3], league_team_avg, prior_strength) + 0.35 * shrink_to_league(a_sp["season"][1], a_sp["season"][3], league_team_avg, prior_strength) + 0.25 * shrink_to_league(a_sp["last_n"][1], a_sp["last_n"][3], league_team_avg, prior_strength)
+            lam_total = max(1.0, (h_gf + a_ga) / 2.0 + (a_gf + h_ga) / 2.0)
+            if int(h2h_stats["games"] or 0) > 0 and h2h_stats["avg_total"] is not None:
+                eff_w = h2h_weight * (int(h2h_stats["games"]) / (int(h2h_stats["games"]) + 4.0))
+                lam_total = (1.0 - eff_w) * lam_total + eff_w * float(h2h_stats["avg_total"])
 
-        k1, k2, k3, k4 = st.columns(4)
-        market = k1.selectbox("Rynek", ["Suma Over", "Gospodarze Over", "Goście Over"])
-        lines = [round(3.5 + i, 1) for i in range(13)] if market == "Suma Over" else [round(0.5 + i, 1) for i in range(8)]
-        line = k2.selectbox("Linia", lines, index=lines.index(4.5 if market == "Suma Over" else 2.5))
-        odds = k3.number_input("Kurs", 1.01, 20.0, 1.85, 0.05)
-        model_prob = poisson_over_prob(lam_total, line)
-        prob_pct = k4.number_input("P (%)", 1.0, 99.0, round(model_prob * 100.0, 1), 0.5)
-        prob = prob_pct / 100.0
-        ev_pct = (prob * odds - 1.0) * 100.0
-        e1, e2, e3 = st.columns(3)
-        e1.metric("Fair Odds", f"{(1.0 / prob):.2f}")
-        e2.metric("EV%", f"{ev_pct:+.2f}%")
-        e3.metric("Status", "+EV" if ev_pct >= 3.0 else ("BORDERLINE" if ev_pct > 0 else "PASS / FOMO"))
+            k1, k2, k3, k4 = st.columns(4)
+            market = k1.selectbox("Rynek", ["Suma Over", "Gospodarze Over", "Goście Over"])
+            lines = [round(3.5 + i, 1) for i in range(13)] if market == "Suma Over" else [round(0.5 + i, 1) for i in range(8)]
+            line = k2.selectbox("Linia", lines, index=lines.index(4.5 if market == "Suma Over" else 2.5))
+            odds = k3.number_input("Kurs", 1.01, 20.0, 1.85, 0.05)
+            model_prob = poisson_over_prob(lam_total, line)
+            prob_pct = k4.number_input("P (%)", 1.0, 99.0, round(model_prob * 100.0, 1), 0.5)
+            prob = prob_pct / 100.0
+            ev_pct = (prob * odds - 1.0) * 100.0
+            e1, e2, e3 = st.columns(3)
+            e1.metric("Fair Odds", f"{(1.0 / prob):.2f}")
+            e2.metric("EV%", f"{ev_pct:+.2f}%")
+            e3.metric("Status", "+EV" if ev_pct >= 3.0 else ("BORDERLINE" if ev_pct > 0 else "PASS / FOMO"))
 
-        ht, at = over_clearance_stats_reg(league_hist, home_team, line, 15, settlement), over_clearance_stats_reg(league_hist, away_team, line, 15, settlement)
-        t1, t2 = st.columns(2)
-        t1.metric(f"{home_team} L15", f"{ht['clear_n']}/{ht['over_n']} wyżej", f"na styk: {ht['exact_n']} | OT trap: {ht['ot_trap_n']} | Q: {ht['quality_idx']:.0f}")
-        t2.metric(f"{away_team} L15", f"{at['clear_n']}/{at['over_n']} wyżej", f"na styk: {at['exact_n']} | OT trap: {at['ot_trap_n']} | Q: {at['quality_idx']:.0f}")
+            ht, at = over_clearance_stats_reg(league_hist, home_team, line, 15, settlement), over_clearance_stats_reg(league_hist, away_team, line, 15, settlement)
+            t1, t2 = st.columns(2)
+            t1.metric(f"{home_team} L15", f"{ht['clear_n']}/{ht['over_n']} wyżej", f"na styk: {ht['exact_n']} | OT trap: {ht['ot_trap_n']} | Q: {ht['quality_idx']:.0f}")
+            t2.metric(f"{away_team} L15", f"{at['clear_n']}/{at['over_n']} wyżej", f"na styk: {at['exact_n']} | OT trap: {at['ot_trap_n']} | Q: {at['quality_idx']:.0f}")
 
-        if st.button("Dodaj do kuponu", type="primary"):
-            _add_to_coupon({"league": selected_league, "match": f"{home_team} vs {away_team}", "market": market, "settlement": settlement, "line": line, "odds": float(odds), "prob_pct": float(prob_pct), "ev_pct": round(ev_pct, 2)})
-            st.rerun()
+            if st.button("Dodaj do kuponu", type="primary"):
+                _add_to_coupon({"league": selected_league, "match": f"{home_team} vs {away_team}", "market": market, "settlement": settlement, "line": line, "odds": float(odds), "prob_pct": float(prob_pct), "ev_pct": round(ev_pct, 2)})
+                st.rerun()
 
     with tab_top10:
         dates = sorted(daily["date_str"].dropna().unique().tolist()) if not daily.empty and "date_str" in daily.columns else []
