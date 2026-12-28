@@ -1,36 +1,207 @@
 date,league,home_team,away_team,home_goals,away_goals,game_state
-2026-12-22,Austria,Graz,Valpusteria,,,NS
-2026-12-22,Austria,Black Wings Linz,Milano,,,NS
-2026-12-22,Austria,HK Olimpija,Vienna,,,NS
-2026-12-22,Austria,Innsbruck,Ferencvaros,,,NS
-2026-12-22,Austria,Villach,Fehervar AV19,,,NS
-2026-12-22,Austria,Vorarlberg,Bolzano,,,NS
-2026-12-22,Czechy 1,Czeskie Budziejowice,Olomuniec,,,NS
-2026-12-22,Czechy 1,Vitkovice,Litwinow,,,NS
-2026-12-22,Czechy 1,Kometa Brno,Mountfield HK,,,NS
-2026-12-22,Czechy 1,Liberec,Kladno,,,NS
-2026-12-22,Czechy 1,Pardubice,Karlowe Wary,,,NS
-2026-12-22,Czechy 1,Sparta Praga,Mlada Boleslaw,,,NS
-2026-12-22,Dania,Frederikshavn,Sonderjyske,,,NS
-2026-12-22,Dania,Rungsted,Aalborg,,,NS
-2026-12-22,Polska,Comarch Cracovia,Unia Oswiecim,,,NS
-2026-12-22,Polska,GKS Katowice,GKS Tychy,,,NS
-2026-12-22,Polska,KH Energa Torun,Podhale,,,NS
-2026-12-22,Polska,JKH GKS,Polonia Bytom,,,NS
-2026-12-22,Slowacja 1,Michalovce,Spisska Nova Ves,,,NS
-2026-12-22,Slowacja 1,B. Bystrica,Nitra,,,NS
-2026-12-22,Slowacja 1,Zilina,Slovan Bratyslawa,,,NS
-2026-12-22,Slowacja 1,L. Mikulas,Kosice,,,NS
-2026-12-22,Slowacja 1,Zvolen,Trencin,,,NS
-2026-12-22,Szwajcaria,Ajoie,Rapperswil-Jona,,,NS
-2026-12-22,Szwajcaria,Davos,Biel,,,NS
-2026-12-22,Szwajcaria,Kloten,Zurich,,,NS
-2026-12-22,Szwajcaria,Lugano,Ambri-Piotta,,,NS
-2026-12-22,Szwajcaria,Zug,Bern,,,NS
-2026-12-27,NHL,CHI,PHI,,,FUT
-2026-12-27,NHL,STL,NYR,,,FUT
-2026-12-27,NHL,CBJ,EDM,,,FUT
-2026-12-27,NHL,MTL,DAL,,,FUT
-2026-12-27,NHL,NJD,BOS,,,FUT
-2026-12-27,NHL,NYI,OTT,,,FUT
-2026-12-27,NHL,ANA,COL,,,FUT
+2026-12-28,Austria,Graz,HK Olimpija,,,NS
+2026-12-28,Austria,Fehervar AV19,Ferencvaros,,,NS
+2026-12-28,Austria,Innsbruck,Vorarlberg,,,NS
+2026-12-28,Austria,Villach,Vienna,,,NS
+2026-12-28,Austria,Bolzano,Salzburg,,,NS
+2026-12-28,Austria,Milano,Valpusteria,,,NS
+2026-12-28,Czechy 1,Ceske Budejovice,Litvinov,,,NS
+2026-12-28,Czechy 1,Plzen,Mountfield HK,,,NS
+2026-12-28,Czechy 1,Vitkovice,Mlada Boleslav,,,NS
+2026-12-28,Czechy 1,Kladno,Olomouc,,,NS
+2026-12-28,Czechy 1,Kometa Brno,Pardubice,,,NS
+2026-12-28,Czechy 1,Liberec,Trinec,,,NS
+2026-12-28,Czechy 1,Sparta Prague,Karlovy Vary,,,NS
+2026-12-28,Dania,Odense,Herning,,,NS
+2026-12-28,Dania,Sonderjyske,Esbjerg,,,NS
+2026-12-28,Dania,Frederikshavn,Aalborg,,,NS
+2026-12-28,Dania,Rodovre,Rungsted,,,NS
+2026-12-28,Finlandia 1,JYP,IFK Helsinki,,,NS
+2026-12-28,Finlandia 1,KooKoo,Karpat,,,NS
+2026-12-28,Finlandia 1,Lukko,KalPa,,,NS
+2026-12-28,Finlandia 1,SaiPa,Pelicans,,,NS
+2026-12-28,Norwegia,Narvik,Stavanger,,,NS
+2026-12-28,Norwegia,Nidaros,Lillehammer,,,NS
+2026-12-28,Norwegia,Ringerike,Stjernen,,,NS
+2026-12-28,Norwegia,Frisk Asker,Storhamar,,,NS
+2026-12-28,Slowacja 1,B. Bystrica,Slovan Bratislava,,,NS
+2026-12-28,Slowacja 1,Michalovce,Poprad,,,NS
+2026-12-28,Slowacja 1,Spisska Nova Ves,Kosice,,,NS
+2026-12-28,Slowacja 1,L. Mikulas,Presov,,,NS
+2026-12-28,Slowacja 1,Trencin,Nitra,,,NS
+2026-12-28,Szwecja,Djurgarden,HV 71,,,NS
+2026-12-28,Szwecja,IF Bjorkloven,Malmo,,,NS
+2026-12-28,Szwecja,Linkoping,Lulea,,,NS
+2026-12-28,Szwecja,Rogle,Farjestad,,,NS
+2026-12-28,Szwecja,Timra,Skelleftea,,,NS
+2026-12-28,Szwecja,Vaxjo,Brynas,,,NS
+2026-12-28,Szwecja - HockeyEttan Norra,Arlanda,Vasby,,,NS
+2026-12-28,Szwecja - HockeyEttan Norra,Norrtalje,Stromsbro IF,,,NS
+2026-12-28,Szwecja - HockeyEttan Norra,Sollentuna,Vallentuna,,,NS
+2026-12-28,Szwecja - HockeyEttan Norra,Sundsvall,Hudiksvalls,,,NS
+2026-12-29,Dania,Aalborg,Frederikshavn,,,NS
+2026-12-29,Dania,Herning,Odense,,,NS
+2026-12-29,Dania,Esbjerg,Sonderjyske,,,NS
+2026-12-29,Dania,Rungsted,Herlev,,,NS
+2026-12-29,Finlandia 1,Assat,Jukurit,,,NS
+2026-12-29,Finlandia 1,Hameenlinna,TPS Turku,,,NS
+2026-12-29,Finlandia 1,Jokerit,Kiekko-Espoo,,,NS
+2026-12-29,Finlandia 1,Pelicans,KalPa,,,NS
+2026-12-29,Niemcy,Eisbaren Berlin,Augsburg,,,NS
+2026-12-29,Niemcy,Koeln,Munchen,,,NS
+2026-12-29,Niemcy,Krefeld,Bremerhaven,,,NS
+2026-12-29,Niemcy,Schwenninger,Frankfurt Lowen,,,NS
+2026-12-29,Niemcy,Straubing,Wolfsburg,,,NS
+2026-12-29,Szwecja - HockeyEttan Norra,Asploven,Ornskoldsvik,,,NS
+2026-12-29,Szwecja - HockeyEttan Norra,Pitea,Boden,,,NS
+2026-12-30,Austria,Ferencvaros,Graz,,,NS
+2026-12-30,Austria,Black Wings Linz,Villach,,,NS
+2026-12-30,Austria,HK Olimpija,Fehervar AV19,,,NS
+2026-12-30,Austria,Salzburg,Innsbruck,,,NS
+2026-12-30,Austria,Vienna,Klagenfurt,,,NS
+2026-12-30,Austria,Vorarlberg,Valpusteria,,,NS
+2026-12-30,Austria,Milano,Bolzano,,,NS
+2026-12-30,Czechy 1,Karlovy Vary,Kometa Brno,,,NS
+2026-12-30,Czechy 1,Trinec,Kladno,,,NS
+2026-12-30,Czechy 1,Litvinov,Liberec,,,NS
+2026-12-30,Czechy 1,Mlada Boleslav,Plzen,,,NS
+2026-12-30,Czechy 1,Mountfield HK,Sparta Prague,,,NS
+2026-12-30,Czechy 1,Olomouc,Vitkovice,,,NS
+2026-12-30,Czechy 1,Pardubice,Ceske Budejovice,,,NS
+2026-12-30,Dania,Herlev,Rodovre,,,NS
+2026-12-30,Finlandia 1,JYP,Sport,,,NS
+2026-12-30,Finlandia 1,Karpat,Tappara,,,NS
+2026-12-30,Finlandia 1,KooKoo,Jokerit,,,NS
+2026-12-30,Finlandia 1,SaiPa,Lukko,,,NS
+2026-12-30,Finlandia 1,TPS Turku,Hameenlinna,,,NS
+2026-12-30,Niemcy,Ingolstadt,Iserlohn,,,NS
+2026-12-30,Norwegia,Lillehammer,Ringerike,,,NS
+2026-12-30,Norwegia,Stjernen,Frisk Asker,,,NS
+2026-12-30,Norwegia,Stavanger,Nidaros,,,NS
+2026-12-30,Norwegia,Storhamar,Valerenga,,,NS
+2026-12-30,Slowacja 1,Michalovce,L. Mikulas,,,NS
+2026-12-30,Slowacja 1,Spisska Nova Ves,Poprad,,,NS
+2026-12-30,Slowacja 1,Presov,Kosice,,,NS
+2026-12-30,Slowacja 1,Trencin,Zilina,,,NS
+2026-12-30,Slowacja 1,Zvolen,B. Bystrica,,,NS
+2026-12-30,Slowacja 1,Slovan Bratislava,Nitra,,,NS
+2026-12-30,Szwecja,Brynas,Djurgarden,,,NS
+2026-12-30,Szwecja,Farjestad,Linkoping,,,NS
+2026-12-30,Szwecja,HV 71,Orebro,,,NS
+2026-12-30,Szwecja,IF Bjorkloven,Skelleftea,,,NS
+2026-12-30,Szwecja,Lulea,Timra,,,NS
+2026-12-30,Szwecja,Malmo,Vaxjo,,,NS
+2026-12-30,Szwecja - HockeyEttan Norra,Borlange,Stromsbro IF,,,NS
+2026-12-30,Szwecja - HockeyEttan Norra,Hudiksvalls,Sundsvall,,,NS
+2026-12-30,Szwecja - HockeyEttan Norra,Jarfalla,Enkoping,,,NS
+2026-12-30,Szwecja - HockeyEttan Norra,Vallentuna,Sollentuna,,,NS
+2026-12-30,Szwecja - HockeyEttan Norra,Vasby,Arlanda,,,NS
+2026-12-31,Niemcy,Koeln,Bremerhaven,,,NS
+2027-01-01,Austria,Graz,Salzburg,,,NS
+2027-01-02,Finlandia 1,IFK Helsinki,Tappara,,,NS
+2027-01-02,Finlandia 1,Assat,Sport,,,NS
+2027-01-02,Finlandia 1,Ilves,TPS Turku,,,NS
+2027-01-02,Finlandia 1,Jokerit,KalPa,,,NS
+2027-01-02,Finlandia 1,Karpat,Hameenlinna,,,NS
+2027-01-02,Finlandia 1,Kiekko-Espoo,JYP,,,NS
+2027-01-02,Finlandia 1,Lukko,KooKoo,,,NS
+2027-01-02,Finlandia 1,Pelicans,Jukurit,,,NS
+2027-01-02,Niemcy,Iserlohn,Koeln,,,NS
+2027-01-02,Niemcy,Augsburg,Schwenninger,,,NS
+2027-01-02,Niemcy,Eisbaren Berlin,Krefeld,,,NS
+2027-01-02,Szwecja,Djurgarden,Malmo,,,NS
+2027-01-02,Szwecja,Farjestad,Timra,,,NS
+2027-01-02,Szwecja,Lulea,IF Bjorkloven,,,NS
+2027-01-02,Szwecja,Linkoping,Frolunda,,,NS
+2027-01-03,Czechy 1,Trinec,Litvinov,,,NS
+2027-01-03,Czechy 1,Kladno,Mountfield HK,,,NS
+2027-01-03,Czechy 1,Kometa Brno,Mlada Boleslav,,,NS
+2027-01-03,Czechy 1,Liberec,Olomouc,,,NS
+2027-01-03,Czechy 1,Sparta Prague,Ceske Budejovice,,,NS
+2027-01-03,Czechy 1,Vitkovice,Karlovy Vary,,,NS
+2027-01-03,Czechy 1,Plzen,Pardubice,,,NS
+2027-01-03,Niemcy,Munchen,Straubing,,,NS
+2027-01-03,Niemcy,Frankfurt Lowen,Ingolstadt,,,NS
+2027-01-03,Niemcy,Mannheim,Bremerhaven,,,NS
+2027-01-03,Niemcy,Wolfsburg,Nurnberg,,,NS
+2027-01-03,Norwegia,Valerenga,Nidaros,,,NS
+2027-01-03,Slowacja 1,Zilina,Nitra,,,NS
+2027-01-03,Slowacja 1,B. Bystrica,Trencin,,,NS
+2027-01-03,Slowacja 1,Poprad,Kosice,,,NS
+2027-01-03,Szwecja - HockeyEttan Norra,Hudiksvalls,Jarfalla,,,NS
+2027-01-03,Szwecja - HockeyEttan Norra,Lindloven,Surahammar,,,NS
+2027-01-03,Szwecja - HockeyEttan Norra,Pitea,Ornskoldsvik,,,NS
+2027-01-03,Szwecja - HockeyEttan Norra,Stromsbro IF,Norrtalje,,,NS
+2027-01-03,Szwecja - HockeyEttan Norra,Sundsvall,Vallentuna,,,NS
+2027-01-04,Dania,Frederikshavn,Rodovre,,,NS
+2027-01-05,Czechy 1,Vitkovice,Trinec,,,NS
+2027-01-05,Dania,Aalborg,Herlev,,,NS
+2027-01-05,Dania,Esbjerg,Odense,,,NS
+2027-01-05,Dania,Rungsted,Herning,,,NS
+2027-01-05,Finlandia 1,Assat,KooKoo,,,NS
+2027-01-05,Finlandia 1,Hameenlinna,Kiekko-Espoo,,,NS
+2027-01-05,Finlandia 1,IFK Helsinki,Sport,,,NS
+2027-01-05,Finlandia 1,Ilves,Lukko,,,NS
+2027-01-05,Finlandia 1,SaiPa,KalPa,,,NS
+2027-01-06,Finlandia 1,Jokerit,Pelicans,,,NS
+2027-01-06,Finlandia 1,Tappara,Assat,,,NS
+2027-01-06,Finlandia 1,Lukko,JYP,,,NS
+2027-01-06,Finlandia 1,TPS Turku,Sport,,,NS
+2027-01-07,Finlandia 1,Kiekko-Espoo,KalPa,,,NS
+2027-01-07,Norwegia,Frisk Asker,Ringerike,,,NS
+2027-01-07,Norwegia,Lillehammer,Valerenga,,,NS
+2027-01-07,Norwegia,Narvik,Stjernen,,,NS
+2027-01-07,Norwegia,Nidaros,Storhamar,,,NS
+2027-01-08,Czechy 1,Litvinov,Kladno,,,NS
+2027-01-08,Czechy 1,Mlada Boleslav,Liberec,,,NS
+2027-01-08,Czechy 1,Karlovy Vary,Plzen,,,NS
+2027-01-08,Czechy 1,Mountfield HK,Vitkovice,,,NS
+2027-01-08,Czechy 1,Olomouc,Trinec,,,NS
+2027-01-08,Czechy 1,Sparta Prague,Pardubice,,,NS
+2027-01-08,Finlandia 1,IFK Helsinki,Assat,,,NS
+2027-01-08,Finlandia 1,JYP,Jukurit,,,NS
+2027-01-08,Finlandia 1,KooKoo,Ilves,,,NS
+2027-01-08,Finlandia 1,Pelicans,Hameenlinna,,,NS
+2027-01-08,Finlandia 1,Tappara,SaiPa,,,NS
+2027-01-09,Norwegia,Stjernen,Nidaros,,,NS
+2027-01-09,Norwegia,Narvik,Frisk Asker,,,NS
+2027-01-09,Norwegia,Ringerike,Storhamar,,,NS
+2027-01-10,Czechy 1,Trinec,Mountfield HK,,,NS
+2027-01-10,Czechy 1,Litvinov,Olomouc,,,NS
+2027-01-10,Czechy 1,Kladno,Mlada Boleslav,,,NS
+2027-01-10,Czechy 1,Liberec,Karlovy Vary,,,NS
+2027-01-10,Czechy 1,Vitkovice,Pardubice,,,NS
+2027-01-10,Czechy 1,Plzen,Ceske Budejovice,,,NS
+2027-01-10,Czechy 1,Kometa Brno,Sparta Prague,,,NS
+2027-01-13,Czechy 1,Kometa Brno,Ceske Budejovice,,,NS
+2027-01-13,Czechy 1,Liberec,Vitkovice,,,NS
+2027-01-14,Czechy 1,Mlada Boleslav,Litvinov,,,NS
+2027-01-15,Czechy 1,Ceske Budejovice,Liberec,,,NS
+2027-01-15,Czechy 1,Karlovy Vary,Kladno,,,NS
+2027-01-15,Czechy 1,Kometa Brno,Plzen,,,NS
+2027-01-15,Czechy 1,Mountfield HK,Olomouc,,,NS
+2027-01-15,Czechy 1,Pardubice,Trinec,,,NS
+2027-01-15,Czechy 1,Sparta Prague,Vitkovice,,,NS
+2027-01-17,Czechy 1,Trinec,Mlada Boleslav,,,NS
+2027-01-17,Czechy 1,Litvinov,Mountfield HK,,,NS
+2027-01-17,Czechy 1,Kladno,Kometa Brno,,,NS
+2027-01-17,Czechy 1,Liberec,Pardubice,,,NS
+2027-01-17,Czechy 1,Vitkovice,Ceske Budejovice,,,NS
+2027-01-17,Czechy 1,Plzen,Sparta Prague,,,NS
+2027-01-17,Czechy 1,Olomouc,Karlovy Vary,,,NS
+2027-01-18,Czechy 1,Kometa Brno,Karlovy Vary,,,NS
+2027-01-20,Czechy 1,Vitkovice,Olomouc,,,NS
+2027-01-22,Czechy 1,Ceske Budejovice,Kladno,,,NS
+2027-01-22,Czechy 1,Mlada Boleslav,Mountfield HK,,,NS
+2027-01-22,Czechy 1,Plzen,Vitkovice,,,NS
+2027-01-22,Czechy 1,Karlovy Vary,Litvinov,,,NS
+2027-01-22,Czechy 1,Liberec,Kometa Brno,,,NS
+2027-01-22,Czechy 1,Pardubice,Olomouc,,,NS
+2027-01-22,Czechy 1,Sparta Prague,Trinec,,,NS
+2027-01-24,Czechy 1,Trinec,Ceske Budejovice,,,NS
+2027-01-24,Czechy 1,Litvinov,Plzen,,,NS
+2027-01-24,Czechy 1,Kladno,Pardubice,,,NS
+2027-01-24,Czechy 1,Liberec,Sparta Prague,,,NS
+2027-01-24,Czechy 1,Mountfield HK,Karlovy Vary,,,NS
+2027-01-24,Czechy 1,Vitkovice,Kometa Brno,,,NS
+2027-01-24,Czechy 1,Olomouc,Mlada Boleslav,,,NS
