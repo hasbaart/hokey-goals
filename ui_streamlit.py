@@ -165,9 +165,21 @@ def _normalize_matches_df(df: pd.DataFrame, default_season: int | None = None) -
 
     if "total_goals" not in out.columns:
         out["total_goals"] = out["home_goals_num"] + out["away_goals_num"]
-    if "reg_total_goals" not in out.columns and "finish_type" in out.columns:
-        ot_so = out["finish_type"].astype(str).str.upper().isin(["OT", "SO"])
-        out["reg_total_goals"] = (out["total_goals"] - 1).where(ot_so, out["total_goals"])
+    else:
+        out["total_goals"] = pd.to_numeric(out["total_goals"], errors="coerce").fillna(
+            out["home_goals_num"] + out["away_goals_num"]
+        )
+
+    if "finish_type" not in out.columns:
+        out["finish_type"] = "REG"
+    else:
+        out["finish_type"] = out["finish_type"].fillna("REG").astype(str).str.upper()
+
+    if "reg_total_goals" not in out.columns:
+        ot_so = out["finish_type"].isin(["OT", "SO"])
+        out["reg_total_goals"] = (out["total_goals"] - 1).clip(lower=0).where(ot_so, out["total_goals"])
+    else:
+        out["reg_total_goals"] = pd.to_numeric(out["reg_total_goals"], errors="coerce").fillna(out["total_goals"])
 
     out["league_canon"] = out["league"].map(_norm_league)
     out["home_display"] = out["home_team"].map(display_team_name)
@@ -229,6 +241,9 @@ def load_history(years: tuple[int, ...] = (2022, 2023, 2024, 2025, 2026)) -> pd.
                 "away_team",
                 "home_goals",
                 "away_goals",
+                "total_goals",
+                "reg_total_goals",
+                "finish_type",
                 "game_state",
             ]
         )
@@ -248,7 +263,10 @@ def load_repo_workbook_sheets() -> dict[str, pd.DataFrame]:
     repo_xlsx = _first_existing(REPO_XLSX_CANDIDATES)
     if repo_xlsx is None:
         return {}
-    xl = pd.ExcelFile(repo_xlsx)
+    try:
+        xl = pd.ExcelFile(repo_xlsx)
+    except Exception:
+        return {}
     wanted = [
         s
         for s in ("Podsumowanie_Lig", "Audyt_Szwecja", "Dzis_28_12_Analiza", "Tabela_Szwecja")
@@ -269,32 +287,63 @@ def load_daily() -> pd.DataFrame:
     return df
 
 
-def _calc_gf_ga_total(sub: pd.DataFrame, tn: str) -> tuple[float | None, float | None, float | None, int]:
+def _goals_series(df: pd.DataFrame, settlement: str = "REG") -> pd.Series:
+    total = pd.to_numeric(df.get("total_goals"), errors="coerce")
+    if total is None or total.isna().all():
+        total = pd.to_numeric(df["home_goals_num"], errors="coerce") + pd.to_numeric(df["away_goals_num"], errors="coerce")
+
+    if settlement == "FT":
+        return total
+
+    if "reg_total_goals" in df.columns:
+        reg = pd.to_numeric(df["reg_total_goals"], errors="coerce")
+        if not reg.isna().all():
+            return reg.fillna(total)
+
+    finish = df.get("finish_type", pd.Series("REG", index=df.index)).astype(str).str.upper()
+    return (total - 1).clip(lower=0).where(finish.isin(["OT", "SO"]), total)
+
+
+def _calc_gf_ga_total(
+    sub: pd.DataFrame, tn: str, settlement: str = "REG"
+) -> tuple[float | None, float | None, float | None, int]:
     if sub.empty:
         return None, None, None, 0
+    goals = _goals_series(sub, settlement=settlement)
+    totals_ft = pd.to_numeric(sub["total_goals"], errors="coerce").fillna(
+        sub["home_goals_num"] + sub["away_goals_num"]
+    )
     gf: list[float] = []
     ga: list[float] = []
-    for _, row in sub.iterrows():
+    tot_list: list[float] = []
+
+    for idx, row in sub.iterrows():
+        hg = float(row["home_goals_num"])
+        ag = float(row["away_goals_num"])
+        ft = float(totals_ft.loc[idx])
+        g_set = float(goals.loc[idx])
+        scale = (g_set / ft) if (settlement == "REG" and ft > 0 and g_set != ft) else 1.0
         if row["home_norm"] == tn:
-            gf.append(float(row["home_goals_num"]))
-            ga.append(float(row["away_goals_num"]))
+            gf.append(hg * scale)
+            ga.append(ag * scale)
         else:
-            gf.append(float(row["away_goals_num"]))
-            ga.append(float(row["home_goals_num"]))
-    n = len(gf)
-    avg_gf = sum(gf) / n
-    avg_ga = sum(ga) / n
-    avg_tot = sum(g + a for g, a in zip(gf, ga)) / n
-    return avg_gf, avg_ga, avg_tot, n
+            gf.append(ag * scale)
+            ga.append(hg * scale)
+        tot_list.append(g_set)
+
+    n = len(tot_list)
+    return sum(gf) / n, sum(ga) / n, sum(tot_list) / n, n
 
 
-def league_baseline_team_goals(league_hist: pd.DataFrame, fallback_team_avg: float = 3.05) -> float:
+def league_baseline_team_goals(
+    league_hist: pd.DataFrame, fallback_team_avg: float = 3.05, settlement: str = "REG"
+) -> float:
     if league_hist.empty:
         return fallback_team_avg
     valid = league_hist.dropna(subset=["home_goals_num", "away_goals_num"])
     if valid.empty:
         return fallback_team_avg
-    avg_total = float((valid["home_goals_num"] + valid["away_goals_num"]).mean())
+    avg_total = float(_goals_series(valid, settlement=settlement).mean())
     return max(1.5, avg_total / 2.0)
 
 
@@ -308,7 +357,7 @@ def shrink_to_league(
 
 
 def league_last_n_stats(
-    league_hist: pd.DataFrame, team: str, last_n: int = 10
+    league_hist: pd.DataFrame, team: str, last_n: int = 10, settlement: str = "REG"
 ) -> tuple[float | None, float | None, float | None, int]:
     if league_hist.empty or not team:
         return None, None, None, 0
@@ -318,7 +367,7 @@ def league_last_n_stats(
     )
     if valid.empty:
         return None, None, None, 0
-    return _calc_gf_ga_total(valid.tail(last_n), tn)
+    return _calc_gf_ga_total(valid.tail(last_n), tn, settlement=settlement)
 
 
 def venue_split_stats(
@@ -327,6 +376,7 @@ def venue_split_stats(
     side: str,
     match_date_str: str,
     last_n: int = 10,
+    settlement: str = "REG",
 ) -> dict[str, tuple[float | None, float | None, float | None, int]]:
     empty = (None, None, None, 0)
     if league_hist.empty or not team:
@@ -348,8 +398,8 @@ def venue_split_stats(
         season_df = side_df
 
     return {
-        "season": _calc_gf_ga_total(season_df, tn),
-        "last_n": _calc_gf_ga_total(side_df.tail(last_n), tn),
+        "season": _calc_gf_ga_total(season_df, tn, settlement=settlement),
+        "last_n": _calc_gf_ga_total(side_df.tail(last_n), tn, settlement=settlement),
     }
 
 
@@ -372,7 +422,7 @@ def team_rest_days(league_hist: pd.DataFrame, team: str, match_date_str: str) ->
 
 
 def h2h_at_home_summary(
-    source_hist: pd.DataFrame, home: str, away: str, limit: int = 10
+    source_hist: pd.DataFrame, home: str, away: str, limit: int = 10, settlement: str = "REG"
 ) -> tuple[dict[str, object], pd.DataFrame, str]:
     empty_stats: dict[str, object] = {
         "games": 0,
@@ -402,17 +452,20 @@ def h2h_at_home_summary(
     if sub.empty:
         return empty_stats, pd.DataFrame(), "brak"
 
+    goals_s = _goals_series(sub, settlement=settlement)
     totals: list[float] = []
     h_goals: list[float] = []
     a_goals: list[float] = []
     seq_items: list[str] = []
 
-    for _, r in sub.iterrows():
+    for idx, r in sub.iterrows():
         hg = float(r["home_goals_num"])
         ag = float(r["away_goals_num"])
-        tot = hg + ag
+        tot = float(goals_s.loc[idx])
+        fin = str(r.get("finish_type", "REG")).upper()
+        tag = f" ({fin})" if fin in ("OT", "SO") else ""
         totals.append(tot)
-        seq_items.append(f"{int(hg)}:{int(ag)} ({int(tot)})")
+        seq_items.append(f"{int(hg)}:{int(ag)} [{int(tot)}{tag}]")
         if r["home_norm"] == hn:
             h_goals.append(hg)
             a_goals.append(ag)
@@ -434,11 +487,79 @@ def h2h_at_home_summary(
             "date": sub["date"],
             "home_team": sub["home_display"],
             "away_team": sub["away_display"],
-            "wynik": [f"{int(hg)}:{int(ag)}" for hg, ag in zip(sub["home_goals_num"], sub["away_goals_num"])],
-            "suma": (sub["home_goals_num"] + sub["away_goals_num"]).astype(int),
+            "wynik_ft": [f"{int(hg)}:{int(ag)}" for hg, ag in zip(sub["home_goals_num"], sub["away_goals_num"])],
+            "finish": sub["finish_type"],
+            "suma_rozl": goals_s.astype(int),
         }
     ).iloc[::-1]
     return stats, view, scope
+
+
+def over_clearance_stats_reg(
+    df: pd.DataFrame,
+    team: str | None = None,
+    line: float = 4.5,
+    last_n: int | None = 15,
+    settlement: str = "REG",
+    exact_weight: float = 0.65,
+    clear_weight: float = 1.25,
+) -> dict[str, float | int]:
+    empty = {
+        "n": 0,
+        "over_n": 0,
+        "exact_n": 0,
+        "clear_n": 0,
+        "ot_trap_n": 0,
+        "over_pct": 0.0,
+        "bare_share_pct": 0.0,
+        "ot_trap_pct": 0.0,
+        "quality_idx": 0.0,
+    }
+    if df.empty:
+        return empty
+
+    sub = df.copy()
+    if team:
+        tn = _norm_team(team)
+        sub = sub[(sub["home_norm"] == tn) | (sub["away_norm"] == tn)]
+    sub = sub.dropna(subset=["home_goals_num", "away_goals_num"]).sort_values("date_dt")
+    if last_n:
+        sub = sub.tail(last_n)
+    if sub.empty:
+        return empty
+
+    totals_ft = pd.to_numeric(sub["total_goals"], errors="coerce").fillna(
+        sub["home_goals_num"] + sub["away_goals_num"]
+    )
+    goals = _goals_series(sub, settlement=settlement)
+    finish = sub.get("finish_type", pd.Series("REG", index=sub.index)).astype(str).str.upper()
+
+    exact_val = math.floor(line) + 1
+    over_mask = goals > line
+    exact_mask = goals == exact_val
+    clear_mask = goals > exact_val
+    ot_trap_mask = finish.isin(["OT", "SO"]) & (goals <= line) & (totals_ft > line)
+
+    n = len(sub)
+    over_n = int(over_mask.sum())
+    exact_n = int(exact_mask.sum())
+    clear_n = int(clear_mask.sum())
+    ot_trap_n = int(ot_trap_mask.sum())
+
+    excess = (goals[clear_mask] - exact_val).clip(lower=0.0)
+    weighted_hits = exact_n * exact_weight + float((clear_weight + 0.15 * excess).sum())
+
+    return {
+        "n": n,
+        "over_n": over_n,
+        "exact_n": exact_n,
+        "clear_n": clear_n,
+        "ot_trap_n": ot_trap_n,
+        "over_pct": (over_n / n) * 100.0,
+        "bare_share_pct": (exact_n / over_n) * 100.0 if over_n else 0.0,
+        "ot_trap_pct": (ot_trap_n / n) * 100.0,
+        "quality_idx": (weighted_hits / n) * 100.0,
+    }
 
 
 def poisson_over_prob(lam: float, line: float) -> float:
@@ -456,6 +577,7 @@ def append_coupon_log(coupon_rows: list[dict[str, object]], ako: float, stake: f
         "league",
         "match",
         "market",
+        "settlement",
         "line",
         "odds",
         "prob_pct",
@@ -476,6 +598,7 @@ def append_coupon_log(coupon_rows: list[dict[str, object]], ako: float, stake: f
                     "league": r["league"],
                     "match": r["match"],
                     "market": r["market"],
+                    "settlement": r.get("settlement", "REG"),
                     "line": r["line"],
                     "odds": r["odds"],
                     "prob_pct": r["prob_pct"],
@@ -498,7 +621,7 @@ def _fmt_stats(
 
 def main() -> None:
     st.set_page_config(page_title="Hockey-Goals", layout="wide")
-    st.title("Hockey-Goals — shrinkage do ligi, split dom/wyjazd i H2H")
+    st.title("Hockey-Goals — shrinkage do ligi, split dom/wyjazd, H2H i poprawka na OT/SO")
 
     registry = load_registry()
     hist = load_history()
@@ -528,6 +651,7 @@ def main() -> None:
     with st.sidebar:
         st.header("Liga i filtry")
         selected_league = st.selectbox("Liga", league_options)
+        settlement = st.radio("Rozliczenie bramek", ["REG", "FT"], index=0, horizontal=True)
         prior_strength = st.slider("Siła ściągania do ligi (prior)", 2.0, 30.0, 12.0, 1.0)
         h2h_weight = st.slider("Waga H2H u gospodarza w sygnale", 0.0, 0.40, 0.15, 0.05)
 
@@ -554,7 +678,7 @@ def main() -> None:
         if not hist.empty and "league_canon" in hist.columns
         else pd.DataFrame()
     )
-    league_team_avg = league_baseline_team_goals(league_hist, fallback_team_avg=3.05)
+    league_team_avg = league_baseline_team_goals(league_hist, fallback_team_avg=3.05, settlement=settlement)
 
     match_choices: dict[str, tuple[str, str, str]] = {}
     if not daily_filtered.empty:
@@ -599,13 +723,14 @@ def main() -> None:
             match_date = c_d.text_input("Data", value=datetime.today().strftime("%Y-%m-%d"))
 
         st.caption(
-            f"Liga: {selected_league}  •  Data: {match_date}  •  Średnia ligowa (na drużynę): {league_team_avg:.2f} GF"
+            f"Liga: {selected_league}  •  Rozliczenie: {settlement}  •  Data: {match_date}  •  "
+            f"Średnia ligowa (na drużynę): {league_team_avg:.2f} GF"
         )
 
-        h_l10 = league_last_n_stats(league_hist, home_team, last_n=10)
-        a_l10 = league_last_n_stats(league_hist, away_team, last_n=10)
-        h_home_split = venue_split_stats(league_hist, home_team, "home", match_date, last_n=10)
-        a_away_split = venue_split_stats(league_hist, away_team, "away", match_date, last_n=10)
+        h_l10 = league_last_n_stats(league_hist, home_team, last_n=10, settlement=settlement)
+        a_l10 = league_last_n_stats(league_hist, away_team, last_n=10, settlement=settlement)
+        h_home_split = venue_split_stats(league_hist, home_team, "home", match_date, last_n=10, settlement=settlement)
+        a_away_split = venue_split_stats(league_hist, away_team, "away", match_date, last_n=10, settlement=settlement)
         h_rest, h_b2b = team_rest_days(league_hist, home_team, match_date)
         a_rest, a_b2b = team_rest_days(league_hist, away_team, match_date)
 
@@ -634,14 +759,18 @@ def main() -> None:
 
         st.divider()
         st.subheader(f"Head-to-head — do 10 ostatnich meczów u gospodarza ({home_team})")
-        h2h_stats, h2h_df, h2h_scope = h2h_at_home_summary(league_hist, home_team, away_team, limit=10)
+        h2h_stats, h2h_df, h2h_scope = h2h_at_home_summary(
+            league_hist, home_team, away_team, limit=10, settlement=settlement
+        )
         if int(h2h_stats["games"] or 0) == 0 and not hist.empty:
-            h2h_stats, h2h_df, h2h_scope = h2h_at_home_summary(hist, home_team, away_team, limit=10)
+            h2h_stats, h2h_df, h2h_scope = h2h_at_home_summary(
+                hist, home_team, away_team, limit=10, settlement=settlement
+            )
 
         if int(h2h_stats["games"] or 0) == 0:
             st.caption("Brak meczów H2H w załadowanym archiwum.")
         else:
-            st.caption(f"Źródło: {h2h_scope}  •  Wyniki (suma): {h2h_stats['goals_seq']}")
+            st.caption(f"Źródło: {h2h_scope}  •  Wyniki ({settlement}): {h2h_stats['goals_seq']}")
             h1, h2, h3 = st.columns(3)
             h1.metric("Śr. bramek H2H", f"{float(h2h_stats['avg_total']):.2f}", f"mecze: {h2h_stats['games']}")
             h2.metric(f"GF {home_team} (H2H)", f"{float(h2h_stats['home_gf_avg']):.2f}", "w domu")
@@ -697,7 +826,7 @@ def main() -> None:
 
         if market == "Suma Over":
             lines = [round(3.5 + i * 1.0, 1) for i in range(13)]
-            default_line = 5.5
+            default_line = 4.5
         else:
             lines = [round(0.5 + i * 1.0, 1) for i in range(8)]
             default_line = 2.5
@@ -722,12 +851,48 @@ def main() -> None:
         fair_odds = (1.0 / prob) if prob > 0 else 0.0
         ev_pct = (prob * odds - 1.0) * 100.0
 
-        st.caption(f"Sygnał modelu ({proj_txt}) • Fair z modelu: {(1.0 / model_prob):.2f}" if model_prob > 0 else f"Sygnał: {proj_txt}")
+        st.caption(
+            f"Sygnał modelu ({proj_txt}, {settlement}) • Fair z modelu: {(1.0 / model_prob):.2f}"
+            if model_prob > 0
+            else f"Sygnał: {proj_txt}"
+        )
 
         e1, e2, e3 = st.columns(3)
         e1.metric("Fair Odds", f"{fair_odds:.2f}")
         e2.metric("EV%", f"{ev_pct:+.2f}%")
         e3.metric("Status", "+EV" if ev_pct >= 3.0 else ("BORDERLINE" if ev_pct > 0 else "PASS / FOMO"))
+
+        st.markdown("#### Tendencja: na styk vs wyraźnie wyżej + poprawka OT/SO")
+        comb_stats = over_clearance_stats_reg(league_hist, team=None, line=line, last_n=None, settlement=settlement)
+        h_tend = over_clearance_stats_reg(league_hist, team=home_team, line=line, last_n=15, settlement=settlement)
+        a_tend = over_clearance_stats_reg(league_hist, team=away_team, line=line, last_n=15, settlement=settlement)
+
+        t1, t2, t3 = st.columns(3)
+        t1.metric(
+            f"Liga ({settlement}, {line})",
+            f"{comb_stats['over_pct']:.1f}% Over",
+            f"na styk: {comb_stats['bare_share_pct']:.0f}% | OT pułapki: {comb_stats['ot_trap_n']}",
+        )
+        t2.metric(
+            f"{home_team} L15",
+            f"{h_tend['clear_n']}/{h_tend['over_n']} wyżej",
+            f"na styk ({math.floor(line)+1}): {h_tend['exact_n']} | Q: {h_tend['quality_idx']:.0f}",
+        )
+        t3.metric(
+            f"{away_team} L15",
+            f"{a_tend['clear_n']}/{a_tend['over_n']} wyżej",
+            f"na styk ({math.floor(line)+1}): {a_tend['exact_n']} | Q: {a_tend['quality_idx']:.0f}",
+        )
+
+        if settlement == "REG" and (h_tend["ot_trap_n"] + a_tend["ot_trap_n"]) >= 4:
+            st.warning(
+                f"Uwaga na OT/SO: w ostatnich meczach tych drużyn było {h_tend['ot_trap_n'] + a_tend['ot_trap_n']} "
+                f"pułapek typu 2:2 -> dogrywka/karne (nie liczą się w 60')."
+            )
+        if max(h_tend["bare_share_pct"], a_tend["bare_share_pct"]) >= 45.0 and line <= 5.5:
+            st.info(
+                "Wysoki udział overów „na styk” — przy tej linii preferuj drużyny z wyższym indeksem Q (wyraźne odjazdy)."
+            )
 
         if st.button("Dodaj do kuponu", type="primary"):
             st.session_state.coupon.append(
@@ -735,6 +900,7 @@ def main() -> None:
                     "league": selected_league,
                     "match": f"{home_team} vs {away_team}",
                     "market": market,
+                    "settlement": settlement,
                     "line": line,
                     "odds": float(odds),
                     "prob_pct": float(prob_pct),
