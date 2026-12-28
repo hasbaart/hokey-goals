@@ -8,6 +8,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+import pandas as pd
 import requests
 from bs4 import BeautifulSoup
 
@@ -15,6 +16,15 @@ ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
 MATCHES_DIR = DATA_DIR / "hockey"
 DAILY_PATH = DATA_DIR / "daily_matches.csv"
+
+MASTER_CSV_CANDIDATES = [
+    DATA_DIR / "hockey_matches_europe_master.csv",
+    ROOT / "hockey_matches_europe_master.csv",
+]
+REPO_XLSX_CANDIDATES = [
+    DATA_DIR / "hockey_league_model_europe_repo.xlsx",
+    ROOT / "hockey_league_model_europe_repo.xlsx",
+]
 
 NHL_SCORE_URL = "https://api-web.nhle.com/v1/score/{day}"
 NHL_GITHUB_URL = os.environ.get("NHL_GITHUB_URL", "").strip()
@@ -31,7 +41,8 @@ LEAGUE_MAP: dict[str, str] = {
     "extraliga": "Czechy 1",
     "1. liga": "Czechy 2",
     "tipos extraliga": "Slowacja 1",
-    "shl": "Slowacja 2",
+    "shl": "Szwecja",
+    "szwecja": "Szwecja",
     "liiga": "Finlandia 1",
     "mestis": "Finlandia 2",
     "national league": "Szwajcaria",
@@ -62,40 +73,12 @@ BETEXPLORER_URLS: dict[str, str] = {
     "Polska": os.environ.get("BE_URL_POLSKA", "").strip(),
     "Slowacja 1": os.environ.get("BE_URL_SLOWACJA_1", "").strip(),
     "Slowacja 2": os.environ.get("BE_URL_SLOWACJA_2", "").strip(),
+    "Szwecja": os.environ.get("BE_URL_SZWECJA", "").strip(),
     "Szwajcaria": os.environ.get("BE_URL_SZWAJCARIA", "").strip(),
     "Wlochy": os.environ.get("BE_URL_WLOCHY", "").strip(),
 }
 
-TODAY_EU_MATCHES: list[dict[str, Any]] = [
-    {"date": "2026-12-22", "league": "Austria", "home_team": "Graz", "away_team": "Valpusteria", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Austria", "home_team": "Black Wings Linz", "away_team": "Milano", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Austria", "home_team": "HK Olimpija", "away_team": "Vienna", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Austria", "home_team": "Innsbruck", "away_team": "Ferencvaros", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Austria", "home_team": "Villach", "away_team": "Fehervar AV19", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Austria", "home_team": "Vorarlberg", "away_team": "Bolzano", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Czechy 1", "home_team": "Czeskie Budziejowice", "away_team": "Olomuniec", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Czechy 1", "home_team": "Vitkovice", "away_team": "Litwinow", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Czechy 1", "home_team": "Kometa Brno", "away_team": "Mountfield HK", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Czechy 1", "home_team": "Liberec", "away_team": "Kladno", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Czechy 1", "home_team": "Pardubice", "away_team": "Karlowe Wary", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Czechy 1", "home_team": "Sparta Praga", "away_team": "Mlada Boleslaw", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Dania", "home_team": "Frederikshavn", "away_team": "Sonderjyske", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Dania", "home_team": "Rungsted", "away_team": "Aalborg", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Polska", "home_team": "Comarch Cracovia", "away_team": "Unia Oswiecim", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Polska", "home_team": "GKS Katowice", "away_team": "GKS Tychy", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Polska", "home_team": "KH Energa Torun", "away_team": "Podhale", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Polska", "home_team": "JKH GKS", "away_team": "Polonia Bytom", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Slowacja 1", "home_team": "Michalovce", "away_team": "Spisska Nova Ves", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Slowacja 1", "home_team": "B. Bystrica", "away_team": "Nitra", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Slowacja 1", "home_team": "Zilina", "away_team": "Slovan Bratyslawa", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Slowacja 1", "home_team": "L. Mikulas", "away_team": "Kosice", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Slowacja 1", "home_team": "Zvolen", "away_team": "Trencin", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Szwajcaria", "home_team": "Ajoie", "away_team": "Rapperswil-Jona", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Szwajcaria", "home_team": "Davos", "away_team": "Biel", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Szwajcaria", "home_team": "Kloten", "away_team": "Zurich", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Szwajcaria", "home_team": "Lugano", "away_team": "Ambri-Piotta", "home_goals": "", "away_goals": "", "game_state": "NS"},
-    {"date": "2026-12-22", "league": "Szwajcaria", "home_team": "Zug", "away_team": "Bern", "home_goals": "", "away_goals": "", "game_state": "NS"},
-]
+TODAY_EU_MATCHES: list[dict[str, Any]] = []
 
 FIELDS = [
     "date",
@@ -107,6 +90,23 @@ FIELDS = [
     "game_state",
 ]
 
+MASTER_FIELDS = [
+    "date",
+    "league",
+    "home_team",
+    "away_team",
+    "home_goals",
+    "away_goals",
+    "total_goals",
+    "reg_total_goals",
+    "finish_type",
+    "game_state",
+    "home_days_rest",
+    "away_days_rest",
+    "home_b2b",
+    "away_b2b",
+]
+
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -114,6 +114,13 @@ HEADERS = {
     ),
     "Accept-Language": "en-US,en;q=0.9",
 }
+
+
+def _first_existing(candidates: list[Path]) -> Path | None:
+    for p in candidates:
+        if p.exists():
+            return p
+    return None
 
 
 def _team_name(team_obj: dict[str, Any]) -> str:
@@ -155,21 +162,16 @@ def _parse_years_env() -> list[int]:
 
 def _season_url(base_url: str, start_year: int) -> str:
     clean = base_url.rstrip("/")
-    if clean.endswith("/results"):
-        base = clean[: -len("/results")]
-    else:
-        base = clean
+    base = clean[: -len("/results")] if clean.endswith("/results") else clean
     return f"{base}-{start_year}-{start_year + 1}/results/"
 
 
 def fetch_betexplorer_league(league: str, url: str) -> list[dict[str, Any]]:
     if not url:
         return []
-
     resp = requests.get(url, headers=HEADERS, timeout=25)
     resp.raise_for_status()
     soup = BeautifulSoup(resp.text, "html.parser")
-
     rows: list[dict[str, Any]] = []
     current_date: str | None = None
     fallback_year = date.today().year
@@ -180,18 +182,13 @@ def fetch_betexplorer_league(league: str, url: str) -> list[dict[str, Any]]:
             parsed = _parse_date_token(date_cell.get_text(" ", strip=True), fallback_year)
             if parsed:
                 current_date = parsed
-
         cells = [c.get_text(" ", strip=True) for c in tr.find_all(["td", "th"])]
         if len(cells) < 3:
             continue
-
-        match_text = " ".join(cells)
-        score_match = re.search(r"\b(\d{1,2})\s*[:\-]\s*(\d{1,2})\b", match_text)
+        score_match = re.search(r"\b(\d{1,2})\s*[:\-]\s*(\d{1,2})\b", " ".join(cells))
         if not score_match:
             continue
-
         home_goals, away_goals = score_match.group(1), score_match.group(2)
-
         links = [a.get_text(" ", strip=True) for a in tr.select("a") if a.get_text(strip=True)]
         teams_pair: tuple[str, str] | None = None
         for text in links:
@@ -204,7 +201,6 @@ def fetch_betexplorer_league(league: str, url: str) -> list[dict[str, Any]]:
             teams_pair = (links[0], links[1])
         if not teams_pair:
             continue
-
         row_date = current_date
         for c in cells:
             cand = _parse_date_token(c, fallback_year)
@@ -213,7 +209,6 @@ def fetch_betexplorer_league(league: str, url: str) -> list[dict[str, Any]]:
                 break
         if not row_date:
             continue
-
         rows.append(
             {
                 "date": row_date,
@@ -225,63 +220,52 @@ def fetch_betexplorer_league(league: str, url: str) -> list[dict[str, Any]]:
                 "game_state": "FINAL",
             }
         )
-
     return rows
 
 
 def fetch_nhl_from_github(url: str) -> list[dict[str, Any]]:
     resp = requests.get(url, headers=HEADERS, timeout=25)
     resp.raise_for_status()
-
     if url.lower().endswith(".json"):
         payload = resp.json()
         items = payload if isinstance(payload, list) else payload.get("games", [])
-        out: list[dict[str, Any]] = []
-        for g in items:
-            d = str(g.get("date", ""))[:10]
-            home = str(g.get("home_team", "")).strip()
-            away = str(g.get("away_team", "")).strip()
-            if not (d and home and away):
-                continue
+        return [
+            {
+                "date": str(g.get("date", ""))[:10],
+                "league": "NHL",
+                "home_team": str(g.get("home_team", "")).strip(),
+                "away_team": str(g.get("away_team", "")).strip(),
+                "home_goals": g.get("home_goals", ""),
+                "away_goals": g.get("away_goals", ""),
+                "game_state": str(g.get("game_state", "FINAL")),
+            }
+            for g in items
+            if str(g.get("date", ""))[:10] and g.get("home_team") and g.get("away_team")
+        ]
+    reader = csv.DictReader(resp.text.splitlines())
+    out: list[dict[str, Any]] = []
+    for r in reader:
+        home = (r.get("home_team") or r.get("home") or "").strip()
+        away = (r.get("away_team") or r.get("away") or "").strip()
+        d = (r.get("date") or r.get("game_date") or "")[:10]
+        if d and home and away:
             out.append(
                 {
                     "date": d,
                     "league": "NHL",
                     "home_team": home,
                     "away_team": away,
-                    "home_goals": g.get("home_goals", ""),
-                    "away_goals": g.get("away_goals", ""),
-                    "game_state": str(g.get("game_state", "FINAL")),
+                    "home_goals": r.get("home_goals", r.get("hg", "")),
+                    "away_goals": r.get("away_goals", r.get("ag", "")),
+                    "game_state": (r.get("game_state") or "FINAL").strip(),
                 }
             )
-        return out
-
-    reader = csv.DictReader(resp.text.splitlines())
-    out = []
-    for r in reader:
-        home = (r.get("home_team") or r.get("home") or "").strip()
-        away = (r.get("away_team") or r.get("away") or "").strip()
-        d = (r.get("date") or r.get("game_date") or "")[:10]
-        if not (d and home and away):
-            continue
-        out.append(
-            {
-                "date": d,
-                "league": "NHL",
-                "home_team": home,
-                "away_team": away,
-                "home_goals": r.get("home_goals", r.get("hg", "")),
-                "away_goals": r.get("away_goals", r.get("ag", "")),
-                "game_state": (r.get("game_state") or "FINAL").strip(),
-            }
-        )
     return out
 
 
 def fetch_nhl_season_backfill(seasons: list[str]) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     seen: set[tuple[str, str, str]] = set()
-
     for season in seasons:
         for team in NHL_TEAMS:
             url = f"https://api-web.nhle.com/v1/club-schedule-season/{team}/{season}"
@@ -294,12 +278,10 @@ def fetch_nhl_season_backfill(seasons: list[str]) -> list[dict[str, Any]]:
             except Exception as exc:
                 print(f"[WARN] NHL backfill {team} {season}: {exc}")
                 continue
-
             for g in payload.get("games", []):
                 if g.get("gameType") not in (2, 3):
                     continue
-                state = str(g.get("gameState", ""))
-                if state not in {"FINAL", "OFF"}:
+                if str(g.get("gameState", "")) not in {"FINAL", "OFF"}:
                     continue
                 d = str(g.get("gameDate", ""))[:10]
                 home_obj = g.get("homeTeam") or {}
@@ -322,19 +304,15 @@ def fetch_nhl_season_backfill(seasons: list[str]) -> list[dict[str, Any]]:
                     }
                 )
             time.sleep(0.05)
-
     return rows
 
 
 def fetch_nhl_day(target_date: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    url = NHL_SCORE_URL.format(day=target_date)
-    resp = requests.get(url, timeout=20)
+    resp = requests.get(NHL_SCORE_URL.format(day=target_date), timeout=20)
     resp.raise_for_status()
     data = resp.json()
-
     finished: list[dict[str, Any]] = []
     upcoming: list[dict[str, Any]] = []
-
     for g in data.get("games", []):
         home = g.get("homeTeam", {})
         away = g.get("awayTeam", {})
@@ -348,11 +326,7 @@ def fetch_nhl_day(target_date: str) -> tuple[list[dict[str, Any]], list[dict[str
             "away_goals": away.get("score", ""),
             "game_state": state,
         }
-        if state in {"FINAL", "OFF"}:
-            finished.append(row)
-        else:
-            upcoming.append(row)
-
+        (finished if state in {"FINAL", "OFF"} else upcoming).append(row)
     return finished, upcoming
 
 
@@ -395,11 +369,101 @@ def _merge_history_by_year(rows: list[dict[str, Any]]) -> None:
         for r in new_rows:
             lg = _canonical_league(r.get("league", ""))
             row = {**r, "league": lg}
-            key = (row["date"], lg, row["home_team"], row["away_team"])
-            existing[key] = row
+            existing[(row["date"], lg, row["home_team"], row["away_team"])] = row
         merged = sorted(existing.values(), key=lambda x: (x["date"], x["league"], x["home_team"]))
         _save_rows(path, merged)
         print(f"[OK] {path.name}: {len(merged)} meczów")
+
+
+def _sync_master_csv_and_xlsx(rows: list[dict[str, Any]]) -> None:
+    master_path = _first_existing(MASTER_CSV_CANDIDATES) or (DATA_DIR / "hockey_matches_europe_master.csv")
+    base_df = pd.read_csv(master_path) if master_path.exists() else pd.DataFrame(columns=MASTER_FIELDS)
+
+    new_df = pd.DataFrame(rows)
+    if new_df.empty:
+        return
+    new_df["league"] = new_df["league"].map(_canonical_league)
+    new_df["home_goals"] = pd.to_numeric(new_df["home_goals"], errors="coerce")
+    new_df["away_goals"] = pd.to_numeric(new_df["away_goals"], errors="coerce")
+    new_df = new_df.dropna(subset=["home_goals", "away_goals"])
+    new_df["home_goals"] = new_df["home_goals"].astype(int)
+    new_df["away_goals"] = new_df["away_goals"].astype(int)
+    new_df["total_goals"] = new_df["home_goals"] + new_df["away_goals"]
+    new_df["reg_total_goals"] = new_df["total_goals"]
+    new_df["finish_type"] = "REG"
+
+    combined = pd.concat([base_df, new_df], ignore_index=True)
+    combined["date"] = pd.to_datetime(combined["date"], errors="coerce").dt.strftime("%Y-%m-%d")
+    combined = combined.dropna(subset=["date", "league", "home_team", "away_team"])
+    combined = combined.sort_values(["date", "league", "home_team", "away_team"]).drop_duplicates(
+        subset=["date", "league", "home_team", "away_team"],
+        keep="last",
+    ).reset_index(drop=True)
+
+    # Przeliczenie dni odpoczynku i B2B per liga
+    last_seen: dict[tuple[str, str], pd.Timestamp] = {}
+    rest_h: list[Any] = []
+    rest_a: list[Any] = []
+    b2b_h: list[Any] = []
+    b2b_a: list[Any] = []
+    for _, r in combined.iterrows():
+        lg = str(r["league"])
+        d_cur = pd.to_datetime(r["date"])
+        kh = (lg, str(r["home_team"]))
+        ka = (lg, str(r["away_team"]))
+        dh = (d_cur - last_seen[kh]).days if kh in last_seen else None
+        da = (d_cur - last_seen[ka]).days if ka in last_seen else None
+        rest_h.append("" if dh is None else int(dh))
+        rest_a.append("" if da is None else int(da))
+        b2b_h.append("" if dh is None else int(dh <= 1))
+        b2b_a.append("" if da is None else int(da <= 1))
+        last_seen[kh] = d_cur
+        last_seen[ka] = d_cur
+
+    combined["home_days_rest"] = rest_h
+    combined["away_days_rest"] = rest_a
+    combined["home_b2b"] = b2b_h
+    combined["away_b2b"] = b2b_a
+
+    for col in MASTER_FIELDS:
+        if col not in combined.columns:
+            combined[col] = ""
+    combined = combined[MASTER_FIELDS]
+    master_path.parent.mkdir(parents=True, exist_ok=True)
+    combined.to_csv(master_path, index=False)
+    print(f"[OK] {master_path}: {len(combined)} rekordów")
+
+    repo_xlsx = _first_existing(REPO_XLSX_CANDIDATES)
+    if repo_xlsx is not None and os.environ.get("SYNC_XLSX", "1") == "1":
+        try:
+            import openpyxl
+
+            wb = openpyxl.load_workbook(repo_xlsx)
+            if "Mecze" in wb.sheetnames:
+                ws = wb["Mecze"]
+                for r in range(2, ws.max_row + 1):
+                    for c in range(1, ws.max_column + 1):
+                        ws.cell(r, c, None)
+                for idx, row in combined.iterrows():
+                    r = idx + 2
+                    ws.cell(r, 1, row["date"])
+                    ws.cell(r, 2, row["league"])
+                    ws.cell(r, 3, row["home_team"])
+                    ws.cell(r, 4, row["away_team"])
+                    ws.cell(r, 5, int(row["home_goals"]))
+                    ws.cell(r, 6, int(row["away_goals"]))
+                    ws.cell(r, 7, f"=E{r}+F{r}")
+                    ws.cell(r, 8, f'=IF(OR(I{r}="OT",I{r}="SO"),MAX(0,G{r}-1),G{r})')
+                    ws.cell(r, 9, row["finish_type"] or "REG")
+                    ws.cell(r, 10, row["game_state"] or "FINAL")
+                    ws.cell(r, 11, None if row["home_days_rest"] == "" else int(row["home_days_rest"]))
+                    ws.cell(r, 12, None if row["away_days_rest"] == "" else int(row["away_days_rest"]))
+                    ws.cell(r, 13, f'=IF(ISNUMBER(K{r}),IF(K{r}<=1,1,0),"")')
+                    ws.cell(r, 14, f'=IF(ISNUMBER(L{r}),IF(L{r}<=1,1,0),"")')
+                wb.save(repo_xlsx)
+                print(f"[OK] {repo_xlsx}: zaktualizowano zakładkę Mecze")
+        except Exception as exc:
+            print(f"[WARN] XLSX sync skipped: {exc}")
 
 
 def main() -> None:
@@ -409,14 +473,12 @@ def main() -> None:
     history_years = _parse_years_env()
     all_finished: list[dict[str, Any]] = []
 
-    # 0. Opcjonalny pełny backfill sezonów NHL z oficjalnego API
     nhl_seasons = [s.strip() for s in os.environ.get("NHL_BACKFILL_SEASONS", "").split(",") if s.strip()]
     if nhl_seasons:
         backfill_rows = fetch_nhl_season_backfill(nhl_seasons)
         all_finished.extend(backfill_rows)
         print(f"[OK] NHL backfill ({','.join(nhl_seasons)}): {len(backfill_rows)} meczów")
 
-    # 1. NHL z GitHuba (jeśli podano NHL_GITHUB_URL), z fallbackiem na oficjalne API NHL
     nhl_loaded_from_github = False
     if NHL_GITHUB_URL:
         try:
@@ -437,7 +499,6 @@ def main() -> None:
             except Exception as exc:
                 print(f"[WARN] NHL {d_str}: {exc}")
 
-    # 2. Ligi europejskie z BetExplorer
     scraped_leagues: set[str] = set()
     for league, url in BETEXPLORER_URLS.items():
         if not url:
@@ -446,8 +507,7 @@ def main() -> None:
         league_rows: list[dict[str, Any]] = []
         for target_url in targets:
             try:
-                part = fetch_betexplorer_league(league, target_url)
-                league_rows.extend(part)
+                league_rows.extend(fetch_betexplorer_league(league, target_url))
             except Exception as exc:
                 print(f"[WARN] BetExplorer {league} ({target_url}): {exc}")
         if league_rows:
@@ -457,8 +517,8 @@ def main() -> None:
 
     if all_finished:
         _merge_history_by_year(all_finished)
+        _sync_master_csv_and_xlsx(all_finished)
 
-    # 3. Aktualizacja daily_matches.csv
     existing_daily = _load_existing(DAILY_PATH)
     preserved_manual = [
         {**r, "league": _canonical_league(r.get("league", ""))}
