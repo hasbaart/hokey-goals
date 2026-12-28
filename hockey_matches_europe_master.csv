@@ -1,0 +1,1248 @@
+date,league,home_team,away_team,home_goals,away_goals,total_goals,reg_total_goals,finish_type,game_state,home_days_rest,away_days_rest,home_b2b,away_b2b
+2026-01-03,Austria,Ferencvaros,Fehervar AV19,3,6,9,9,REG,FINAL,,,,
+2026-01-03,Austria,HK Olimpija,Graz,0,2,2,2,REG,FINAL,,,,
+2026-01-03,Finlandia,Kiekko-Espoo,Tappara,2,5,7,7,REG,FINAL,,,,
+2026-01-05,Austria,Bolzano,Salzburg,1,2,3,3,REG,FINAL,,,,
+2026-01-05,Austria,Vienna,Villach,5,2,7,7,REG,FINAL,,,,
+2026-01-05,Austria,Vorarlberg,Innsbruck,6,4,10,10,REG,FINAL,,,,
+2026-01-05,Slowacja,Slovan Bratyslawa,B. Bystrica,3,4,7,7,REG,FINAL,,,,
+2026-01-07,Finlandia,JYP,IFK Helsinki,2,0,2,2,REG,FINAL,,,,
+2026-01-07,Finlandia,SaiPa,Pelicans,4,3,7,7,REG,FINAL,,,,
+2026-01-08,Norwegia,Nidaros,Lillehammer,4,0,4,4,REG,FINAL,,,,
+2026-01-08,Norwegia,Stavanger,Narvik,6,2,8,8,REG,FINAL,,,,
+2026-01-09,Dania,Odense,Herning,2,5,7,7,REG,FINAL,,,,
+2026-01-11,Slowacja,B. Bystrica,Slovan Bratyslawa,2,3,5,5,REG,FINAL,6.0,6.0,0,0
+2026-01-16,Czechy,Liberec,Trzyniec,5,3,8,8,REG,FINAL,,,,
+2026-01-16,Dania,Frederikshavn,Aalborg,3,2,5,5,REG,FINAL,,,,
+2026-01-16,Dania,Sonderjyske,Esbjerg,2,3,5,5,REG,FINAL,,,,
+2026-01-17,Finlandia,Lukko,KalPa,6,2,8,7,OT,FINAL,,,,
+2026-01-18,Austria,Salzburg,Bolzano,7,4,11,11,REG,FINAL,13.0,13.0,0,0
+2026-01-18,Czechy,Karlowe Wary,Sparta Praga,3,4,7,6,SO,FINAL,,,,
+2026-01-18,Czechy,Kladno,Olomuniec,2,0,2,2,REG,FINAL,,,,
+2026-01-18,Czechy,Pilzno,Mountfield HK,2,3,5,4,SO,FINAL,,,,
+2026-01-21,Czechy,Pardubice,Kometa Brno,7,1,8,8,REG,FINAL,,,,
+2026-01-23,Czechy,Mlada Boleslaw,Vitkovice,2,1,3,2,OT,FINAL,,,,
+2026-01-23,Dania,Aalborg,Frederikshavn,5,0,5,5,REG,FINAL,7.0,7.0,0,0
+2026-01-23,Dania,Esbjerg,Sonderjyske,7,2,9,9,REG,FINAL,7.0,7.0,0,0
+2026-01-23,Dania,Odense,Herning,1,2,3,2,SO,FINAL,14.0,14.0,0,0
+2026-01-24,Norwegia,Frisk Asker,Storhamar,1,3,4,4,REG,FINAL,,,,
+2026-01-28,Austria,Villach,Vienna,4,1,5,5,REG,FINAL,23.0,23.0,0,0
+2026-02-05,Slowacja,Slovan Bratyslawa,B. Bystrica,6,3,9,9,REG,FINAL,25.0,25.0,0,0
+2026-02-07,Finlandia,IFK Helsinki,JYP,5,1,6,6,REG,FINAL,31.0,31.0,0,0
+2026-02-07,Finlandia,Tappara,Kiekko-Espoo,3,4,7,7,REG,FINAL,35.0,35.0,0,0
+2026-02-11,Finlandia,Pelicans,SaiPa,4,1,5,5,REG,FINAL,35.0,35.0,0,0
+2026-02-21,Norwegia,Stavanger,Narvik,5,3,8,8,REG,FINAL,44.0,44.0,0,0
+2026-02-23,Dania,Herning,Odense,10,3,13,13,REG,FINAL,31.0,31.0,0,0
+2026-02-25,Czechy,Czeskie Budziejowice,Litwinow,4,2,6,6,REG,FINAL,,,,
+2026-02-25,Czechy,Pardubice,Kometa Brno,4,2,6,6,REG,FINAL,35.0,35.0,0,0
+2026-02-26,Finlandia,KalPa,Lukko,1,2,3,3,REG,FINAL,40.0,40.0,0,0
+2026-02-26,Norwegia,Nidaros,Lillehammer,4,3,7,7,REG,FINAL,49.0,49.0,0,0
+2026-02-27,Austria,Innsbruck,Vorarlberg,6,5,11,11,REG,FINAL,53.0,53.0,0,0
+2026-02-28,Norwegia,Storhamar,Frisk Asker,3,4,7,7,REG,FINAL,35.0,35.0,0,0
+2026-03-01,Austria,Fehervar AV19,Ferencvaros,3,2,5,5,REG,FINAL,57.0,57.0,0,0
+2026-03-18,Czechy,Pardubice,Kometa Brno,5,1,6,6,REG,FINAL,21.0,21.0,0,0
+2026-03-19,Czechy,Pardubice,Kometa Brno,8,4,12,12,REG,FINAL,1.0,1.0,1,1
+2026-03-22,Czechy,Kometa Brno,Pardubice,2,4,6,6,REG,FINAL,3.0,3.0,0,0
+2026-03-23,Czechy,Kometa Brno,Pardubice,0,1,1,1,REG,FINAL,1.0,1.0,1,1
+2026-08-14,Finlandia,Kiekko-Espoo,Tappara,2,0,2,2,REG,FINAL,188.0,188.0,0,0
+2026-08-28,Dania,Frederikshavn,Aalborg,3,4,7,7,REG,FINAL,217.0,217.0,0,0
+2026-08-28,Dania,Sonderjyske,Odense,1,2,3,3,REG,FINAL,217.0,186.0,0,0
+2026-08-29,Austria,Milano,Vienna,5,4,9,9,REG,FINAL,,213.0,,0
+2026-08-30,Czechy,Pilzno,Mountfield HK,3,1,4,4,REG,FINAL,224.0,224.0,0,0
+2026-08-30,Dania,Frederikshavn,Sonderjyske,7,3,10,10,REG,FINAL,2.0,2.0,0,0
+2026-08-30,Dania,Herning,Rungsted,4,3,7,6,OT,FINAL,188.0,,0,
+2026-09-01,Dania,Frederikshavn,Rodovre,5,1,6,6,REG,FINAL,2.0,,0,
+2026-09-01,Dania,Odense,Rungsted,1,3,4,4,REG,FINAL,4.0,2.0,0,0
+2026-09-07,Dania,Aalborg,Odense,4,3,7,6,OT,FINAL,10.0,6.0,0,0
+2026-09-08,Dania,Rungsted,Frederikshavn,4,5,9,9,REG,FINAL,7.0,7.0,0,0
+2026-09-08,Dania,Sonderjyske,Rodovre,3,5,8,8,REG,FINAL,9.0,7.0,0,0
+2026-09-09,Dania,Herlev,Esbjerg,7,2,9,9,REG,FINAL,,229.0,,0
+2026-09-10,Czechy,Karlowe Wary,Sparta Praga,3,2,5,4,SO,FINAL,235.0,235.0,0,0
+2026-09-14,Dania,Odense,Frederikshavn,0,1,1,1,REG,FINAL,7.0,6.0,0,0
+2026-09-15,Czechy,Karlowe Wary,Trzyniec,0,2,2,2,REG,FINAL,5.0,242.0,0,0
+2026-09-15,Dania,Aalborg,Herlev,3,2,5,4,OT,FINAL,8.0,6.0,0,0
+2026-09-15,Dania,Rodovre,Herning,1,3,4,4,REG,FINAL,7.0,16.0,0,0
+2026-09-15,Slowacja,Kosice,Presov,4,1,5,5,REG,FINAL,,,,
+2026-09-15,Slowacja,L. Mikulas,Michalovce,5,2,7,7,REG,FINAL,,,,
+2026-09-15,Slowacja,Nitra,Slovan Bratyslawa,2,4,6,6,REG,FINAL,,222.0,,0
+2026-09-15,Slowacja,Poprad,Spisska Nova Ves,3,4,7,6,OT,FINAL,,,,
+2026-09-16,Czechy,Czeskie Budziejowice,Mlada Boleslaw,2,3,5,4,OT,FINAL,203.0,236.0,0,0
+2026-09-16,Czechy,Litwinow,Kometa Brno,2,1,3,3,REG,FINAL,203.0,177.0,0,0
+2026-09-16,Czechy,Olomuniec,Sparta Praga,2,5,7,7,REG,FINAL,241.0,6.0,0,0
+2026-09-16,Czechy,Pardubice,Mountfield HK,3,5,8,8,REG,FINAL,177.0,17.0,0,0
+2026-09-16,Czechy,Vitkovice,Kladno,3,4,7,7,REG,FINAL,236.0,241.0,0,0
+2026-09-16,Norwegia,Valerenga,Stavanger,2,0,2,2,REG,FINAL,,207.0,,0
+2026-09-17,Finlandia,Jokerit,JYP,2,6,8,8,REG,FINAL,,222.0,,0
+2026-09-17,Norwegia,Lillehammer,Ringerike,2,3,5,5,REG,FINAL,203.0,,0,
+2026-09-17,Norwegia,Narvik,Stjernen,2,7,9,9,REG,FINAL,208.0,,0,
+2026-09-17,Norwegia,Storhamar,Frisk Asker,2,1,3,2,OT,FINAL,201.0,201.0,0,0
+2026-09-18,Austria,Bolzano,Vienna,3,2,5,5,REG,FINAL,243.0,20.0,0,0
+2026-09-18,Austria,Fehervar AV19,Black Wings Linz,4,3,7,7,REG,FINAL,201.0,,0,
+2026-09-18,Austria,Ferencvaros,HK Olimpija,3,5,8,8,REG,FINAL,201.0,258.0,0,0
+2026-09-18,Austria,Innsbruck,Milano,1,3,4,4,REG,FINAL,203.0,20.0,0,0
+2026-09-18,Austria,Salzburg,Klagenfurt,1,7,8,8,REG,FINAL,243.0,,0,
+2026-09-18,Austria,Valpusteria,Graz,4,2,6,6,REG,FINAL,,258.0,,0
+2026-09-18,Austria,Vorarlberg,Villach,1,2,3,3,REG,FINAL,203.0,233.0,0,0
+2026-09-18,Czechy,Kladno,Sparta Praga,3,2,5,4,SO,FINAL,2.0,2.0,0,0
+2026-09-18,Czechy,Litwinow,Pardubice,1,3,4,4,REG,FINAL,2.0,2.0,0,0
+2026-09-18,Czechy,Mlada Boleslaw,Karlowe Wary,1,4,5,5,REG,FINAL,2.0,3.0,0,0
+2026-09-18,Czechy,Mountfield HK,Czeskie Budziejowice,0,2,2,2,REG,FINAL,2.0,2.0,0,0
+2026-09-18,Czechy,Olomuniec,Pilzno,3,2,5,4,OT,FINAL,2.0,19.0,0,0
+2026-09-18,Czechy,Trzyniec,Kometa Brno,6,5,11,11,REG,FINAL,3.0,2.0,0,0
+2026-09-18,Dania,Aalborg,Frederikshavn,2,4,6,6,REG,FINAL,3.0,4.0,0,0
+2026-09-18,Dania,Esbjerg,Odense,4,0,4,4,REG,FINAL,9.0,4.0,0,0
+2026-09-18,Dania,Herning,Sonderjyske,5,0,5,5,REG,FINAL,3.0,10.0,0,0
+2026-09-18,Dania,Rungsted,Rodovre,1,4,5,5,REG,FINAL,10.0,3.0,0,0
+2026-09-18,Finlandia,Jukurit,Pelicans,3,1,4,4,REG,FINAL,,219.0,,0
+2026-09-18,Slowacja,Michalovce,Slovan Bratyslawa,0,3,3,3,REG,FINAL,3.0,3.0,0,0
+2026-09-18,Slowacja,Nitra,Kosice,1,2,3,2,OT,FINAL,3.0,3.0,0,0
+2026-09-18,Slowacja,Presov,Poprad,1,4,5,5,REG,FINAL,3.0,3.0,0,0
+2026-09-18,Slowacja,Spisska Nova Ves,Zilina,2,7,9,9,REG,FINAL,3.0,,0,
+2026-09-18,Slowacja,Trencin,B. Bystrica,3,4,7,6,SO,FINAL,,225.0,,0
+2026-09-19,Austria,Fehervar AV19,HK Olimpija,2,6,8,8,REG,FINAL,1.0,1.0,1,1
+2026-09-19,Austria,Innsbruck,Vienna,4,5,9,9,REG,FINAL,1.0,1.0,1,1
+2026-09-19,Austria,Vorarlberg,Graz,1,3,4,4,REG,FINAL,1.0,1.0,1,1
+2026-09-19,Czechy,Trzyniec,Pilzno,3,2,5,5,REG,FINAL,1.0,1.0,1,1
+2026-09-19,Finlandia,IFK Helsinki,Lukko,2,3,5,4,OT,FINAL,224.0,205.0,0,0
+2026-09-19,Finlandia,Pelicans,JYP,1,2,3,3,REG,FINAL,1.0,2.0,1,0
+2026-09-19,Norwegia,Frisk Asker,Valerenga,1,4,5,5,REG,FINAL,2.0,3.0,0,0
+2026-09-19,Norwegia,Ringerike,Narvik,4,1,5,5,REG,FINAL,2.0,2.0,0,0
+2026-09-19,Norwegia,Stavanger,Nidaros,3,6,9,9,REG,FINAL,3.0,205.0,0,0
+2026-09-19,Norwegia,Stjernen,Lillehammer,2,3,5,5,REG,FINAL,2.0,2.0,0,0
+2026-09-19,Szwecja,Djurgarden,IF Bjorkloven,0,3,3,3,REG,FINAL,,,,
+2026-09-19,Szwecja,Farjestad,Orebro,7,0,7,7,REG,FINAL,-98.0,-91.0,1,1
+2026-09-19,Szwecja,Frolunda,Vaxjo,5,4,9,9,REG,FINAL,-91.0,-91.0,1,1
+2026-09-19,Szwecja,HV 71,Malmo,4,5,9,8,OT,FINAL,,,,
+2026-09-19,Szwecja,Linkoping,Timra,3,2,5,5,REG,FINAL,-98.0,-91.0,1,1
+2026-09-19,Szwecja,Lulea,Rogle,4,2,6,6,REG,FINAL,-77.0,-98.0,1,1
+2026-09-19,Szwecja,Skelleftea,Brynas,7,2,9,9,REG,FINAL,-98.0,-98.0,1,1
+2026-09-20,Austria,Black Wings Linz,Milano,0,4,4,4,REG,FINAL,2.0,2.0,0,0
+2026-09-20,Austria,Bolzano,Salzburg,6,3,9,9,REG,FINAL,2.0,2.0,0,0
+2026-09-20,Austria,Klagenfurt,Valpusteria,3,2,5,5,REG,FINAL,2.0,2.0,0,0
+2026-09-20,Czechy,Czeskie Budziejowice,Olomuniec,3,2,5,5,REG,FINAL,2.0,2.0,0,0
+2026-09-20,Czechy,Kometa Brno,Mountfield HK,3,1,4,4,REG,FINAL,2.0,2.0,0,0
+2026-09-20,Czechy,Liberec,Kladno,1,3,4,4,REG,FINAL,247.0,2.0,0,0
+2026-09-20,Czechy,Pardubice,Karlowe Wary,5,2,7,7,REG,FINAL,2.0,2.0,0,0
+2026-09-20,Czechy,Vitkovice,Litwinow,2,3,5,5,REG,FINAL,4.0,2.0,0,0
+2026-09-20,Dania,Frederikshavn,Esbjerg,4,3,7,7,REG,FINAL,2.0,2.0,0,0
+2026-09-20,Dania,Herlev,Odense,1,5,6,6,REG,FINAL,5.0,2.0,0,0
+2026-09-20,Dania,Sonderjyske,Rungsted,3,2,5,5,REG,FINAL,2.0,2.0,0,0
+2026-09-20,Slowacja,B. Bystrica,Spisska Nova Ves,2,3,5,5,REG,FINAL,2.0,2.0,0,0
+2026-09-20,Slowacja,Michalovce,Zvolen,3,2,5,5,REG,FINAL,2.0,,0,
+2026-09-20,Slowacja,Poprad,Nitra,5,2,7,7,REG,FINAL,2.0,2.0,0,0
+2026-09-20,Slowacja,Slovan Bratyslawa,Kosice,3,4,7,7,REG,FINAL,2.0,2.0,0,0
+2026-09-22,Czechy,Sparta Praga,Mlada Boleslaw,3,5,8,8,REG,FINAL,4.0,4.0,0,0
+2026-09-22,Dania,Herning,Aalborg,2,3,5,4,OT,FINAL,4.0,4.0,0,0
+2026-09-22,Finlandia,Hameenlinna,Lukko,1,3,4,4,REG,FINAL,,3.0,,0
+2026-09-22,Slowacja,Kosice,Slovan Bratyslawa,2,4,6,6,REG,FINAL,2.0,2.0,0,0
+2026-09-22,Szwecja,Frolunda,Farjestad,3,2,5,4,SO,FINAL,-88.0,3.0,1,0
+2026-09-22,Szwecja,Linkoping,Brynas,2,9,11,11,REG,FINAL,3.0,-86.0,0,1
+2026-09-22,Szwecja,Rogle,Djurgarden,3,1,4,4,REG,FINAL,,3.0,,0
+2026-09-22,Szwecja,Timra,Orebro,1,5,6,6,REG,FINAL,-88.0,-88.0,1,1
+2026-09-22,Szwecja,Vaxjo,Malmo,4,3,7,6,OT,FINAL,-65.0,-67.0,1,1
+2026-09-23,Austria,Black Wings Linz,HK Olimpija,4,3,7,7,REG,FINAL,3.0,4.0,0,0
+2026-09-23,Austria,Graz,Bolzano,4,3,7,7,REG,FINAL,4.0,3.0,0,0
+2026-09-23,Austria,Klagenfurt,Villach,6,1,7,7,REG,FINAL,3.0,5.0,0,0
+2026-09-23,Austria,Salzburg,Innsbruck,2,3,5,5,REG,FINAL,3.0,4.0,0,0
+2026-09-23,Austria,Vienna,Fehervar AV19,3,2,5,5,REG,FINAL,4.0,4.0,0,0
+2026-09-23,Austria,Vorarlberg,Milano,4,5,9,9,REG,FINAL,4.0,3.0,0,0
+2026-09-23,Dania,Herlev,Sonderjyske,2,3,5,5,REG,FINAL,3.0,3.0,0,0
+2026-09-23,Finlandia,IFK Helsinki,Karpat,3,1,4,4,REG,FINAL,4.0,,0,
+2026-09-23,Finlandia,Jokerit,Pelicans,3,0,3,3,REG,FINAL,6.0,4.0,0,0
+2026-09-23,Finlandia,KooKoo,KalPa,4,5,9,9,REG,FINAL,,209.0,,0
+2026-09-24,Czechy,Mountfield HK,Liberec,5,2,7,7,REG,FINAL,4.0,4.0,0,0
+2026-09-24,Finlandia,Lukko,Tappara,3,2,5,5,REG,FINAL,2.0,41.0,0,0
+2026-09-24,Finlandia,Tappara,SaiPa,2,4,6,6,REG,FINAL,0.0,225.0,1,0
+2026-09-24,Norwegia,Frisk Asker,Narvik,7,0,7,7,REG,FINAL,5.0,5.0,0,0
+2026-09-24,Norwegia,Lillehammer,Nidaros,2,3,5,5,REG,FINAL,5.0,5.0,0,0
+2026-09-24,Norwegia,Stjernen,Stavanger,4,1,5,5,REG,FINAL,5.0,5.0,0,0
+2026-09-24,Norwegia,Storhamar,Ringerike,8,0,8,8,REG,FINAL,7.0,5.0,0,0
+2026-09-24,Szwecja,Djurgarden,Vaxjo,4,3,7,6,OT,FINAL,2.0,,0,
+2026-09-24,Szwecja,Farjestad,Rogle,2,1,3,3,REG,FINAL,2.0,-93.0,0,1
+2026-09-24,Szwecja,HV 71,Skelleftea,4,3,7,6,OT,FINAL,5.0,,0,
+2026-09-24,Szwecja,Lulea,Frolunda,3,7,10,10,REG,FINAL,5.0,-86.0,0,1
+2026-09-24,Szwecja,Orebro,IF Bjorkloven,3,4,7,6,OT,FINAL,-63.0,-70.0,1,1
+2026-09-25,Austria,Black Wings Linz,Vorarlberg,5,3,8,8,REG,FINAL,2.0,2.0,0,0
+2026-09-25,Austria,Ferencvaros,Milano,3,0,3,3,REG,FINAL,7.0,2.0,0,0
+2026-09-25,Austria,Graz,Vienna,3,2,5,5,REG,FINAL,2.0,2.0,0,0
+2026-09-25,Austria,HK Olimpija,Klagenfurt,3,7,10,10,REG,FINAL,2.0,2.0,0,0
+2026-09-25,Austria,Salzburg,Villach,2,4,6,6,REG,FINAL,2.0,2.0,0,0
+2026-09-25,Czechy,Karlowe Wary,Czeskie Budziejowice,5,1,6,6,REG,FINAL,5.0,5.0,0,0
+2026-09-25,Czechy,Kladno,Pilzno,3,4,7,6,OT,FINAL,5.0,6.0,0,0
+2026-09-25,Czechy,Litwinow,Sparta Praga,1,4,5,5,REG,FINAL,5.0,3.0,0,0
+2026-09-25,Czechy,Mlada Boleslaw,Pardubice,1,4,5,5,REG,FINAL,3.0,5.0,0,0
+2026-09-25,Czechy,Olomuniec,Kometa Brno,2,4,6,6,REG,FINAL,5.0,5.0,0,0
+2026-09-25,Czechy,Trzyniec,Vitkovice,8,2,10,10,REG,FINAL,6.0,5.0,0,0
+2026-09-25,Dania,Aalborg,Esbjerg,0,3,3,3,REG,FINAL,3.0,5.0,0,0
+2026-09-25,Dania,Frederikshavn,Herlev,2,1,3,3,REG,FINAL,5.0,2.0,0,0
+2026-09-25,Dania,Odense,Herning,2,3,5,4,OT,FINAL,5.0,3.0,0,0
+2026-09-25,Dania,Rodovre,Rungsted,2,1,3,2,OT,FINAL,7.0,5.0,0,0
+2026-09-25,Finlandia,IFK Helsinki,JYP,3,4,7,7,REG,FINAL,2.0,6.0,0,0
+2026-09-25,Finlandia,Jukurit,Kiekko-Espoo,2,1,3,2,OT,FINAL,7.0,42.0,0,0
+2026-09-25,Slowacja,Kosice,Poprad,6,3,9,9,REG,FINAL,3.0,5.0,0,0
+2026-09-25,Slowacja,Presov,B. Bystrica,1,3,4,4,REG,FINAL,7.0,5.0,0,0
+2026-09-25,Slowacja,Spisska Nova Ves,L. Mikulas,2,3,5,5,REG,FINAL,5.0,10.0,0,0
+2026-09-25,Slowacja,Trencin,Michalovce,3,1,4,4,REG,FINAL,7.0,5.0,0,0
+2026-09-25,Slowacja,Zvolen,Slovan Bratyslawa,1,6,7,7,REG,FINAL,5.0,3.0,0,0
+2026-09-26,Austria,Innsbruck,Fehervar AV19,2,0,2,2,REG,FINAL,3.0,3.0,0,0
+2026-09-26,Austria,Vienna,Milano,2,6,8,8,REG,FINAL,1.0,1.0,1,1
+2026-09-26,Finlandia,KalPa,Lukko,1,2,3,3,REG,FINAL,3.0,2.0,0,0
+2026-09-26,Finlandia,Kiekko-Espoo,Jokerit,4,1,5,5,REG,FINAL,1.0,3.0,1,0
+2026-09-26,Finlandia,Pelicans,IFK Helsinki,2,1,3,3,REG,FINAL,3.0,1.0,0,1
+2026-09-26,Finlandia,Sport,Karpat,1,2,3,3,REG,FINAL,,3.0,,0
+2026-09-26,Norwegia,Nidaros,Frisk Asker,2,6,8,8,REG,FINAL,2.0,2.0,0,0
+2026-09-26,Norwegia,Ringerike,Stjernen,2,5,7,7,REG,FINAL,2.0,2.0,0,0
+2026-09-26,Norwegia,Stavanger,Storhamar,3,2,5,5,REG,FINAL,2.0,2.0,0,0
+2026-09-26,Norwegia,Valerenga,Narvik,6,2,8,8,REG,FINAL,7.0,2.0,0,0
+2026-09-26,Slowacja,Zilina,Kosice,3,1,4,4,REG,FINAL,8.0,1.0,0,1
+2026-09-26,Szwecja,Brynas,Lulea,4,2,6,6,REG,FINAL,4.0,2.0,0,0
+2026-09-26,Szwecja,IF Bjorkloven,Farjestad,0,5,5,5,REG,FINAL,2.0,-70.0,0,1
+2026-09-26,Szwecja,Malmo,Frolunda,1,2,3,3,REG,FINAL,4.0,-84.0,0,1
+2026-09-26,Szwecja,Orebro,Skelleftea,3,0,3,3,REG,FINAL,4.0,-91.0,0,1
+2026-09-26,Szwecja,Rogle,Linkoping,2,1,3,2,OT,FINAL,7.0,4.0,0,0
+2026-09-26,Szwecja,Timra,Djurgarden,3,2,5,4,OT,FINAL,,2.0,,0
+2026-09-26,Szwecja,Vaxjo,HV 71,7,5,12,12,REG,FINAL,2.0,2.0,0,0
+2026-09-27,Austria,Ferencvaros,Salzburg,3,6,9,9,REG,FINAL,2.0,2.0,0,0
+2026-09-27,Austria,HK Olimpija,Villach,6,2,8,8,REG,FINAL,2.0,2.0,0,0
+2026-09-27,Austria,Innsbruck,Bolzano,3,4,7,7,REG,FINAL,1.0,4.0,1,0
+2026-09-27,Austria,Klagenfurt,Graz,6,2,8,8,REG,FINAL,2.0,2.0,0,0
+2026-09-27,Austria,Valpusteria,Black Wings Linz,5,4,9,9,REG,FINAL,7.0,2.0,0,0
+2026-09-27,Austria,Vorarlberg,Fehervar AV19,2,3,5,5,REG,FINAL,2.0,1.0,0,1
+2026-09-27,Czechy,Czeskie Budziejowice,Litwinow,5,4,9,9,REG,FINAL,2.0,2.0,0,0
+2026-09-27,Czechy,Kladno,Olomuniec,1,4,5,5,REG,FINAL,2.0,2.0,0,0
+2026-09-27,Czechy,Kometa Brno,Pardubice,3,5,8,8,REG,FINAL,2.0,2.0,0,0
+2026-09-27,Czechy,Liberec,Trzyniec,1,3,4,4,REG,FINAL,3.0,2.0,0,0
+2026-09-27,Czechy,Pilzno,Mountfield HK,2,1,3,3,REG,FINAL,2.0,3.0,0,0
+2026-09-27,Czechy,Vitkovice,Mlada Boleslaw,6,2,8,8,REG,FINAL,2.0,2.0,0,0
+2026-09-27,Dania,Esbjerg,Rodovre,5,1,6,6,REG,FINAL,2.0,2.0,0,0
+2026-09-27,Dania,Herning,Frederikshavn,7,0,7,7,REG,FINAL,2.0,2.0,0,0
+2026-09-27,Slowacja,B. Bystrica,Nitra,4,2,6,6,REG,FINAL,2.0,7.0,0,0
+2026-09-27,Slowacja,Michalovce,Spisska Nova Ves,2,3,5,4,SO,FINAL,2.0,2.0,0,0
+2026-09-27,Slowacja,Poprad,Slovan Bratyslawa,5,4,9,8,OT,FINAL,2.0,2.0,0,0
+2026-09-28,Czechy,Sparta Praga,Karlowe Wary,0,1,1,1,REG,FINAL,3.0,3.0,0,0
+2026-09-28,Dania,Aalborg,Sonderjyske,1,2,3,3,REG,FINAL,3.0,5.0,0,0
+2026-09-29,Czechy,Litwinow,Liberec,5,4,9,8,SO,FINAL,2.0,2.0,0,0
+2026-09-29,Czechy,Mlada Boleslaw,Pilzno,1,4,5,5,REG,FINAL,2.0,2.0,0,0
+2026-09-29,Czechy,Mountfield HK,Sparta Praga,4,3,7,7,REG,FINAL,2.0,1.0,0,1
+2026-09-29,Czechy,Olomuniec,Vitkovice,3,4,7,7,REG,FINAL,2.0,2.0,0,0
+2026-09-29,Czechy,Pardubice,Czeskie Budziejowice,5,2,7,7,REG,FINAL,2.0,2.0,0,0
+2026-09-29,Czechy,Trzyniec,Kladno,6,4,10,10,REG,FINAL,2.0,2.0,0,0
+2026-09-29,Dania,Herning,Herlev,6,4,10,10,REG,FINAL,2.0,4.0,0,0
+2026-09-29,Dania,Rungsted,Odense,5,2,7,7,REG,FINAL,4.0,4.0,0,0
+2026-09-29,Slowacja,Poprad,Zilina,4,3,7,6,SO,FINAL,2.0,3.0,0,0
+2026-09-29,Slowacja,Presov,Michalovce,3,4,7,6,OT,FINAL,4.0,2.0,0,0
+2026-09-29,Slowacja,Spisska Nova Ves,Zvolen,5,0,5,5,REG,FINAL,2.0,4.0,0,0
+2026-09-29,Szwecja,Brynas,Timra,1,0,1,1,REG,FINAL,-81.0,7.0,1,0
+2026-09-29,Szwecja,IF Bjorkloven,HV 71,4,2,6,6,REG,FINAL,10.0,3.0,0,0
+2026-09-29,Szwecja,Skelleftea,Lulea,6,1,7,7,REG,FINAL,-81.0,3.0,1,0
+2026-09-30,Austria,Fehervar AV19,Villach,1,0,1,1,REG,FINAL,3.0,3.0,0,0
+2026-09-30,Austria,Ferencvaros,Black Wings Linz,3,5,8,8,REG,FINAL,3.0,3.0,0,0
+2026-09-30,Austria,Graz,Valpusteria,1,4,5,5,REG,FINAL,3.0,3.0,0,0
+2026-09-30,Austria,Innsbruck,Vorarlberg,5,4,9,9,REG,FINAL,3.0,3.0,0,0
+2026-09-30,Austria,Klagenfurt,Milano,2,4,6,6,REG,FINAL,3.0,4.0,0,0
+2026-09-30,Austria,Salzburg,Bolzano,1,4,5,5,REG,FINAL,3.0,3.0,0,0
+2026-09-30,Dania,Esbjerg,Frederikshavn,5,6,11,10,SO,FINAL,3.0,3.0,0,0
+2026-09-30,Finlandia,Karpat,SaiPa,4,1,5,5,REG,FINAL,4.0,6.0,0,0
+2026-09-30,Finlandia,Kiekko-Espoo,TPS Turku,4,2,6,6,REG,FINAL,4.0,,0,
+2026-10-01,Czechy,Sparta Praga,Czeskie Budziejowice,4,2,6,6,REG,FINAL,2.0,2.0,0,0
+2026-10-01,Norwegia,Frisk Asker,Lillehammer,3,2,5,5,REG,FINAL,5.0,7.0,0,0
+2026-10-01,Norwegia,Nidaros,Storhamar,3,2,5,5,REG,FINAL,5.0,5.0,0,0
+2026-10-01,Norwegia,Stavanger,Ringerike,6,2,8,8,REG,FINAL,5.0,5.0,0,0
+2026-10-01,Norwegia,Stjernen,Valerenga,0,8,8,8,REG,FINAL,5.0,5.0,0,0
+2026-10-01,Szwecja,Djurgarden,Farjestad,0,4,4,4,REG,FINAL,5.0,,0,
+2026-10-01,Szwecja,Frolunda,Brynas,2,1,3,3,REG,FINAL,12.0,12.0,0,0
+2026-10-01,Szwecja,HV 71,Orebro,2,1,3,2,OT,FINAL,2.0,,0,
+2026-10-01,Szwecja,IF Bjorkloven,Vaxjo,4,2,6,6,REG,FINAL,5.0,9.0,0,0
+2026-10-01,Szwecja,Linkoping,Lulea,0,2,2,2,REG,FINAL,5.0,2.0,0,0
+2026-10-01,Szwecja,Rogle,Timra,4,1,5,5,REG,FINAL,7.0,-79.0,0,1
+2026-10-01,Szwecja,Skelleftea,Malmo,4,3,7,6,OT,FINAL,-63.0,5.0,1,0
+2026-10-02,Austria,Black Wings Linz,Graz,3,2,5,5,REG,FINAL,2.0,2.0,0,0
+2026-10-02,Austria,Bolzano,Klagenfurt,4,0,4,4,REG,FINAL,2.0,2.0,0,0
+2026-10-02,Austria,Fehervar AV19,Ferencvaros,2,5,7,7,REG,FINAL,2.0,2.0,0,0
+2026-10-02,Austria,Valpusteria,HK Olimpija,4,2,6,6,REG,FINAL,2.0,5.0,0,0
+2026-10-02,Austria,Vienna,Innsbruck,4,0,4,4,REG,FINAL,6.0,2.0,0,0
+2026-10-02,Austria,Villach,Milano,7,2,9,9,REG,FINAL,2.0,2.0,0,0
+2026-10-02,Austria,Vorarlberg,Salzburg,1,4,5,5,REG,FINAL,2.0,2.0,0,0
+2026-10-02,Czechy,Kladno,Mountfield HK,3,4,7,6,SO,FINAL,3.0,3.0,0,0
+2026-10-02,Czechy,Kometa Brno,Mlada Boleslaw,3,2,5,4,SO,FINAL,5.0,3.0,0,0
+2026-10-02,Czechy,Liberec,Olomuniec,2,0,2,2,REG,FINAL,3.0,3.0,0,0
+2026-10-02,Czechy,Pardubice,Pilzno,4,2,6,6,REG,FINAL,3.0,3.0,0,0
+2026-10-02,Czechy,Trzyniec,Litwinow,3,2,5,5,REG,FINAL,3.0,3.0,0,0
+2026-10-02,Czechy,Vitkovice,Karlowe Wary,0,3,3,3,REG,FINAL,3.0,4.0,0,0
+2026-10-02,Dania,Herlev,Rodovre,4,1,5,5,REG,FINAL,3.0,5.0,0,0
+2026-10-02,Dania,Odense,Esbjerg,3,2,5,4,OT,FINAL,3.0,2.0,0,0
+2026-10-02,Dania,Rungsted,Aalborg,4,7,11,11,REG,FINAL,3.0,4.0,0,0
+2026-10-02,Dania,Sonderjyske,Herning,1,3,4,4,REG,FINAL,4.0,3.0,0,0
+2026-10-02,Finlandia,Hameenlinna,JYP,2,1,3,3,REG,FINAL,10.0,7.0,0,0
+2026-10-02,Finlandia,KalPa,SaiPa,4,3,7,7,REG,FINAL,6.0,2.0,0,0
+2026-10-02,Finlandia,Kiekko-Espoo,Karpat,1,3,4,4,REG,FINAL,2.0,2.0,0,0
+2026-10-02,Finlandia,KooKoo,Pelicans,2,4,6,6,REG,FINAL,9.0,6.0,0,0
+2026-10-02,Finlandia,Tappara,Jokerit,3,2,5,4,OT,FINAL,8.0,6.0,0,0
+2026-10-02,Slowacja,B. Bystrica,Poprad,4,0,4,4,REG,FINAL,5.0,3.0,0,0
+2026-10-02,Slowacja,L. Mikulas,Kosice,3,0,3,3,REG,FINAL,7.0,6.0,0,0
+2026-10-02,Slowacja,Michalovce,Nitra,6,5,11,11,REG,FINAL,3.0,5.0,0,0
+2026-10-02,Slowacja,Trencin,Spisska Nova Ves,1,3,4,4,REG,FINAL,7.0,3.0,0,0
+2026-10-02,Slowacja,Zilina,Slovan Bratyslawa,0,1,1,1,REG,FINAL,3.0,5.0,0,0
+2026-10-03,Austria,Graz,Innsbruck,3,0,3,3,REG,FINAL,1.0,1.0,1,1
+2026-10-03,Finlandia,Hameenlinna,Karpat,2,1,3,2,OT,FINAL,1.0,1.0,1,1
+2026-10-03,Finlandia,Ilves,Kiekko-Espoo,6,4,10,10,REG,FINAL,,1.0,,1
+2026-10-03,Finlandia,Jukurit,KalPa,2,1,3,2,OT,FINAL,8.0,1.0,0,1
+2026-10-03,Finlandia,KooKoo,Pelicans,2,4,6,6,REG,FINAL,1.0,1.0,1,1
+2026-10-03,Finlandia,Lukko,Assat,2,5,7,7,REG,FINAL,7.0,,0,
+2026-10-03,Finlandia,SaiPa,Jokerit,3,2,5,5,REG,FINAL,1.0,1.0,1,1
+2026-10-03,Finlandia,Sport,IFK Helsinki,2,3,5,4,OT,FINAL,7.0,7.0,0,0
+2026-10-03,Finlandia,TPS Turku,JYP,4,1,5,5,REG,FINAL,3.0,1.0,0,1
+2026-10-03,Norwegia,Narvik,Lillehammer,3,6,9,9,REG,FINAL,7.0,2.0,0,0
+2026-10-03,Norwegia,Ringerike,Nidaros,3,2,5,4,OT,FINAL,2.0,2.0,0,0
+2026-10-03,Norwegia,Stjernen,Frisk Asker,1,4,5,5,REG,FINAL,2.0,2.0,0,0
+2026-10-03,Norwegia,Storhamar,Valerenga,5,2,7,7,REG,FINAL,2.0,2.0,0,0
+2026-10-03,Slowacja,Kosice,Michalovce,6,3,9,9,REG,FINAL,1.0,1.0,1,1
+2026-10-03,Szwecja,Farjestad,HV 71,3,1,4,4,REG,FINAL,2.0,2.0,0,0
+2026-10-03,Szwecja,Frolunda,Djurgarden,4,2,6,6,REG,FINAL,,2.0,,0
+2026-10-03,Szwecja,Linkoping,IF Bjorkloven,2,3,5,5,REG,FINAL,-75.0,2.0,1,0
+2026-10-03,Szwecja,Malmo,Brynas,1,0,1,1,REG,FINAL,2.0,-75.0,0,1
+2026-10-03,Szwecja,Orebro,Lulea,1,4,5,5,REG,FINAL,-63.0,2.0,1,0
+2026-10-03,Szwecja,Timra,Skelleftea,1,4,5,5,REG,FINAL,4.0,7.0,0,0
+2026-10-03,Szwecja,Vaxjo,Rogle,3,2,5,5,REG,FINAL,-77.0,2.0,1,0
+2026-10-04,Austria,Black Wings Linz,Klagenfurt,6,1,7,7,REG,FINAL,2.0,2.0,0,0
+2026-10-04,Austria,Bolzano,Ferencvaros,4,3,7,7,REG,FINAL,2.0,2.0,0,0
+2026-10-04,Austria,HK Olimpija,Vorarlberg,8,0,8,8,REG,FINAL,2.0,2.0,0,0
+2026-10-04,Austria,Salzburg,Milano,5,2,7,7,REG,FINAL,2.0,2.0,0,0
+2026-10-04,Austria,Valpusteria,Fehervar AV19,3,2,5,5,REG,FINAL,2.0,2.0,0,0
+2026-10-04,Austria,Villach,Vienna,3,4,7,7,REG,FINAL,2.0,2.0,0,0
+2026-10-04,Czechy,Karlowe Wary,Pilzno,4,1,5,5,REG,FINAL,2.0,2.0,0,0
+2026-10-04,Czechy,Litwinow,Kladno,2,3,5,4,OT,FINAL,2.0,2.0,0,0
+2026-10-04,Czechy,Mlada Boleslaw,Liberec,3,5,8,8,REG,FINAL,2.0,2.0,0,0
+2026-10-04,Czechy,Mountfield HK,Vitkovice,3,2,5,4,OT,FINAL,2.0,2.0,0,0
+2026-10-04,Czechy,Olomuniec,Trzyniec,0,9,9,9,REG,FINAL,2.0,2.0,0,0
+2026-10-04,Czechy,Pardubice,Sparta Praga,6,4,10,10,REG,FINAL,2.0,3.0,0,0
+2026-10-04,Dania,Aalborg,Rungsted,0,1,1,1,REG,FINAL,2.0,2.0,0,0
+2026-10-04,Slowacja,Poprad,L. Mikulas,5,1,6,6,REG,FINAL,2.0,2.0,0,0
+2026-10-04,Slowacja,Spisska Nova Ves,Slovan Bratyslawa,6,1,7,7,REG,FINAL,2.0,2.0,0,0
+2026-10-04,Slowacja,Zilina,B. Bystrica,2,3,5,4,OT,FINAL,2.0,2.0,0,0
+2026-10-05,Czechy,Czeskie Budziejowice,Kometa Brno,5,1,6,6,REG,FINAL,4.0,3.0,0,0
+2026-10-05,Dania,Rodovre,Esbjerg,2,5,7,7,REG,FINAL,3.0,3.0,0,0
+2026-10-05,Dania,Sonderjyske,Herlev,3,1,4,4,REG,FINAL,3.0,3.0,0,0
+2026-10-07,Finlandia,Karpat,Kiekko-Espoo,8,7,15,14,OT,FINAL,4.0,4.0,0,0
+2026-10-08,Czechy,Pilzno,Czeskie Budziejowice,4,1,5,5,REG,FINAL,4.0,3.0,0,0
+2026-10-08,Czechy,Sparta Praga,Kometa Brno,3,4,7,6,OT,FINAL,4.0,3.0,0,0
+2026-10-08,Finlandia,Jokerit,IFK Helsinki,3,2,5,4,OT,FINAL,5.0,5.0,0,0
+2026-10-08,Finlandia,SaiPa,JYP,1,2,3,3,REG,FINAL,5.0,5.0,0,0
+2026-10-08,Norwegia,Lillehammer,Stjernen,2,4,6,5,SO,FINAL,5.0,5.0,0,0
+2026-10-08,Norwegia,Stavanger,Narvik,4,2,6,6,REG,FINAL,7.0,5.0,0,0
+2026-10-08,Norwegia,Valerenga,Nidaros,6,3,9,9,REG,FINAL,5.0,5.0,0,0
+2026-10-08,Szwecja,Brynas,IF Bjorkloven,4,1,5,5,REG,FINAL,5.0,5.0,0,0
+2026-10-08,Szwecja,Djurgarden,Orebro,2,1,3,3,REG,FINAL,5.0,7.0,0,0
+2026-10-08,Szwecja,Lulea,Malmo,2,3,5,5,REG,FINAL,-44.0,5.0,1,0
+2026-10-08,Szwecja,Rogle,HV 71,4,3,7,7,REG,FINAL,16.0,5.0,0,0
+2026-10-08,Szwecja,Skelleftea,Farjestad,1,5,6,6,REG,FINAL,-79.0,14.0,1,0
+2026-10-08,Szwecja,Timra,Frolunda,4,1,5,5,REG,FINAL,5.0,-72.0,0,1
+2026-10-08,Szwecja,Vaxjo,Linkoping,0,3,3,3,REG,FINAL,-49.0,7.0,1,0
+2026-10-09,Austria,Black Wings Linz,Valpusteria,5,2,7,7,REG,FINAL,5.0,5.0,0,0
+2026-10-09,Austria,Fehervar AV19,Salzburg,1,6,7,7,REG,FINAL,5.0,5.0,0,0
+2026-10-09,Austria,Ferencvaros,Vienna,3,2,5,5,REG,FINAL,5.0,5.0,0,0
+2026-10-09,Austria,Graz,HK Olimpija,3,4,7,7,REG,FINAL,6.0,5.0,0,0
+2026-10-09,Austria,Milano,Innsbruck,1,4,5,5,REG,FINAL,5.0,6.0,0,0
+2026-10-09,Austria,Villach,Bolzano,4,3,7,7,REG,FINAL,5.0,5.0,0,0
+2026-10-09,Austria,Vorarlberg,Klagenfurt,4,5,9,9,REG,FINAL,5.0,5.0,0,0
+2026-10-09,Czechy,Kladno,Mlada Boleslaw,4,3,7,7,REG,FINAL,5.0,5.0,0,0
+2026-10-09,Czechy,Liberec,Karlowe Wary,5,0,5,5,REG,FINAL,5.0,5.0,0,0
+2026-10-09,Czechy,Litwinow,Olomuniec,3,1,4,4,REG,FINAL,5.0,5.0,0,0
+2026-10-09,Czechy,Trzyniec,Mountfield HK,5,2,7,7,REG,FINAL,5.0,5.0,0,0
+2026-10-09,Czechy,Vitkovice,Pardubice,2,3,5,5,REG,FINAL,5.0,5.0,0,0
+2026-10-09,Dania,Esbjerg,Sonderjyske,6,4,10,10,REG,FINAL,4.0,4.0,0,0
+2026-10-09,Dania,Frederikshavn,Herning,0,6,6,6,REG,FINAL,9.0,7.0,0,0
+2026-10-09,Dania,Odense,Rodovre,3,0,3,3,REG,FINAL,7.0,4.0,0,0
+2026-10-09,Dania,Rungsted,Herlev,3,5,8,8,REG,FINAL,5.0,4.0,0,0
+2026-10-09,Finlandia,Ilves,Lukko,1,5,6,6,REG,FINAL,6.0,6.0,0,0
+2026-10-09,Finlandia,KalPa,Tappara,2,3,5,5,REG,FINAL,6.0,7.0,0,0
+2026-10-09,Finlandia,Kiekko-Espoo,JYP,6,1,7,7,REG,FINAL,2.0,1.0,0,1
+2026-10-09,Finlandia,KooKoo,Jokerit,6,1,7,7,REG,FINAL,6.0,1.0,0,1
+2026-10-09,Finlandia,Pelicans,Karpat,2,3,5,4,OT,FINAL,6.0,2.0,0,0
+2026-10-09,Slowacja,B. Bystrica,Slovan Bratyslawa,2,6,8,8,REG,FINAL,5.0,5.0,0,0
+2026-10-09,Slowacja,Michalovce,Poprad,0,2,2,2,REG,FINAL,6.0,5.0,0,0
+2026-10-09,Slowacja,Spisska Nova Ves,Presov,5,4,9,9,REG,FINAL,5.0,10.0,0,0
+2026-10-09,Slowacja,Zvolen,Kosice,1,4,5,5,REG,FINAL,10.0,6.0,0,0
+2026-10-10,Dania,Herlev,Rungsted,3,0,3,3,REG,FINAL,1.0,1.0,1,1
+2026-10-10,Dania,Sonderjyske,Esbjerg,2,4,6,6,REG,FINAL,1.0,1.0,1,1
+2026-10-10,Finlandia,Hameenlinna,KooKoo,5,3,8,8,REG,FINAL,7.0,1.0,0,1
+2026-10-10,Finlandia,IFK Helsinki,KalPa,6,1,7,7,REG,FINAL,2.0,1.0,0,1
+2026-10-10,Finlandia,Jukurit,Karpat,2,1,3,2,OT,FINAL,7.0,1.0,0,1
+2026-10-10,Finlandia,Tappara,TPS Turku,4,3,7,6,SO,FINAL,1.0,7.0,1,0
+2026-10-10,Norwegia,Frisk Asker,Ringerike,9,2,11,11,REG,FINAL,7.0,7.0,0,0
+2026-10-10,Norwegia,Nidaros,Narvik,2,0,2,2,REG,FINAL,2.0,2.0,0,0
+2026-10-10,Norwegia,Storhamar,Stavanger,6,2,8,8,REG,FINAL,7.0,2.0,0,0
+2026-10-10,Norwegia,Valerenga,Lillehammer,5,0,5,5,REG,FINAL,2.0,2.0,0,0
+2026-10-10,Szwecja,Djurgarden,Linkoping,5,1,6,6,REG,FINAL,2.0,,0,
+2026-10-10,Szwecja,Farjestad,Malmo,6,2,8,8,REG,FINAL,14.0,2.0,0,0
+2026-10-10,Szwecja,HV 71,Brynas,3,2,5,5,REG,FINAL,2.0,,0,
+2026-10-10,Szwecja,IF Bjorkloven,Frolunda,3,2,5,5,REG,FINAL,2.0,14.0,0,0
+2026-10-10,Szwecja,Lulea,Timra,2,3,5,4,OT,FINAL,7.0,21.0,0,0
+2026-10-10,Szwecja,Orebro,Vaxjo,4,2,6,6,REG,FINAL,-70.0,21.0,1,0
+2026-10-10,Szwecja,Skelleftea,Rogle,3,2,5,5,REG,FINAL,2.0,7.0,0,0
+2026-10-11,Austria,Fehervar AV19,Graz,2,3,5,5,REG,FINAL,2.0,2.0,0,0
+2026-10-11,Austria,HK Olimpija,Ferencvaros,5,1,6,6,REG,FINAL,2.0,2.0,0,0
+2026-10-11,Austria,Innsbruck,Villach,3,2,5,5,REG,FINAL,2.0,2.0,0,0
+2026-10-11,Austria,Klagenfurt,Salzburg,5,3,8,8,REG,FINAL,2.0,2.0,0,0
+2026-10-11,Austria,Milano,Bolzano,3,4,7,7,REG,FINAL,2.0,2.0,0,0
+2026-10-11,Austria,Vienna,Valpusteria,3,2,5,5,REG,FINAL,2.0,2.0,0,0
+2026-10-11,Austria,Vorarlberg,Black Wings Linz,1,4,5,5,REG,FINAL,2.0,2.0,0,0
+2026-10-11,Czechy,Czeskie Budziejowice,Liberec,4,3,7,7,REG,FINAL,3.0,2.0,0,0
+2026-10-11,Czechy,Karlowe Wary,Kladno,3,1,4,4,REG,FINAL,2.0,2.0,0,0
+2026-10-11,Czechy,Kometa Brno,Pilzno,1,2,3,2,OT,FINAL,3.0,3.0,0,0
+2026-10-11,Czechy,Mlada Boleslaw,Litwinow,2,1,3,3,REG,FINAL,2.0,2.0,0,0
+2026-10-11,Czechy,Mountfield HK,Olomuniec,3,1,4,4,REG,FINAL,2.0,2.0,0,0
+2026-10-11,Czechy,Pardubice,Trzyniec,5,4,9,8,OT,FINAL,2.0,2.0,0,0
+2026-10-11,Czechy,Sparta Praga,Vitkovice,3,0,3,3,REG,FINAL,3.0,2.0,0,0
+2026-10-11,Dania,Rodovre,Aalborg,1,3,4,4,REG,FINAL,2.0,7.0,0,0
+2026-10-11,Slowacja,B. Bystrica,L. Mikulas,5,2,7,7,REG,FINAL,2.0,7.0,0,0
+2026-10-11,Slowacja,Kosice,Trencin,3,2,5,5,REG,FINAL,2.0,9.0,0,0
+2026-10-11,Slowacja,Nitra,Spisska Nova Ves,5,0,5,5,REG,FINAL,9.0,2.0,0,0
+2026-10-11,Slowacja,Slovan Bratyslawa,Presov,8,2,10,10,REG,FINAL,2.0,2.0,0,0
+2026-10-11,Slowacja,Zilina,Michalovce,3,1,4,4,REG,FINAL,7.0,2.0,0,0
+2026-10-12,Dania,Herlev,Aalborg,3,1,4,4,REG,FINAL,2.0,1.0,0,1
+2026-10-14,Finlandia,IFK Helsinki,TPS Turku,3,4,7,6,SO,FINAL,4.0,4.0,0,0
+2026-10-14,Finlandia,JYP,Lukko,3,2,5,4,SO,FINAL,5.0,5.0,0,0
+2026-10-14,Finlandia,KalPa,Assat,0,1,1,1,REG,FINAL,4.0,11.0,0,0
+2026-10-15,Czechy,Litwinow,Mountfield HK,1,4,5,5,REG,FINAL,4.0,4.0,0,0
+2026-10-15,Norwegia,Lillehammer,Frisk Asker,3,6,9,9,REG,FINAL,5.0,5.0,0,0
+2026-10-15,Norwegia,Ringerike,Valerenga,0,5,5,5,REG,FINAL,5.0,5.0,0,0
+2026-10-15,Norwegia,Stavanger,Stjernen,4,3,7,7,REG,FINAL,5.0,7.0,0,0
+2026-10-15,Szwecja,Brynas,Djurgarden,3,2,5,4,OT,FINAL,5.0,5.0,0,0
+2026-10-15,Szwecja,Farjestad,Lulea,2,1,3,2,SO,FINAL,-72.0,5.0,1,0
+2026-10-15,Szwecja,IF Bjorkloven,Rogle,1,2,3,3,REG,FINAL,5.0,-72.0,0,1
+2026-10-15,Szwecja,Linkoping,Frolunda,0,3,3,3,REG,FINAL,7.0,21.0,0,0
+2026-10-15,Szwecja,Malmo,Orebro,6,0,6,6,REG,FINAL,5.0,21.0,0,0
+2026-10-15,Szwecja,Timra,HV 71,2,1,3,2,OT,FINAL,19.0,5.0,0,0
+2026-10-15,Szwecja,Vaxjo,Skelleftea,1,2,3,3,REG,FINAL,-65.0,12.0,1,0
+2026-10-16,Austria,Ferencvaros,Vorarlberg,4,3,7,7,REG,FINAL,5.0,5.0,0,0
+2026-10-16,Austria,HK Olimpija,Bolzano,5,4,9,9,REG,FINAL,5.0,5.0,0,0
+2026-10-16,Austria,Klagenfurt,Vienna,2,3,5,5,REG,FINAL,5.0,5.0,0,0
+2026-10-16,Austria,Salzburg,Black Wings Linz,0,6,6,6,REG,FINAL,5.0,5.0,0,0
+2026-10-16,Austria,Valpusteria,Innsbruck,2,3,5,5,REG,FINAL,5.0,5.0,0,0
+2026-10-16,Austria,Villach,Graz,2,4,6,6,REG,FINAL,5.0,5.0,0,0
+2026-10-16,Czechy,Kladno,Kometa Brno,1,2,3,3,REG,FINAL,5.0,5.0,0,0
+2026-10-16,Czechy,Olomuniec,Karlowe Wary,0,5,5,5,REG,FINAL,5.0,5.0,0,0
+2026-10-16,Czechy,Pilzno,Sparta Praga,0,2,2,2,REG,FINAL,5.0,5.0,0,0
+2026-10-16,Czechy,Trzyniec,Mlada Boleslaw,3,0,3,3,REG,FINAL,5.0,5.0,0,0
+2026-10-16,Czechy,Vitkovice,Czeskie Budziejowice,1,3,4,4,REG,FINAL,5.0,5.0,0,0
+2026-10-16,Dania,Aalborg,Rodovre,3,5,8,8,REG,FINAL,4.0,5.0,0,0
+2026-10-16,Dania,Herlev,Frederikshavn,3,2,5,4,OT,FINAL,4.0,7.0,0,0
+2026-10-16,Dania,Herning,Odense,6,3,9,9,REG,FINAL,7.0,7.0,0,0
+2026-10-16,Dania,Rungsted,Sonderjyske,1,6,7,7,REG,FINAL,6.0,6.0,0,0
+2026-10-16,Finlandia,JYP,Karpat,4,5,9,8,OT,FINAL,2.0,6.0,0,0
+2026-10-16,Finlandia,Pelicans,Sport,1,2,3,3,REG,FINAL,7.0,13.0,0,0
+2026-10-16,Finlandia,SaiPa,Hameenlinna,2,1,3,3,REG,FINAL,8.0,6.0,0,0
+2026-10-16,Finlandia,Sport,KooKoo,4,3,7,7,REG,FINAL,0.0,6.0,1,0
+2026-10-16,Finlandia,TPS Turku,Kiekko-Espoo,4,2,6,6,REG,FINAL,2.0,7.0,0,0
+2026-10-16,Finlandia,Tappara,Lukko,1,2,3,3,REG,FINAL,6.0,2.0,0,0
+2026-10-16,Slowacja,L. Mikulas,Slovan Bratyslawa,4,1,5,5,REG,FINAL,5.0,5.0,0,0
+2026-10-16,Slowacja,Michalovce,B. Bystrica,3,2,5,5,REG,FINAL,5.0,5.0,0,0
+2026-10-16,Slowacja,Spisska Nova Ves,Kosice,3,0,3,3,REG,FINAL,5.0,5.0,0,0
+2026-10-16,Slowacja,Trencin,Poprad,1,3,4,4,REG,FINAL,5.0,7.0,0,0
+2026-10-17,Austria,Milano,Fehervar AV19,3,4,7,7,REG,FINAL,6.0,6.0,0,0
+2026-10-17,Austria,Vienna,Vorarlberg,4,2,6,6,REG,FINAL,1.0,1.0,1,1
+2026-10-17,Finlandia,Jukurit,Tappara,3,2,5,5,REG,FINAL,7.0,1.0,0,1
+2026-10-17,Finlandia,KalPa,Pelicans,3,1,4,4,REG,FINAL,3.0,1.0,0,1
+2026-10-17,Finlandia,Karpat,KooKoo,4,3,7,6,SO,FINAL,1.0,1.0,1,1
+2026-10-17,Finlandia,Lukko,Kiekko-Espoo,3,1,4,4,REG,FINAL,1.0,1.0,1,1
+2026-10-17,Finlandia,SaiPa,IFK Helsinki,7,1,8,8,REG,FINAL,1.0,3.0,1,0
+2026-10-17,Norwegia,Frisk Asker,Stavanger,5,2,7,7,REG,FINAL,2.0,2.0,0,0
+2026-10-17,Norwegia,Narvik,Ringerike,3,2,5,4,OT,FINAL,7.0,2.0,0,0
+2026-10-17,Norwegia,Nidaros,Lillehammer,5,2,7,7,REG,FINAL,7.0,2.0,0,0
+2026-10-17,Norwegia,Storhamar,Stjernen,3,2,5,5,REG,FINAL,7.0,2.0,0,0
+2026-10-17,Slowacja,B. Bystrica,Zvolen,3,4,7,6,OT,FINAL,1.0,8.0,1,0
+2026-10-17,Slowacja,Presov,Kosice,1,4,5,5,REG,FINAL,6.0,1.0,0,1
+2026-10-17,Slowacja,Spisska Nova Ves,Poprad,2,3,5,5,REG,FINAL,1.0,1.0,1,1
+2026-10-17,Szwecja,Brynas,Vaxjo,2,3,5,5,REG,FINAL,16.0,7.0,0,0
+2026-10-17,Szwecja,Djurgarden,Malmo,3,2,5,4,SO,FINAL,2.0,28.0,0,0
+2026-10-17,Szwecja,Frolunda,Skelleftea,3,2,5,4,SO,FINAL,9.0,2.0,0,0
+2026-10-17,Szwecja,Linkoping,Farjestad,2,4,6,6,REG,FINAL,2.0,2.0,0,0
+2026-10-17,Szwecja,Lulea,HV 71,5,2,7,7,REG,FINAL,,2.0,,0
+2026-10-17,Szwecja,Rogle,Orebro,1,2,3,3,REG,FINAL,7.0,28.0,0,0
+2026-10-17,Szwecja,Timra,IF Bjorkloven,3,0,3,3,REG,FINAL,-49.0,2.0,1,0
+2026-10-18,Austria,Bolzano,Black Wings Linz,5,0,5,5,REG,FINAL,2.0,2.0,0,0
+2026-10-18,Austria,Ferencvaros,Klagenfurt,3,2,5,4,OT,FINAL,2.0,2.0,0,0
+2026-10-18,Austria,Innsbruck,HK Olimpija,2,5,7,7,REG,FINAL,2.0,2.0,0,0
+2026-10-18,Austria,Milano,Fehervar AV19,3,0,3,3,REG,FINAL,1.0,1.0,1,1
+2026-10-18,Austria,Villach,Valpusteria,2,3,5,5,REG,FINAL,2.0,2.0,0,0
+2026-10-18,Czechy,Czeskie Budziejowice,Kladno,2,3,5,5,REG,FINAL,2.0,2.0,0,0
+2026-10-18,Czechy,Kometa Brno,Liberec,3,2,5,4,OT,FINAL,2.0,7.0,0,0
+2026-10-18,Czechy,Litwinow,Karlowe Wary,3,1,4,4,REG,FINAL,3.0,2.0,0,0
+2026-10-18,Czechy,Mlada Boleslaw,Mountfield HK,4,3,7,7,REG,FINAL,2.0,3.0,0,0
+2026-10-18,Czechy,Olomuniec,Pardubice,1,4,5,5,REG,FINAL,2.0,7.0,0,0
+2026-10-18,Czechy,Pilzno,Vitkovice,6,5,11,10,SO,FINAL,2.0,2.0,0,0
+2026-10-18,Czechy,Sparta Praga,Trzyniec,1,2,3,3,REG,FINAL,2.0,2.0,0,0
+2026-10-18,Dania,Rodovre,Frederikshavn,2,4,6,6,REG,FINAL,2.0,2.0,0,0
+2026-10-18,Slowacja,Michalovce,L. Mikulas,5,4,9,9,REG,FINAL,2.0,2.0,0,0
+2026-10-18,Slowacja,Slovan Bratyslawa,Nitra,0,4,4,4,REG,FINAL,2.0,7.0,0,0
+2026-10-19,Dania,Esbjerg,Rungsted,2,6,8,8,REG,FINAL,9.0,3.0,0,0
+2026-10-19,Dania,Odense,Herlev,6,2,8,8,REG,FINAL,3.0,3.0,0,0
+2026-10-20,Czechy,Karlowe Wary,Kometa Brno,2,1,3,2,OT,FINAL,2.0,2.0,0,0
+2026-10-20,Czechy,Vitkovice,Liberec,3,2,5,4,SO,FINAL,2.0,2.0,0,0
+2026-10-20,Dania,Aalborg,Herning,1,3,4,4,REG,FINAL,4.0,4.0,0,0
+2026-10-20,Finlandia,Hameenlinna,Pelicans,1,3,4,4,REG,FINAL,4.0,3.0,0,0
+2026-10-20,Finlandia,KooKoo,Tappara,3,2,5,4,SO,FINAL,3.0,3.0,0,0
+2026-10-20,Finlandia,Lukko,IFK Helsinki,3,2,5,4,SO,FINAL,3.0,3.0,0,0
+2026-10-20,Finlandia,SaiPa,Karpat,2,1,3,2,SO,FINAL,3.0,3.0,0,0
+2026-10-20,Norwegia,Ringerike,Storhamar,0,5,5,5,REG,FINAL,3.0,3.0,0,0
+2026-10-20,Szwecja,Frolunda,Djurgarden,6,2,8,8,REG,FINAL,17.0,3.0,0,0
+2026-10-20,Szwecja,HV 71,Linkoping,2,3,5,4,SO,FINAL,3.0,10.0,0,0
+2026-10-21,Austria,Black Wings Linz,Vienna,4,1,5,5,REG,FINAL,3.0,4.0,0,0
+2026-10-21,Austria,Bolzano,Innsbruck,6,0,6,6,REG,FINAL,3.0,3.0,0,0
+2026-10-21,Austria,Graz,Milano,5,3,8,8,REG,FINAL,5.0,3.0,0,0
+2026-10-21,Austria,Klagenfurt,Fehervar AV19,6,3,9,9,REG,FINAL,3.0,3.0,0,0
+2026-10-21,Austria,Salzburg,HK Olimpija,1,0,1,1,REG,FINAL,5.0,3.0,0,0
+2026-10-21,Austria,Valpusteria,Vorarlberg,3,1,4,4,REG,FINAL,3.0,4.0,0,0
+2026-10-21,Austria,Villach,Ferencvaros,4,1,5,5,REG,FINAL,3.0,3.0,0,0
+2026-10-21,Finlandia,Kiekko-Espoo,KooKoo,4,2,6,6,REG,FINAL,4.0,1.0,0,1
+2026-10-21,Finlandia,Tappara,Assat,3,0,3,3,REG,FINAL,1.0,7.0,1,0
+2026-10-22,Czechy,Olomuniec,Mlada Boleslaw,4,2,6,6,REG,FINAL,4.0,4.0,0,0
+2026-10-22,Finlandia,Assat,Lukko,0,3,3,3,REG,FINAL,1.0,2.0,1,0
+2026-10-22,Norwegia,Lillehammer,Stavanger,1,6,7,7,REG,FINAL,5.0,5.0,0,0
+2026-10-22,Norwegia,Nidaros,Ringerike,1,2,3,3,REG,FINAL,5.0,2.0,0,0
+2026-10-22,Norwegia,Stjernen,Narvik,2,4,6,6,REG,FINAL,5.0,5.0,0,0
+2026-10-22,Norwegia,Valerenga,Frisk Asker,5,2,7,7,REG,FINAL,7.0,5.0,0,0
+2026-10-22,Slowacja,Nitra,Kosice,5,1,6,6,REG,FINAL,4.0,5.0,0,0
+2026-10-22,Slowacja,Poprad,Presov,6,3,9,9,REG,FINAL,5.0,5.0,0,0
+2026-10-22,Szwecja,IF Bjorkloven,Malmo,2,4,6,6,REG,FINAL,5.0,7.0,0,0
+2026-10-22,Szwecja,Orebro,Brynas,3,2,5,5,REG,FINAL,12.0,5.0,0,0
+2026-10-22,Szwecja,Rogle,Frolunda,4,1,5,5,REG,FINAL,5.0,30.0,0,0
+2026-10-22,Szwecja,Skelleftea,Djurgarden,4,1,5,5,REG,FINAL,28.0,2.0,0,0
+2026-10-22,Szwecja,Timra,Farjestad,0,4,4,4,REG,FINAL,21.0,14.0,0,0
+2026-10-22,Szwecja,Vaxjo,Lulea,2,1,3,3,REG,FINAL,14.0,7.0,0,0
+2026-10-23,Austria,Graz,Black Wings Linz,2,5,7,7,REG,FINAL,2.0,2.0,0,0
+2026-10-23,Austria,HK Olimpija,Fehervar AV19,2,3,5,5,REG,FINAL,2.0,2.0,0,0
+2026-10-23,Austria,Innsbruck,Salzburg,2,4,6,6,REG,FINAL,2.0,2.0,0,0
+2026-10-23,Austria,Milano,Klagenfurt,2,3,5,5,REG,FINAL,2.0,2.0,0,0
+2026-10-23,Austria,Vorarlberg,Bolzano,3,6,9,9,REG,FINAL,2.0,2.0,0,0
+2026-10-23,Czechy,Kladno,Pardubice,4,3,7,6,OT,FINAL,5.0,5.0,0,0
+2026-10-23,Czechy,Liberec,Sparta Praga,3,1,4,4,REG,FINAL,3.0,5.0,0,0
+2026-10-23,Czechy,Litwinow,Pilzno,2,0,2,2,REG,FINAL,5.0,5.0,0,0
+2026-10-23,Czechy,Mountfield HK,Karlowe Wary,3,4,7,6,OT,FINAL,5.0,3.0,0,0
+2026-10-23,Czechy,Trzyniec,Czeskie Budziejowice,2,6,8,8,REG,FINAL,5.0,5.0,0,0
+2026-10-23,Czechy,Vitkovice,Kometa Brno,3,2,5,5,REG,FINAL,3.0,3.0,0,0
+2026-10-23,Dania,Esbjerg,Herning,1,4,5,5,REG,FINAL,4.0,3.0,0,0
+2026-10-23,Dania,Frederikshavn,Rungsted,4,1,5,5,REG,FINAL,5.0,4.0,0,0
+2026-10-23,Dania,Odense,Sonderjyske,2,3,5,5,REG,FINAL,4.0,7.0,0,0
+2026-10-23,Dania,Rodovre,Herlev,5,3,8,8,REG,FINAL,5.0,4.0,0,0
+2026-10-23,Finlandia,JYP,Hameenlinna,3,2,5,5,REG,FINAL,7.0,3.0,0,0
+2026-10-23,Finlandia,Karpat,KalPa,5,2,7,7,REG,FINAL,3.0,6.0,0,0
+2026-10-23,Finlandia,Kiekko-Espoo,IFK Helsinki,0,3,3,3,REG,FINAL,2.0,3.0,0,0
+2026-10-23,Finlandia,Lukko,TPS Turku,4,1,5,5,REG,FINAL,1.0,7.0,1,0
+2026-10-23,Finlandia,Sport,SaiPa,3,5,8,8,REG,FINAL,7.0,3.0,0,0
+2026-10-23,Slowacja,B. Bystrica,Trencin,5,3,8,8,REG,FINAL,6.0,7.0,0,0
+2026-10-23,Slowacja,Michalovce,Slovan Bratyslawa,1,5,6,6,REG,FINAL,5.0,5.0,0,0
+2026-10-23,Slowacja,Zilina,Spisska Nova Ves,3,0,3,3,REG,FINAL,12.0,6.0,0,0
+2026-10-24,Austria,Ferencvaros,Valpusteria,2,3,5,5,REG,FINAL,3.0,3.0,0,0
+2026-10-24,Czechy,Sparta Praga,Olomuniec,2,1,3,2,OT,FINAL,1.0,2.0,1,0
+2026-10-24,Finlandia,Hameenlinna,IFK Helsinki,3,6,9,9,REG,FINAL,1.0,1.0,1,1
+2026-10-24,Finlandia,JYP,Assat,4,1,5,5,REG,FINAL,1.0,2.0,1,0
+2026-10-24,Finlandia,Karpat,KalPa,1,5,6,6,REG,FINAL,1.0,1.0,1,1
+2026-10-24,Finlandia,KooKoo,Jokerit,3,6,9,9,REG,FINAL,3.0,15.0,0,0
+2026-10-24,Finlandia,Pelicans,Tappara,5,4,9,8,SO,FINAL,4.0,3.0,0,0
+2026-10-24,Finlandia,Sport,SaiPa,1,3,4,4,REG,FINAL,1.0,1.0,1,1
+2026-10-24,Finlandia,TPS Turku,Lukko,1,3,4,4,REG,FINAL,1.0,1.0,1,1
+2026-10-24,Norwegia,Lillehammer,Storhamar,0,6,6,6,REG,FINAL,2.0,4.0,0,0
+2026-10-24,Norwegia,Narvik,Storhamar,4,2,6,6,REG,FINAL,2.0,0.0,0,1
+2026-10-24,Norwegia,Nidaros,Stjernen,2,1,3,2,SO,FINAL,2.0,2.0,0,0
+2026-10-24,Norwegia,Ringerike,Frisk Asker,1,3,4,4,REG,FINAL,2.0,2.0,0,0
+2026-10-24,Norwegia,Stavanger,Valerenga,1,4,5,5,REG,FINAL,2.0,2.0,0,0
+2026-10-24,Slowacja,Nitra,Poprad,4,1,5,5,REG,FINAL,2.0,2.0,0,0
+2026-10-24,Szwecja,Brynas,Rogle,4,5,9,8,OT,FINAL,-54.0,2.0,1,0
+2026-10-24,Szwecja,Farjestad,Vaxjo,4,1,5,5,REG,FINAL,2.0,21.0,0,0
+2026-10-24,Szwecja,HV 71,Frolunda,2,6,8,8,REG,FINAL,4.0,4.0,0,0
+2026-10-24,Szwecja,IF Bjorkloven,Skelleftea,1,8,9,9,REG,FINAL,2.0,23.0,0,0
+2026-10-24,Szwecja,Linkoping,Orebro,6,4,10,10,REG,FINAL,7.0,21.0,0,0
+2026-10-24,Szwecja,Lulea,Djurgarden,2,3,5,4,OT,FINAL,7.0,2.0,0,0
+2026-10-24,Szwecja,Malmo,Timra,1,2,3,3,REG,FINAL,2.0,7.0,0,0
+2026-10-25,Austria,Black Wings Linz,Ferencvaros,6,2,8,8,REG,FINAL,2.0,1.0,0,1
+2026-10-25,Austria,Fehervar AV19,Valpusteria,1,3,4,4,REG,FINAL,2.0,1.0,0,1
+2026-10-25,Austria,HK Olimpija,Milano,5,4,9,9,REG,FINAL,2.0,2.0,0,0
+2026-10-25,Austria,Klagenfurt,Bolzano,2,5,7,7,REG,FINAL,2.0,2.0,0,0
+2026-10-25,Austria,Salzburg,Vorarlberg,7,2,9,9,REG,FINAL,2.0,2.0,0,0
+2026-10-25,Austria,Vienna,Graz,2,3,5,5,REG,FINAL,4.0,2.0,0,0
+2026-10-25,Austria,Villach,Innsbruck,4,0,4,4,REG,FINAL,4.0,2.0,0,0
+2026-10-25,Czechy,Kladno,Vitkovice,2,1,3,3,REG,FINAL,2.0,2.0,0,0
+2026-10-25,Czechy,Liberec,Pilzno,2,0,2,2,REG,FINAL,2.0,2.0,0,0
+2026-10-25,Czechy,Litwinow,Kometa Brno,1,4,5,5,REG,FINAL,2.0,2.0,0,0
+2026-10-25,Czechy,Mlada Boleslaw,Czeskie Budziejowice,3,2,5,4,SO,FINAL,3.0,2.0,0,0
+2026-10-25,Czechy,Mountfield HK,Pardubice,2,0,2,2,REG,FINAL,2.0,2.0,0,0
+2026-10-25,Czechy,Trzyniec,Karlowe Wary,2,1,3,3,REG,FINAL,2.0,2.0,0,0
+2026-10-25,Slowacja,Slovan Bratyslawa,Kosice,3,0,3,3,REG,FINAL,2.0,3.0,0,0
+2026-10-25,Slowacja,Spisska Nova Ves,B. Bystrica,4,5,9,8,SO,FINAL,2.0,2.0,0,0
+2026-10-25,Slowacja,Zvolen,Michalovce,6,1,7,7,REG,FINAL,8.0,2.0,0,0
+2026-10-26,Dania,Frederikshavn,Odense,5,2,7,7,REG,FINAL,3.0,3.0,0,0
+2026-10-26,Dania,Sonderjyske,Aalborg,3,1,4,4,REG,FINAL,3.0,6.0,0,0
+2026-10-27,Austria,Fehervar AV19,Milano,3,2,5,5,REG,FINAL,2.0,2.0,0,0
+2026-10-27,Czechy,Czeskie Budziejowice,Mountfield HK,3,0,3,3,REG,FINAL,2.0,2.0,0,0
+2026-10-27,Czechy,Karlowe Wary,Mlada Boleslaw,1,2,3,3,REG,FINAL,2.0,2.0,0,0
+2026-10-27,Czechy,Kladno,Sparta Praga,5,1,6,6,REG,FINAL,2.0,3.0,0,0
+2026-10-27,Czechy,Pardubice,Litwinow,2,3,5,5,REG,FINAL,2.0,2.0,0,0
+2026-10-27,Czechy,Pilzno,Olomuniec,3,2,5,4,OT,FINAL,2.0,3.0,0,0
+2026-10-27,Dania,Herning,Rodovre,7,2,9,9,REG,FINAL,4.0,4.0,0,0
+2026-10-27,Finlandia,KalPa,Sport,5,2,7,7,REG,FINAL,3.0,3.0,0,0
+2026-10-27,Norwegia,Narvik,Storhamar,4,2,6,6,REG,FINAL,3.0,3.0,0,0
+2026-10-27,Szwecja,Frolunda,Rogle,4,5,9,9,REG,FINAL,5.0,3.0,0,0
+2026-10-27,Szwecja,Malmo,Linkoping,8,2,10,10,REG,FINAL,3.0,24.0,0,0
+2026-10-28,Austria,Black Wings Linz,Innsbruck,4,2,6,6,REG,FINAL,3.0,3.0,0,0
+2026-10-28,Austria,Bolzano,Villach,3,2,5,5,REG,FINAL,3.0,3.0,0,0
+2026-10-28,Austria,Ferencvaros,Graz,4,3,7,7,REG,FINAL,3.0,3.0,0,0
+2026-10-28,Austria,Salzburg,Vienna,2,1,3,3,REG,FINAL,3.0,3.0,0,0
+2026-10-28,Austria,Vorarlberg,HK Olimpija,1,5,6,6,REG,FINAL,3.0,3.0,0,0
+2026-10-28,Czechy,Kometa Brno,Trzyniec,3,4,7,6,OT,FINAL,3.0,3.0,0,0
+2026-10-28,Dania,Rungsted,Esbjerg,6,2,8,8,REG,FINAL,5.0,5.0,0,0
+2026-10-28,Finlandia,IFK Helsinki,Ilves,2,1,3,3,REG,FINAL,4.0,19.0,0,0
+2026-10-28,Finlandia,JYP,Tappara,4,6,10,10,REG,FINAL,4.0,4.0,0,0
+2026-10-28,Finlandia,Jukurit,Lukko,3,4,7,6,SO,FINAL,11.0,4.0,0,0
+2026-10-28,Finlandia,Karpat,Hameenlinna,1,0,1,1,REG,FINAL,4.0,4.0,0,0
+2026-10-28,Finlandia,Kiekko-Espoo,TPS Turku,5,4,9,8,OT,FINAL,5.0,4.0,0,0
+2026-10-28,Finlandia,KooKoo,Assat,5,3,8,8,REG,FINAL,4.0,4.0,0,0
+2026-10-28,Finlandia,Pelicans,SaiPa,5,0,5,5,REG,FINAL,4.0,4.0,0,0
+2026-10-28,Slowacja,Slovan Bratyslawa,Trencin,2,4,6,6,REG,FINAL,3.0,5.0,0,0
+2026-10-29,Norwegia,Frisk Asker,Stjernen,3,2,5,5,REG,FINAL,5.0,5.0,0,0
+2026-10-29,Norwegia,Narvik,Stavanger,1,0,1,0,OT,FINAL,2.0,5.0,0,0
+2026-10-29,Norwegia,Storhamar,Nidaros,5,2,7,7,REG,FINAL,2.0,5.0,0,0
+2026-10-29,Norwegia,Valerenga,Ringerike,6,2,8,8,REG,FINAL,5.0,5.0,0,0
+2026-10-29,Szwecja,Brynas,Farjestad,4,5,9,9,REG,FINAL,5.0,5.0,0,0
+2026-10-29,Szwecja,Djurgarden,HV 71,3,0,3,3,REG,FINAL,5.0,5.0,0,0
+2026-10-29,Szwecja,Lulea,IF Bjorkloven,4,0,4,4,REG,FINAL,21.0,5.0,0,0
+2026-10-29,Szwecja,Rogle,Malmo,0,3,3,3,REG,FINAL,14.0,2.0,0,0
+2026-10-29,Szwecja,Skelleftea,Linkoping,3,1,4,4,REG,FINAL,30.0,5.0,0,0
+2026-10-29,Szwecja,Timra,Vaxjo,3,0,3,3,REG,FINAL,21.0,14.0,0,0
+2026-10-30,Austria,Fehervar AV19,Bolzano,3,2,5,5,REG,FINAL,3.0,2.0,0,0
+2026-10-30,Austria,Graz,Klagenfurt,3,1,4,4,REG,FINAL,2.0,5.0,0,0
+2026-10-30,Austria,HK Olimpija,Vienna,3,1,4,4,REG,FINAL,2.0,2.0,0,0
+2026-10-30,Austria,Milano,Vorarlberg,7,3,10,10,REG,FINAL,3.0,2.0,0,0
+2026-10-30,Austria,Valpusteria,Salzburg,3,1,4,4,REG,FINAL,5.0,2.0,0,0
+2026-10-30,Czechy,Karlowe Wary,Pardubice,2,4,6,6,REG,FINAL,3.0,3.0,0,0
+2026-10-30,Czechy,Kladno,Liberec,4,2,6,6,REG,FINAL,3.0,5.0,0,0
+2026-10-30,Czechy,Litwinow,Vitkovice,2,3,5,5,REG,FINAL,3.0,5.0,0,0
+2026-10-30,Czechy,Mlada Boleslaw,Sparta Praga,1,4,5,5,REG,FINAL,3.0,3.0,0,0
+2026-10-30,Czechy,Olomuniec,Czeskie Budziejowice,4,0,4,4,REG,FINAL,3.0,3.0,0,0
+2026-10-30,Czechy,Pilzno,Trzyniec,4,2,6,6,REG,FINAL,3.0,2.0,0,0
+2026-10-30,Dania,Esbjerg,Aalborg,3,0,3,3,REG,FINAL,2.0,4.0,0,0
+2026-10-30,Dania,Herlev,Herning,5,4,9,8,OT,FINAL,7.0,3.0,0,0
+2026-10-30,Dania,Rodovre,Odense,1,6,7,7,REG,FINAL,3.0,4.0,0,0
+2026-10-30,Dania,Sonderjyske,Frederikshavn,2,7,9,9,REG,FINAL,4.0,4.0,0,0
+2026-10-30,Finlandia,Assat,IFK Helsinki,3,2,5,5,REG,FINAL,2.0,2.0,0,0
+2026-10-30,Finlandia,Hameenlinna,Kiekko-Espoo,1,4,5,5,REG,FINAL,2.0,2.0,0,0
+2026-10-30,Finlandia,KalPa,Jokerit,4,1,5,5,REG,FINAL,3.0,6.0,0,0
+2026-10-30,Finlandia,Lukko,KooKoo,3,1,4,4,REG,FINAL,2.0,2.0,0,0
+2026-10-30,Finlandia,SaiPa,JYP,3,6,9,9,REG,FINAL,2.0,2.0,0,0
+2026-10-30,Finlandia,TPS Turku,Pelicans,2,1,3,3,REG,FINAL,2.0,2.0,0,0
+2026-10-30,Finlandia,Tappara,Ilves,1,2,3,2,SO,FINAL,2.0,2.0,0,0
+2026-10-30,Slowacja,B. Bystrica,Presov,2,1,3,2,OT,FINAL,5.0,8.0,0,0
+2026-10-30,Slowacja,L. Mikulas,Spisska Nova Ves,5,4,9,9,REG,FINAL,12.0,5.0,0,0
+2026-10-30,Slowacja,Michalovce,Trencin,0,3,3,3,REG,FINAL,5.0,2.0,0,0
+2026-10-30,Slowacja,Poprad,Kosice,2,1,3,3,REG,FINAL,6.0,5.0,0,0
+2026-10-30,Slowacja,Slovan Bratyslawa,Zvolen,2,3,5,4,SO,FINAL,2.0,5.0,0,0
+2026-10-31,Austria,Innsbruck,Ferencvaros,1,4,5,5,REG,FINAL,3.0,3.0,0,0
+2026-10-31,Finlandia,Ilves,KalPa,1,0,1,1,REG,FINAL,1.0,1.0,1,1
+2026-10-31,Finlandia,JYP,Jokerit,5,4,9,8,OT,FINAL,1.0,1.0,1,1
+2026-10-31,Finlandia,Karpat,Jukurit,1,2,3,3,REG,FINAL,3.0,3.0,0,0
+2026-10-31,Finlandia,KooKoo,IFK Helsinki,1,3,4,4,REG,FINAL,1.0,1.0,1,1
+2026-10-31,Finlandia,Pelicans,Kiekko-Espoo,0,3,3,3,REG,FINAL,1.0,1.0,1,1
+2026-10-31,Norwegia,Lillehammer,Valerenga,0,3,3,3,REG,FINAL,7.0,2.0,0,0
+2026-10-31,Norwegia,Narvik,Nidaros,1,2,3,3,REG,FINAL,2.0,2.0,0,0
+2026-10-31,Norwegia,Stavanger,Frisk Asker,2,1,3,3,REG,FINAL,2.0,2.0,0,0
+2026-10-31,Norwegia,Stjernen,Storhamar,1,2,3,2,OT,FINAL,2.0,2.0,0,0
+2026-10-31,Szwecja,Djurgarden,Brynas,3,2,5,5,REG,FINAL,2.0,16.0,0,0
+2026-10-31,Szwecja,Frolunda,Linkoping,4,1,5,5,REG,FINAL,16.0,2.0,0,0
+2026-10-31,Szwecja,Malmo,HV 71,3,2,5,4,OT,FINAL,14.0,2.0,0,0
+2026-10-31,Szwecja,Orebro,Rogle,3,2,5,4,OT,FINAL,14.0,4.0,0,0
+2026-10-31,Szwecja,Skelleftea,IF Bjorkloven,5,3,8,8,REG,FINAL,7.0,2.0,0,0
+2026-10-31,Szwecja,Timra,Lulea,2,3,5,4,SO,FINAL,21.0,9.0,0,0
+2026-10-31,Szwecja,Vaxjo,Farjestad,1,5,6,6,REG,FINAL,7.0,2.0,0,0
+2026-11-01,Austria,Graz,Villach,4,1,5,5,REG,FINAL,2.0,4.0,0,0
+2026-11-01,Austria,Innsbruck,Valpusteria,1,2,3,3,REG,FINAL,1.0,2.0,1,0
+2026-11-01,Austria,Klagenfurt,Black Wings Linz,7,2,9,9,REG,FINAL,2.0,4.0,0,0
+2026-11-01,Austria,Milano,HK Olimpija,1,6,7,7,REG,FINAL,2.0,2.0,0,0
+2026-11-01,Austria,Salzburg,Fehervar AV19,7,2,9,9,REG,FINAL,2.0,2.0,0,0
+2026-11-01,Austria,Vienna,Bolzano,3,4,7,7,REG,FINAL,2.0,2.0,0,0
+2026-11-01,Austria,Vorarlberg,Ferencvaros,4,5,9,9,REG,FINAL,2.0,1.0,0,1
+2026-11-01,Czechy,Czeskie Budziejowice,Karlowe Wary,2,3,5,5,REG,FINAL,2.0,2.0,0,0
+2026-11-01,Czechy,Kometa Brno,Olomuniec,3,2,5,5,REG,FINAL,4.0,2.0,0,0
+2026-11-01,Czechy,Liberec,Mountfield HK,4,3,7,6,OT,FINAL,2.0,5.0,0,0
+2026-11-01,Czechy,Pardubice,Mlada Boleslaw,4,0,4,4,REG,FINAL,2.0,2.0,0,0
+2026-11-01,Czechy,Pilzno,Kladno,6,5,11,10,SO,FINAL,2.0,2.0,0,0
+2026-11-01,Czechy,Sparta Praga,Litwinow,3,0,3,3,REG,FINAL,2.0,2.0,0,0
+2026-11-01,Czechy,Vitkovice,Trzyniec,1,3,4,4,REG,FINAL,2.0,2.0,0,0
+2026-11-01,Dania,Rungsted,Herning,2,5,7,7,REG,FINAL,4.0,2.0,0,0
+2026-11-01,Finlandia,Tappara,Hameenlinna,0,3,3,3,REG,FINAL,2.0,2.0,0,0
+2026-11-01,Norwegia,Narvik,Nidaros,2,3,5,4,SO,FINAL,1.0,1.0,1,1
+2026-11-01,Slowacja,Kosice,Zilina,3,2,5,4,OT,FINAL,2.0,9.0,0,0
+2026-11-01,Slowacja,Nitra,B. Bystrica,5,2,7,7,REG,FINAL,8.0,2.0,0,0
+2026-11-01,Slowacja,Slovan Bratyslawa,Poprad,2,3,5,4,OT,FINAL,2.0,2.0,0,0
+2026-11-01,Slowacja,Spisska Nova Ves,Michalovce,6,2,8,8,REG,FINAL,2.0,2.0,0,0
+2026-11-02,Dania,Odense,Aalborg,7,3,10,10,REG,FINAL,3.0,3.0,0,0
+2026-11-02,Dania,Rodovre,Sonderjyske,4,5,9,9,REG,FINAL,3.0,3.0,0,0
+2026-11-10,Dania,Frederikshavn,Herning,1,3,4,4,REG,FINAL,11.0,9.0,0,0
+2026-11-10,Dania,Odense,Rodovre,2,3,5,4,SO,FINAL,8.0,8.0,0,0
+2026-11-10,Dania,Rungsted,Esbjerg,1,2,3,2,OT,FINAL,9.0,11.0,0,0
+2026-11-11,Austria,Valpusteria,HK Olimpija,3,6,9,9,REG,FINAL,10.0,10.0,0,0
+2026-11-11,Austria,Villach,Klagenfurt,0,3,3,3,REG,FINAL,10.0,10.0,0,0
+2026-11-11,Dania,Herlev,Sonderjyske,2,4,6,6,REG,FINAL,12.0,9.0,0,0
+2026-11-11,Finlandia,IFK Helsinki,Jokerit,2,5,7,7,REG,FINAL,11.0,11.0,0,0
+2026-11-11,Finlandia,Ilves,Pelicans,4,1,5,5,REG,FINAL,11.0,11.0,0,0
+2026-11-11,Finlandia,JYP,Karpat,7,1,8,8,REG,FINAL,11.0,11.0,0,0
+2026-11-11,Finlandia,Kiekko-Espoo,Sport,3,5,8,8,REG,FINAL,11.0,15.0,0,0
+2026-11-11,Finlandia,Lukko,KalPa,4,1,5,5,REG,FINAL,12.0,11.0,0,0
+2026-11-11,Slowacja,B. Bystrica,Kosice,6,3,9,9,REG,FINAL,10.0,10.0,0,0
+2026-11-11,Slowacja,Michalovce,Presov,4,3,7,6,OT,FINAL,10.0,12.0,0,0
+2026-11-11,Slowacja,Slovan Bratyslawa,Trencin,5,3,8,8,REG,FINAL,10.0,12.0,0,0
+2026-11-11,Slowacja,Zilina,Poprad,4,3,7,7,REG,FINAL,10.0,10.0,0,0
+2026-11-11,Slowacja,Zvolen,Spisska Nova Ves,3,4,7,7,REG,FINAL,12.0,10.0,0,0
+2026-11-12,Finlandia,KooKoo,JYP,0,1,1,1,REG,FINAL,12.0,1.0,0,1
+2026-11-12,Norwegia,Nidaros,Valerenga,4,0,4,4,REG,FINAL,11.0,12.0,0,0
+2026-11-12,Norwegia,Stavanger,Lillehammer,7,4,11,11,REG,FINAL,12.0,12.0,0,0
+2026-11-12,Norwegia,Stjernen,Ringerike,4,1,5,5,REG,FINAL,12.0,14.0,0,0
+2026-11-12,Norwegia,Storhamar,Narvik,6,2,8,8,REG,FINAL,12.0,11.0,0,0
+2026-11-12,Szwecja,Brynas,Skelleftea,10,4,14,14,REG,FINAL,44.0,26.0,0,0
+2026-11-12,Szwecja,Farjestad,Djurgarden,3,1,4,4,REG,FINAL,40.0,12.0,0,0
+2026-11-12,Szwecja,Frolunda,Malmo,4,1,5,5,REG,FINAL,33.0,14.0,0,0
+2026-11-12,Szwecja,HV 71,Lulea,2,4,6,6,REG,FINAL,12.0,19.0,0,0
+2026-11-12,Szwecja,IF Bjorkloven,Orebro,1,3,4,4,REG,FINAL,12.0,28.0,0,0
+2026-11-12,Szwecja,Linkoping,Rogle,9,4,13,13,REG,FINAL,12.0,47.0,0,0
+2026-11-12,Szwecja,Vaxjo,Timra,5,0,5,5,REG,FINAL,14.0,14.0,0,0
+2026-11-13,Austria,Bolzano,Graz,2,4,6,6,REG,FINAL,12.0,12.0,0,0
+2026-11-13,Austria,Ferencvaros,Fehervar AV19,5,4,9,9,REG,FINAL,12.0,12.0,0,0
+2026-11-13,Austria,HK Olimpija,Salzburg,1,4,5,5,REG,FINAL,2.0,12.0,0,0
+2026-11-13,Austria,Klagenfurt,Innsbruck,5,2,7,7,REG,FINAL,2.0,12.0,0,0
+2026-11-13,Austria,Vienna,Black Wings Linz,1,2,3,3,REG,FINAL,12.0,12.0,0,0
+2026-11-13,Austria,Vorarlberg,Valpusteria,7,4,11,11,REG,FINAL,12.0,2.0,0,0
+2026-11-13,Czechy,Karlowe Wary,Sparta Praga,1,3,4,4,REG,FINAL,12.0,12.0,0,0
+2026-11-13,Czechy,Litwinow,Czeskie Budziejowice,3,4,7,7,REG,FINAL,12.0,12.0,0,0
+2026-11-13,Czechy,Mlada Boleslaw,Vitkovice,3,1,4,4,REG,FINAL,12.0,12.0,0,0
+2026-11-13,Czechy,Mountfield HK,Pilzno,1,2,3,3,REG,FINAL,12.0,12.0,0,0
+2026-11-13,Czechy,Olomuniec,Kladno,2,3,5,4,SO,FINAL,12.0,12.0,0,0
+2026-11-13,Czechy,Pardubice,Kometa Brno,6,2,8,8,REG,FINAL,12.0,12.0,0,0
+2026-11-13,Czechy,Trzyniec,Liberec,5,2,7,7,REG,FINAL,12.0,12.0,0,0
+2026-11-13,Dania,Aalborg,Rungsted,1,4,5,5,REG,FINAL,11.0,3.0,0,0
+2026-11-13,Dania,Odense,Esbjerg,4,1,5,5,REG,FINAL,3.0,3.0,0,0
+2026-11-13,Dania,Sonderjyske,Herning,1,4,5,5,REG,FINAL,2.0,3.0,0,0
+2026-11-13,Finlandia,KalPa,Kiekko-Espoo,1,4,5,5,REG,FINAL,2.0,2.0,0,0
+2026-11-13,Finlandia,KooKoo,JYP,0,1,1,1,REG,FINAL,1.0,1.0,1,1
+2026-11-13,Finlandia,Pelicans,Assat,2,5,7,7,REG,FINAL,2.0,14.0,0,0
+2026-11-13,Finlandia,SaiPa,Ilves,4,3,7,7,REG,FINAL,14.0,2.0,0,0
+2026-11-13,Finlandia,Tappara,IFK Helsinki,1,3,4,4,REG,FINAL,12.0,2.0,0,0
+2026-11-13,Slowacja,Kosice,L. Mikulas,5,3,8,8,REG,FINAL,2.0,14.0,0,0
+2026-11-13,Slowacja,Nitra,Michalovce,1,2,3,3,REG,FINAL,12.0,2.0,0,0
+2026-11-13,Slowacja,Poprad,B. Bystrica,2,1,3,3,REG,FINAL,2.0,2.0,0,0
+2026-11-13,Slowacja,Spisska Nova Ves,Trencin,3,2,5,4,OT,FINAL,2.0,2.0,0,0
+2026-11-14,Austria,HK Olimpija,Innsbruck,5,3,8,8,REG,FINAL,1.0,1.0,1,1
+2026-11-14,Austria,Villach,Milano,6,5,11,11,REG,FINAL,3.0,13.0,0,0
+2026-11-14,Finlandia,JYP,Pelicans,4,3,7,7,REG,FINAL,1.0,1.0,1,1
+2026-11-14,Finlandia,Jokerit,KooKoo,4,3,7,7,REG,FINAL,3.0,1.0,0,1
+2026-11-14,Finlandia,Karpat,Tappara,5,1,6,6,REG,FINAL,3.0,1.0,0,1
+2026-11-14,Norwegia,Lillehammer,Narvik,3,2,5,5,REG,FINAL,2.0,2.0,0,0
+2026-11-14,Norwegia,Ringerike,Stavanger,0,4,4,4,REG,FINAL,2.0,2.0,0,0
+2026-11-14,Norwegia,Valerenga,Storhamar,6,4,10,9,SO,FINAL,2.0,2.0,0,0
+2026-11-14,Szwecja,HV 71,Timra,4,3,7,7,REG,FINAL,2.0,30.0,0,0
+2026-11-14,Szwecja,IF Bjorkloven,Brynas,1,4,5,5,REG,FINAL,2.0,37.0,0,0
+2026-11-14,Szwecja,Lulea,Farjestad,1,3,4,4,REG,FINAL,14.0,28.0,0,0
+2026-11-14,Szwecja,Malmo,Vaxjo,1,2,3,3,REG,FINAL,2.0,44.0,0,0
+2026-11-14,Szwecja,Orebro,Djurgarden,4,1,5,5,REG,FINAL,37.0,2.0,0,0
+2026-11-14,Szwecja,Rogle,Frolunda,0,4,4,4,REG,FINAL,14.0,18.0,0,0
+2026-11-14,Szwecja,Skelleftea,Linkoping,5,2,7,7,REG,FINAL,16.0,2.0,0,0
+2026-11-15,Austria,Black Wings Linz,Salzburg,4,3,7,7,REG,FINAL,2.0,2.0,0,0
+2026-11-15,Austria,Bolzano,Vorarlberg,4,1,5,5,REG,FINAL,2.0,2.0,0,0
+2026-11-15,Austria,Graz,Ferencvaros,5,2,7,7,REG,FINAL,2.0,2.0,0,0
+2026-11-15,Austria,Valpusteria,Milano,2,3,5,5,REG,FINAL,2.0,1.0,0,1
+2026-11-15,Austria,Vienna,Klagenfurt,2,3,5,5,REG,FINAL,2.0,2.0,0,0
+2026-11-15,Austria,Villach,Fehervar AV19,7,5,12,12,REG,FINAL,1.0,2.0,1,0
+2026-11-15,Czechy,Czeskie Budziejowice,Pardubice,2,1,3,3,REG,FINAL,2.0,2.0,0,0
+2026-11-15,Czechy,Kladno,Trzyniec,1,4,5,5,REG,FINAL,2.0,2.0,0,0
+2026-11-15,Czechy,Liberec,Litwinow,5,1,6,6,REG,FINAL,2.0,2.0,0,0
+2026-11-15,Czechy,Pilzno,Mlada Boleslaw,3,2,5,4,OT,FINAL,2.0,2.0,0,0
+2026-11-15,Czechy,Sparta Praga,Mountfield HK,1,3,4,4,REG,FINAL,2.0,2.0,0,0
+2026-11-15,Czechy,Vitkovice,Olomuniec,2,1,3,2,SO,FINAL,2.0,2.0,0,0
+2026-11-15,Finlandia,Ilves,SaiPa,3,1,4,4,REG,FINAL,2.0,2.0,0,0
+2026-11-15,Norwegia,Frisk Asker,Nidaros,3,2,5,4,OT,FINAL,15.0,3.0,0,0
+2026-11-15,Slowacja,B. Bystrica,Zilina,0,5,5,5,REG,FINAL,2.0,4.0,0,0
+2026-11-15,Slowacja,L. Mikulas,Poprad,4,0,4,4,REG,FINAL,2.0,2.0,0,0
+2026-11-15,Slowacja,Michalovce,Kosice,4,5,9,9,REG,FINAL,2.0,2.0,0,0
+2026-11-15,Slowacja,Slovan Bratyslawa,Spisska Nova Ves,4,1,5,5,REG,FINAL,4.0,2.0,0,0
+2026-11-16,Dania,Sonderjyske,Rodovre,3,2,5,5,REG,FINAL,3.0,6.0,0,0
+2026-11-17,Dania,Aalborg,Herning,2,3,5,5,REG,FINAL,4.0,4.0,0,0
+2026-11-17,Dania,Frederikshavn,Esbjerg,1,2,3,2,SO,FINAL,7.0,4.0,0,0
+2026-11-17,Slowacja,Slovan Bratyslawa,B. Bystrica,2,1,3,3,REG,FINAL,2.0,2.0,0,0
+2026-11-18,Austria,Ferencvaros,Villach,7,3,10,10,REG,FINAL,3.0,3.0,0,0
+2026-11-18,Austria,Vienna,HK Olimpija,5,1,6,6,REG,FINAL,3.0,4.0,0,0
+2026-11-18,Czechy,Mountfield HK,Kometa Brno,6,0,6,6,REG,FINAL,3.0,5.0,0,0
+2026-11-18,Czechy,Trzyniec,Olomuniec,5,3,8,8,REG,FINAL,3.0,3.0,0,0
+2026-11-18,Dania,Rungsted,Odense,5,2,7,7,REG,FINAL,5.0,5.0,0,0
+2026-11-18,Finlandia,Assat,Pelicans,2,5,7,7,REG,FINAL,5.0,4.0,0,0
+2026-11-18,Finlandia,JYP,Sport,3,2,5,4,OT,FINAL,4.0,7.0,0,0
+2026-11-18,Finlandia,KalPa,Lukko,3,7,10,10,REG,FINAL,5.0,7.0,0,0
+2026-11-18,Finlandia,Kiekko-Espoo,Ilves,2,5,7,7,REG,FINAL,5.0,3.0,0,0
+2026-11-18,Finlandia,TPS Turku,Karpat,3,6,9,9,REG,FINAL,19.0,4.0,0,0
+2026-11-19,Czechy,Czeskie Budziejowice,Sparta Praga,4,6,10,10,REG,FINAL,4.0,4.0,0,0
+2026-11-19,Dania,Esbjerg,Herning,0,2,2,2,REG,FINAL,2.0,2.0,0,0
+2026-11-19,Finlandia,Tappara,Sport,2,3,5,4,OT,FINAL,5.0,1.0,0,1
+2026-11-19,Szwecja,Brynas,Lulea,4,2,6,6,REG,FINAL,54.0,5.0,0,0
+2026-11-19,Szwecja,Djurgarden,Skelleftea,1,4,5,5,REG,FINAL,5.0,28.0,0,0
+2026-11-19,Szwecja,Farjestad,Frolunda,3,2,5,4,OT,FINAL,19.0,5.0,0,0
+2026-11-19,Szwecja,Linkoping,HV 71,3,1,4,4,REG,FINAL,30.0,5.0,0,0
+2026-11-19,Szwecja,Malmo,Rogle,3,2,5,4,OT,FINAL,5.0,21.0,0,0
+2026-11-19,Szwecja,Timra,Orebro,8,2,10,10,REG,FINAL,7.0,54.0,0,0
+2026-11-19,Szwecja,Vaxjo,IF Bjorkloven,3,1,4,4,REG,FINAL,5.0,5.0,0,0
+2026-11-20,Austria,Fehervar AV19,Vorarlberg,5,3,8,8,REG,FINAL,5.0,5.0,0,0
+2026-11-20,Austria,Ferencvaros,Bolzano,6,8,14,14,REG,FINAL,2.0,5.0,0,0
+2026-11-20,Austria,Innsbruck,Black Wings Linz,1,2,3,3,REG,FINAL,6.0,5.0,0,0
+2026-11-20,Austria,Salzburg,Graz,3,4,7,7,REG,FINAL,5.0,5.0,0,0
+2026-11-20,Austria,Valpusteria,Klagenfurt,3,2,5,5,REG,FINAL,5.0,5.0,0,0
+2026-11-20,Austria,Villach,HK Olimpija,2,6,8,8,REG,FINAL,2.0,2.0,0,0
+2026-11-20,Czechy,Karlowe Wary,Vitkovice,3,2,5,5,REG,FINAL,7.0,5.0,0,0
+2026-11-20,Czechy,Litwinow,Trzyniec,5,2,7,7,REG,FINAL,5.0,2.0,0,0
+2026-11-20,Czechy,Mlada Boleslaw,Kometa Brno,0,4,4,4,REG,FINAL,5.0,2.0,0,0
+2026-11-20,Czechy,Mountfield HK,Kladno,2,4,6,6,REG,FINAL,2.0,5.0,0,0
+2026-11-20,Czechy,Olomuniec,Liberec,4,2,6,6,REG,FINAL,2.0,5.0,0,0
+2026-11-20,Czechy,Pilzno,Pardubice,3,4,7,7,REG,FINAL,5.0,5.0,0,0
+2026-11-20,Dania,Herlev,Rungsted,6,3,9,9,REG,FINAL,9.0,2.0,0,0
+2026-11-20,Dania,Odense,Sonderjyske,4,2,6,6,REG,FINAL,2.0,4.0,0,0
+2026-11-20,Dania,Rodovre,Aalborg,1,4,5,5,REG,FINAL,4.0,3.0,0,0
+2026-11-20,Finlandia,Ilves,Tappara,6,2,8,8,REG,FINAL,2.0,1.0,0,1
+2026-11-20,Finlandia,JYP,IFK Helsinki,2,3,5,4,OT,FINAL,2.0,7.0,0,0
+2026-11-20,Finlandia,KooKoo,Karpat,5,4,9,8,OT,FINAL,6.0,2.0,0,0
+2026-11-20,Finlandia,Pelicans,Lukko,2,5,7,7,REG,FINAL,2.0,2.0,0,0
+2026-11-20,Finlandia,SaiPa,TPS Turku,7,2,9,9,REG,FINAL,5.0,2.0,0,0
+2026-11-20,Finlandia,TPS Turku,KalPa,3,2,5,4,OT,FINAL,0.0,2.0,1,0
+2026-11-20,Norwegia,Frisk Asker,Storhamar,2,5,7,7,REG,FINAL,5.0,6.0,0,0
+2026-11-20,Norwegia,Narvik,Valerenga,3,5,8,8,REG,FINAL,6.0,6.0,0,0
+2026-11-20,Norwegia,Ringerike,Lillehammer,4,3,7,7,REG,FINAL,6.0,6.0,0,0
+2026-11-20,Norwegia,Stjernen,Nidaros,6,8,14,14,REG,FINAL,8.0,5.0,0,0
+2026-11-20,Slowacja,Kosice,Zvolen,5,2,7,7,REG,FINAL,5.0,9.0,0,0
+2026-11-20,Slowacja,Poprad,Michalovce,8,4,12,12,REG,FINAL,5.0,5.0,0,0
+2026-11-20,Slowacja,Presov,Spisska Nova Ves,3,4,7,6,SO,FINAL,9.0,5.0,0,0
+2026-11-21,Austria,Graz,Vorarlberg,6,2,8,8,REG,FINAL,1.0,1.0,1,1
+2026-11-21,Austria,Milano,Vienna,1,2,3,3,REG,FINAL,6.0,3.0,0,0
+2026-11-21,Dania,Herning,Esbjerg,9,1,10,10,REG,FINAL,2.0,2.0,0,0
+2026-11-21,Finlandia,KalPa,IFK Helsinki,2,3,5,4,OT,FINAL,1.0,1.0,1,1
+2026-11-21,Finlandia,Karpat,Jokerit,3,5,8,8,REG,FINAL,1.0,7.0,1,0
+2026-11-21,Finlandia,Kiekko-Espoo,Assat,6,1,7,7,REG,FINAL,3.0,3.0,0,0
+2026-11-21,Finlandia,Lukko,Hameenlinna,4,3,7,7,REG,FINAL,1.0,20.0,1,0
+2026-11-21,Finlandia,Sport,Pelicans,1,0,1,0,OT,FINAL,2.0,1.0,0,1
+2026-11-21,Slowacja,Presov,Slovan Bratyslawa,1,7,8,8,REG,FINAL,1.0,4.0,1,0
+2026-11-21,Szwecja,Djurgarden,Lulea,1,4,5,5,REG,FINAL,2.0,9.0,0,0
+2026-11-21,Szwecja,Farjestad,Malmo,0,3,3,3,REG,FINAL,42.0,2.0,0,0
+2026-11-21,Szwecja,Frolunda,Brynas,2,0,2,2,REG,FINAL,51.0,30.0,0,0
+2026-11-21,Szwecja,HV 71,Vaxjo,3,1,4,4,REG,FINAL,2.0,56.0,0,0
+2026-11-21,Szwecja,IF Bjorkloven,Linkoping,2,1,3,2,OT,FINAL,2.0,25.0,0,0
+2026-11-21,Szwecja,Orebro,Skelleftea,3,2,5,5,REG,FINAL,2.0,9.0,0,0
+2026-11-21,Szwecja,Rogle,Timra,2,3,5,5,REG,FINAL,7.0,30.0,0,0
+2026-11-22,Austria,Black Wings Linz,Villach,7,4,11,11,REG,FINAL,2.0,2.0,0,0
+2026-11-22,Austria,Fehervar AV19,Bolzano,2,5,7,7,REG,FINAL,2.0,2.0,0,0
+2026-11-22,Austria,HK Olimpija,Valpusteria,2,1,3,3,REG,FINAL,2.0,2.0,0,0
+2026-11-22,Austria,Innsbruck,Salzburg,2,3,5,5,REG,FINAL,2.0,2.0,0,0
+2026-11-22,Austria,Klagenfurt,Ferencvaros,5,4,9,8,SO,FINAL,2.0,2.0,0,0
+2026-11-22,Austria,Milano,Vienna,2,6,8,8,REG,FINAL,1.0,1.0,1,1
+2026-11-22,Czechy,Kladno,Litwinow,2,3,5,4,SO,FINAL,2.0,2.0,0,0
+2026-11-22,Czechy,Kometa Brno,Czeskie Budziejowice,2,4,6,6,REG,FINAL,2.0,3.0,0,0
+2026-11-22,Czechy,Liberec,Mlada Boleslaw,5,2,7,7,REG,FINAL,2.0,2.0,0,0
+2026-11-22,Czechy,Pardubice,Sparta Praga,3,1,4,4,REG,FINAL,2.0,3.0,0,0
+2026-11-22,Czechy,Pilzno,Karlowe Wary,2,1,3,2,OT,FINAL,2.0,2.0,0,0
+2026-11-22,Czechy,Vitkovice,Mountfield HK,4,1,5,5,REG,FINAL,2.0,2.0,0,0
+2026-11-22,Dania,Frederikshavn,Rungsted,0,2,2,2,REG,FINAL,5.0,2.0,0,0
+2026-11-22,Norwegia,Narvik,Frisk Asker,2,0,2,2,REG,FINAL,2.0,2.0,0,0
+2026-11-22,Norwegia,Nidaros,Stavanger,2,3,5,5,REG,FINAL,2.0,8.0,0,0
+2026-11-22,Norwegia,Storhamar,Lillehammer,2,1,3,3,REG,FINAL,2.0,2.0,0,0
+2026-11-22,Norwegia,Valerenga,Stjernen,6,2,8,8,REG,FINAL,2.0,2.0,0,0
+2026-11-22,Slowacja,L. Mikulas,B. Bystrica,4,3,7,6,SO,FINAL,7.0,5.0,0,0
+2026-11-22,Slowacja,Michalovce,Zilina,2,4,6,6,REG,FINAL,2.0,7.0,0,0
+2026-11-22,Slowacja,Spisska Nova Ves,Nitra,3,7,10,10,REG,FINAL,2.0,9.0,0,0
+2026-11-22,Slowacja,Trencin,Kosice,0,2,2,2,REG,FINAL,9.0,2.0,0,0
+2026-11-22,Slowacja,Zvolen,Poprad,2,5,7,7,REG,FINAL,2.0,2.0,0,0
+2026-11-24,Czechy,Czeskie Budziejowice,Pilzno,2,3,5,5,REG,FINAL,2.0,2.0,0,0
+2026-11-24,Czechy,Karlowe Wary,Liberec,2,5,7,7,REG,FINAL,2.0,2.0,0,0
+2026-11-24,Czechy,Kometa Brno,Sparta Praga,3,0,3,3,REG,FINAL,2.0,2.0,0,0
+2026-11-24,Czechy,Mlada Boleslaw,Kladno,2,3,5,5,REG,FINAL,2.0,2.0,0,0
+2026-11-24,Czechy,Mountfield HK,Trzyniec,3,4,7,6,OT,FINAL,2.0,4.0,0,0
+2026-11-24,Czechy,Olomuniec,Litwinow,2,3,5,4,OT,FINAL,4.0,2.0,0,0
+2026-11-24,Czechy,Pardubice,Vitkovice,8,1,9,9,REG,FINAL,2.0,2.0,0,0
+2026-11-24,Dania,Esbjerg,Aalborg,3,4,7,6,OT,FINAL,3.0,4.0,0,0
+2026-11-24,Dania,Herning,Herlev,6,1,7,7,REG,FINAL,3.0,4.0,0,0
+2026-11-24,Dania,Odense,Frederikshavn,4,6,10,10,REG,FINAL,4.0,2.0,0,0
+2026-11-24,Dania,Rodovre,Sonderjyske,1,3,4,4,REG,FINAL,4.0,4.0,0,0
+2026-11-24,Finlandia,SaiPa,Lukko,6,1,7,7,REG,FINAL,4.0,3.0,0,0
+2026-11-24,Finlandia,Sport,Kiekko-Espoo,3,2,5,4,SO,FINAL,3.0,3.0,0,0
+2026-11-24,Norwegia,Lillehammer,Stjernen,2,4,6,6,REG,FINAL,2.0,2.0,0,0
+2026-11-24,Norwegia,Narvik,Ringerike,6,4,10,10,REG,FINAL,2.0,4.0,0,0
+2026-11-24,Norwegia,Stavanger,Storhamar,1,2,3,2,OT,FINAL,2.0,2.0,0,0
+2026-11-24,Slowacja,B. Bystrica,Michalovce,3,4,7,6,SO,FINAL,2.0,2.0,0,0
+2026-11-24,Slowacja,Kosice,Spisska Nova Ves,1,3,4,4,REG,FINAL,2.0,2.0,0,0
+2026-11-24,Slowacja,Poprad,Trencin,4,0,4,4,REG,FINAL,2.0,2.0,0,0
+2026-11-24,Slowacja,Slovan Bratyslawa,L. Mikulas,6,5,11,10,OT,FINAL,3.0,2.0,0,0
+2026-11-24,Szwecja,Lulea,Malmo,2,3,5,4,SO,FINAL,26.0,3.0,0,0
+2026-11-25,Austria,Bolzano,Klagenfurt,0,2,2,2,REG,FINAL,3.0,3.0,0,0
+2026-11-25,Austria,Fehervar AV19,Vienna,6,3,9,9,REG,FINAL,3.0,3.0,0,0
+2026-11-25,Austria,Ferencvaros,Black Wings Linz,6,1,7,7,REG,FINAL,3.0,3.0,0,0
+2026-11-25,Austria,HK Olimpija,Graz,4,2,6,6,REG,FINAL,3.0,4.0,0,0
+2026-11-25,Austria,Milano,Villach,3,2,5,5,REG,FINAL,3.0,3.0,0,0
+2026-11-25,Austria,Salzburg,Valpusteria,1,5,6,6,REG,FINAL,3.0,3.0,0,0
+2026-11-25,Austria,Vorarlberg,Innsbruck,1,0,1,1,REG,FINAL,4.0,3.0,0,0
+2026-11-25,Finlandia,IFK Helsinki,TPS Turku,3,1,4,4,REG,FINAL,4.0,5.0,0,0
+2026-11-25,Finlandia,Karpat,Pelicans,2,6,8,8,REG,FINAL,4.0,4.0,0,0
+2026-11-25,Finlandia,Tappara,Jukurit,1,2,3,2,OT,FINAL,5.0,25.0,0,0
+2026-11-26,Finlandia,Jokerit,KooKoo,3,4,7,7,REG,FINAL,5.0,6.0,0,0
+2026-11-26,Norwegia,Lillehammer,Frisk Asker,0,7,7,7,REG,FINAL,2.0,4.0,0,0
+2026-11-26,Norwegia,Narvik,Ringerike,6,4,10,10,REG,FINAL,2.0,2.0,0,0
+2026-11-26,Norwegia,Ringerike,Valerenga,1,3,4,4,REG,FINAL,0.0,4.0,1,0
+2026-11-26,Norwegia,Stjernen,Stavanger,2,0,2,2,REG,FINAL,2.0,2.0,0,0
+2026-11-26,Szwecja,Frolunda,IF Bjorkloven,5,2,7,7,REG,FINAL,14.0,5.0,0,0
+2026-11-26,Szwecja,Linkoping,Brynas,1,4,5,5,REG,FINAL,12.0,7.0,0,0
+2026-11-26,Szwecja,Orebro,HV 71,2,1,3,3,REG,FINAL,12.0,5.0,0,0
+2026-11-26,Szwecja,Skelleftea,Rogle,1,4,5,5,REG,FINAL,47.0,5.0,0,0
+2026-11-26,Szwecja,Timra,Farjestad,4,5,9,8,SO,FINAL,5.0,7.0,0,0
+2026-11-26,Szwecja,Vaxjo,Djurgarden,4,1,5,5,REG,FINAL,5.0,5.0,0,0
+2026-11-27,Austria,Black Wings Linz,Vorarlberg,6,2,8,8,REG,FINAL,2.0,2.0,0,0
+2026-11-27,Austria,Bolzano,Milano,7,4,11,11,REG,FINAL,2.0,2.0,0,0
+2026-11-27,Austria,Klagenfurt,HK Olimpija,2,3,5,5,REG,FINAL,2.0,2.0,0,0
+2026-11-27,Austria,Salzburg,Graz,1,4,5,5,REG,FINAL,2.0,2.0,0,0
+2026-11-27,Austria,Valpusteria,Villach,4,2,6,6,REG,FINAL,2.0,2.0,0,0
+2026-11-27,Austria,Vienna,Ferencvaros,3,9,12,12,REG,FINAL,2.0,2.0,0,0
+2026-11-27,Czechy,Kladno,Karlowe Wary,3,1,4,4,REG,FINAL,3.0,3.0,0,0
+2026-11-27,Czechy,Litwinow,Mlada Boleslaw,0,5,5,5,REG,FINAL,3.0,3.0,0,0
+2026-11-27,Czechy,Olomuniec,Mountfield HK,1,3,4,4,REG,FINAL,3.0,3.0,0,0
+2026-11-27,Czechy,Pilzno,Kometa Brno,1,0,1,1,REG,FINAL,3.0,3.0,0,0
+2026-11-27,Czechy,Trzyniec,Pardubice,2,4,6,6,REG,FINAL,3.0,3.0,0,0
+2026-11-27,Czechy,Vitkovice,Sparta Praga,2,1,3,2,SO,FINAL,3.0,3.0,0,0
+2026-11-27,Dania,Aalborg,Herning,2,0,2,2,REG,FINAL,3.0,3.0,0,0
+2026-11-27,Dania,Frederikshavn,Odense,3,1,4,4,REG,FINAL,3.0,3.0,0,0
+2026-11-27,Dania,Herlev,Esbjerg,2,3,5,5,REG,FINAL,3.0,3.0,0,0
+2026-11-27,Dania,Rodovre,Rungsted,5,1,6,6,REG,FINAL,3.0,5.0,0,0
+2026-11-27,Finlandia,IFK Helsinki,SaiPa,4,3,7,7,REG,FINAL,2.0,3.0,0,0
+2026-11-27,Finlandia,KalPa,JYP,0,3,3,3,REG,FINAL,6.0,7.0,0,0
+2026-11-27,Finlandia,KooKoo,Hameenlinna,1,4,5,5,REG,FINAL,1.0,6.0,1,0
+2026-11-27,Finlandia,Lukko,Jukurit,4,1,5,5,REG,FINAL,3.0,2.0,0,0
+2026-11-27,Finlandia,Tappara,Kiekko-Espoo,2,0,2,2,REG,FINAL,2.0,3.0,0,0
+2026-11-27,Slowacja,Kosice,Presov,4,2,6,6,REG,FINAL,3.0,6.0,0,0
+2026-11-27,Slowacja,L. Mikulas,Michalovce,5,3,8,8,REG,FINAL,3.0,3.0,0,0
+2026-11-27,Slowacja,Nitra,Slovan Bratyslawa,3,4,7,6,OT,FINAL,5.0,3.0,0,0
+2026-11-27,Slowacja,Poprad,Spisska Nova Ves,4,3,7,7,REG,FINAL,3.0,3.0,0,0
+2026-11-27,Slowacja,Zvolen,B. Bystrica,2,1,3,3,REG,FINAL,5.0,3.0,0,0
+2026-11-28,Austria,Fehervar AV19,Innsbruck,5,6,11,11,REG,FINAL,3.0,3.0,0,0
+2026-11-28,Finlandia,Assat,Karpat,3,1,4,4,REG,FINAL,7.0,3.0,0,0
+2026-11-28,Finlandia,Ilves,IFK Helsinki,3,1,4,4,REG,FINAL,8.0,1.0,0,1
+2026-11-28,Finlandia,JYP,KalPa,2,4,6,6,REG,FINAL,1.0,1.0,1,1
+2026-11-28,Finlandia,Jukurit,Lukko,1,3,4,4,REG,FINAL,1.0,1.0,1,1
+2026-11-28,Finlandia,Pelicans,KooKoo,7,1,8,8,REG,FINAL,3.0,1.0,0,1
+2026-11-28,Finlandia,SaiPa,Jokerit,4,3,7,6,OT,FINAL,1.0,2.0,1,0
+2026-11-28,Finlandia,TPS Turku,Kiekko-Espoo,5,4,9,8,OT,FINAL,3.0,1.0,0,1
+2026-11-28,Norwegia,Narvik,Lillehammer,4,2,6,6,REG,FINAL,2.0,2.0,0,0
+2026-11-28,Norwegia,Stavanger,Ringerike,4,3,7,7,REG,FINAL,2.0,2.0,0,0
+2026-11-28,Norwegia,Storhamar,Nidaros,4,1,5,5,REG,FINAL,4.0,6.0,0,0
+2026-11-28,Norwegia,Valerenga,Frisk Asker,1,2,3,2,SO,FINAL,2.0,2.0,0,0
+2026-11-28,Szwecja,Brynas,Orebro,3,0,3,3,REG,FINAL,7.0,37.0,0,0
+2026-11-28,Szwecja,HV 71,IF Bjorkloven,3,1,4,4,REG,FINAL,2.0,60.0,0,0
+2026-11-28,Szwecja,Lulea,Rogle,3,5,8,8,REG,FINAL,9.0,16.0,0,0
+2026-11-28,Szwecja,Malmo,Djurgarden,1,2,3,3,REG,FINAL,28.0,2.0,0,0
+2026-11-28,Szwecja,Skelleftea,Farjestad,3,6,9,9,REG,FINAL,2.0,2.0,0,0
+2026-11-28,Szwecja,Timra,Linkoping,6,0,6,6,REG,FINAL,28.0,2.0,0,0
+2026-11-28,Szwecja,Vaxjo,Frolunda,2,1,3,2,SO,FINAL,42.0,7.0,0,0
+2026-11-29,Austria,Ferencvaros,Innsbruck,10,1,11,11,REG,FINAL,2.0,1.0,0,1
+2026-11-29,Austria,Graz,Fehervar AV19,3,2,5,5,REG,FINAL,2.0,1.0,0,1
+2026-11-29,Austria,Milano,Black Wings Linz,4,5,9,9,REG,FINAL,2.0,2.0,0,0
+2026-11-29,Austria,Valpusteria,Bolzano,6,1,7,7,REG,FINAL,2.0,2.0,0,0
+2026-11-29,Austria,Vienna,Salzburg,4,1,5,5,REG,FINAL,2.0,2.0,0,0
+2026-11-29,Austria,Villach,Klagenfurt,3,1,4,4,REG,FINAL,2.0,2.0,0,0
+2026-11-29,Austria,Vorarlberg,HK Olimpija,3,4,7,7,REG,FINAL,2.0,2.0,0,0
+2026-11-29,Czechy,Czeskie Budziejowice,Vitkovice,3,0,3,3,REG,FINAL,5.0,2.0,0,0
+2026-11-29,Czechy,Karlowe Wary,Olomuniec,0,2,2,2,REG,FINAL,2.0,2.0,0,0
+2026-11-29,Czechy,Kometa Brno,Kladno,2,3,5,5,REG,FINAL,2.0,2.0,0,0
+2026-11-29,Czechy,Liberec,Pardubice,1,3,4,4,REG,FINAL,5.0,2.0,0,0
+2026-11-29,Czechy,Mlada Boleslaw,Trzyniec,3,0,3,3,REG,FINAL,2.0,2.0,0,0
+2026-11-29,Czechy,Mountfield HK,Litwinow,2,0,2,2,REG,FINAL,2.0,2.0,0,0
+2026-11-29,Czechy,Sparta Praga,Pilzno,3,4,7,6,OT,FINAL,2.0,2.0,0,0
+2026-11-29,Dania,Aalborg,Herlev,0,1,1,1,REG,FINAL,2.0,2.0,0,0
+2026-11-29,Dania,Esbjerg,Rodovre,3,1,4,4,REG,FINAL,2.0,2.0,0,0
+2026-11-29,Dania,Rungsted,Sonderjyske,3,1,4,4,REG,FINAL,2.0,5.0,0,0
+2026-11-29,Slowacja,Kosice,Nitra,4,2,6,6,REG,FINAL,2.0,2.0,0,0
+2026-11-29,Slowacja,Presov,Poprad,0,2,2,2,REG,FINAL,2.0,2.0,0,0
+2026-11-29,Slowacja,Spisska Nova Ves,Zilina,0,4,4,4,REG,FINAL,2.0,7.0,0,0
+2026-11-29,Slowacja,Trencin,B. Bystrica,3,2,5,5,REG,FINAL,5.0,2.0,0,0
+2026-11-30,Finlandia,KooKoo,Lukko,2,5,7,7,REG,FINAL,2.0,2.0,0,0
+2026-12-01,Dania,Esbjerg,Rungsted,6,5,11,11,REG,FINAL,2.0,2.0,0,0
+2026-12-01,Dania,Herlev,Odense,1,4,5,5,REG,FINAL,2.0,4.0,0,0
+2026-12-01,Dania,Sonderjyske,Aalborg,3,2,5,4,OT,FINAL,2.0,2.0,0,0
+2026-12-01,Slowacja,Kosice,Poprad,2,1,3,3,REG,FINAL,2.0,2.0,0,0
+2026-12-02,Austria,Black Wings Linz,Bolzano,1,3,4,4,REG,FINAL,3.0,3.0,0,0
+2026-12-02,Austria,Fehervar AV19,Klagenfurt,2,5,7,7,REG,FINAL,3.0,3.0,0,0
+2026-12-02,Austria,HK Olimpija,Ferencvaros,2,4,6,6,REG,FINAL,3.0,3.0,0,0
+2026-12-02,Austria,Innsbruck,Graz,2,3,5,5,REG,FINAL,3.0,3.0,0,0
+2026-12-02,Austria,Milano,Salzburg,2,3,5,5,REG,FINAL,3.0,3.0,0,0
+2026-12-02,Austria,Valpusteria,Vienna,4,1,5,5,REG,FINAL,3.0,3.0,0,0
+2026-12-02,Czechy,Vitkovice,Liberec,3,6,9,9,REG,FINAL,3.0,3.0,0,0
+2026-12-02,Dania,Herning,Frederikshavn,4,1,5,5,REG,FINAL,5.0,5.0,0,0
+2026-12-02,Finlandia,Assat,JYP,1,3,4,4,REG,FINAL,4.0,4.0,0,0
+2026-12-02,Finlandia,Ilves,Karpat,3,1,4,4,REG,FINAL,4.0,4.0,0,0
+2026-12-02,Finlandia,Kiekko-Espoo,SaiPa,3,2,5,5,REG,FINAL,4.0,4.0,0,0
+2026-12-02,Finlandia,Pelicans,TPS Turku,1,2,3,2,OT,FINAL,4.0,4.0,0,0
+2026-12-03,Czechy,Trzyniec,Sparta Praga,3,4,7,7,REG,FINAL,4.0,4.0,0,0
+2026-12-03,Finlandia,KalPa,Hameenlinna,5,4,9,9,REG,FINAL,5.0,6.0,0,0
+2026-12-03,Finlandia,Tappara,JYP,3,1,4,4,REG,FINAL,6.0,1.0,0,1
+2026-12-03,Norwegia,Frisk Asker,Nidaros,3,1,4,4,REG,FINAL,5.0,5.0,0,0
+2026-12-03,Norwegia,Lillehammer,Storhamar,2,0,2,2,REG,FINAL,5.0,5.0,0,0
+2026-12-03,Norwegia,Stjernen,Ringerike,4,1,5,5,REG,FINAL,7.0,5.0,0,0
+2026-12-03,Norwegia,Valerenga,Narvik,6,1,7,7,REG,FINAL,5.0,5.0,0,0
+2026-12-03,Szwecja,Frolunda,Timra,4,1,5,5,REG,FINAL,47.0,14.0,0,0
+2026-12-03,Szwecja,HV 71,Skelleftea,2,3,5,4,OT,FINAL,5.0,14.0,0,0
+2026-12-03,Szwecja,IF Bjorkloven,Djurgarden,4,3,7,6,SO,FINAL,5.0,5.0,0,0
+2026-12-03,Szwecja,Linkoping,Farjestad,5,2,7,7,REG,FINAL,5.0,19.0,0,0
+2026-12-03,Szwecja,Malmo,Brynas,1,2,3,2,SO,FINAL,9.0,19.0,0,0
+2026-12-03,Szwecja,Orebro,Lulea,6,3,9,9,REG,FINAL,40.0,5.0,0,0
+2026-12-03,Szwecja,Rogle,Vaxjo,1,3,4,4,REG,FINAL,7.0,33.0,0,0
+2026-12-04,Austria,Bolzano,Fehervar AV19,5,3,8,8,REG,FINAL,2.0,2.0,0,0
+2026-12-04,Austria,Graz,Villach,4,1,5,5,REG,FINAL,2.0,5.0,0,0
+2026-12-04,Austria,HK Olimpija,Black Wings Linz,2,4,6,6,REG,FINAL,2.0,2.0,0,0
+2026-12-04,Austria,Klagenfurt,Vienna,3,1,4,4,REG,FINAL,2.0,2.0,0,0
+2026-12-04,Austria,Milano,Valpusteria,3,4,7,7,REG,FINAL,2.0,2.0,0,0
+2026-12-04,Austria,Salzburg,Ferencvaros,5,1,6,6,REG,FINAL,2.0,2.0,0,0
+2026-12-04,Austria,Vorarlberg,Innsbruck,0,4,4,4,REG,FINAL,5.0,2.0,0,0
+2026-12-04,Czechy,Karlowe Wary,Litwinow,4,1,5,5,REG,FINAL,5.0,5.0,0,0
+2026-12-04,Czechy,Kladno,Czeskie Budziejowice,1,2,3,3,REG,FINAL,5.0,5.0,0,0
+2026-12-04,Czechy,Liberec,Kometa Brno,2,3,5,4,SO,FINAL,2.0,5.0,0,0
+2026-12-04,Czechy,Mountfield HK,Mlada Boleslaw,2,1,3,2,SO,FINAL,5.0,5.0,0,0
+2026-12-04,Czechy,Pardubice,Olomuniec,4,3,7,6,SO,FINAL,5.0,5.0,0,0
+2026-12-04,Czechy,Vitkovice,Pilzno,2,3,5,4,SO,FINAL,2.0,5.0,0,0
+2026-12-04,Dania,Aalborg,Rodovre,7,1,8,8,REG,FINAL,3.0,5.0,0,0
+2026-12-04,Dania,Frederikshavn,Sonderjyske,3,7,10,10,REG,FINAL,2.0,3.0,0,0
+2026-12-04,Dania,Herlev,Rungsted,2,1,3,3,REG,FINAL,3.0,3.0,0,0
+2026-12-04,Dania,Odense,Esbjerg,1,2,3,2,OT,FINAL,3.0,3.0,0,0
+2026-12-04,Finlandia,IFK Helsinki,KooKoo,4,0,4,4,REG,FINAL,6.0,4.0,0,0
+2026-12-04,Finlandia,Jukurit,SaiPa,2,5,7,7,REG,FINAL,6.0,2.0,0,0
+2026-12-04,Finlandia,Lukko,Karpat,6,0,6,6,REG,FINAL,4.0,2.0,0,0
+2026-12-04,Finlandia,Sport,KalPa,3,2,5,4,SO,FINAL,10.0,1.0,0,1
+2026-12-04,Slowacja,B. Bystrica,Spisska Nova Ves,2,1,3,2,OT,FINAL,5.0,5.0,0,0
+2026-12-04,Slowacja,Michalovce,Zvolen,5,4,9,8,OT,FINAL,7.0,7.0,0,0
+2026-12-04,Slowacja,Poprad,Nitra,2,6,8,8,REG,FINAL,3.0,5.0,0,0
+2026-12-05,Finlandia,Assat,KalPa,3,4,7,7,REG,FINAL,3.0,1.0,0,1
+2026-12-05,Finlandia,Hameenlinna,Tappara,3,1,4,4,REG,FINAL,2.0,2.0,0,0
+2026-12-05,Finlandia,JYP,Ilves,3,2,5,4,OT,FINAL,2.0,3.0,0,0
+2026-12-05,Finlandia,KooKoo,Kiekko-Espoo,1,4,5,5,REG,FINAL,1.0,3.0,1,0
+2026-12-05,Finlandia,Lukko,Karpat,2,4,6,6,REG,FINAL,1.0,1.0,1,1
+2026-12-05,Finlandia,Pelicans,Jokerit,5,2,7,7,REG,FINAL,3.0,7.0,0,0
+2026-12-05,Finlandia,SaiPa,Jukurit,2,3,5,4,OT,FINAL,1.0,1.0,1,1
+2026-12-05,Norwegia,Frisk Asker,Narvik,2,0,2,2,REG,FINAL,2.0,2.0,0,0
+2026-12-05,Norwegia,Ringerike,Lillehammer,2,3,5,4,SO,FINAL,2.0,2.0,0,0
+2026-12-05,Norwegia,Stavanger,Valerenga,1,2,3,3,REG,FINAL,7.0,2.0,0,0
+2026-12-05,Norwegia,Storhamar,Stjernen,2,0,2,2,REG,FINAL,2.0,2.0,0,0
+2026-12-05,Szwecja,Djurgarden,Timra,2,1,3,3,REG,FINAL,2.0,21.0,0,0
+2026-12-05,Szwecja,Farjestad,HV 71,5,2,7,7,REG,FINAL,23.0,2.0,0,0
+2026-12-05,Szwecja,IF Bjorkloven,Lulea,2,1,3,2,OT,FINAL,9.0,11.0,0,0
+2026-12-05,Szwecja,Orebro,Malmo,1,2,3,2,SO,FINAL,23.0,2.0,0,0
+2026-12-05,Szwecja,Rogle,Brynas,4,1,5,5,REG,FINAL,2.0,37.0,0,0
+2026-12-05,Szwecja,Skelleftea,Frolunda,3,2,5,5,REG,FINAL,14.0,2.0,0,0
+2026-12-05,Szwecja,Vaxjo,Linkoping,4,3,7,6,OT,FINAL,44.0,2.0,0,0
+2026-12-06,Austria,Black Wings Linz,Fehervar AV19,6,2,8,8,REG,FINAL,2.0,2.0,0,0
+2026-12-06,Austria,Ferencvaros,Milano,3,2,5,5,REG,FINAL,2.0,2.0,0,0
+2026-12-06,Austria,Innsbruck,HK Olimpija,2,6,8,8,REG,FINAL,2.0,2.0,0,0
+2026-12-06,Austria,Klagenfurt,Bolzano,3,1,4,4,REG,FINAL,2.0,2.0,0,0
+2026-12-06,Austria,Valpusteria,Vorarlberg,4,2,6,6,REG,FINAL,2.0,2.0,0,0
+2026-12-06,Austria,Vienna,Graz,2,3,5,5,REG,FINAL,2.0,2.0,0,0
+2026-12-06,Austria,Villach,Salzburg,6,5,11,11,REG,FINAL,2.0,2.0,0,0
+2026-12-06,Czechy,Czeskie Budziejowice,Trzyniec,1,3,4,4,REG,FINAL,2.0,3.0,0,0
+2026-12-06,Czechy,Karlowe Wary,Mountfield HK,2,4,6,6,REG,FINAL,2.0,2.0,0,0
+2026-12-06,Czechy,Kometa Brno,Vitkovice,2,1,3,3,REG,FINAL,2.0,2.0,0,0
+2026-12-06,Czechy,Mlada Boleslaw,Olomuniec,4,5,9,8,OT,FINAL,2.0,2.0,0,0
+2026-12-06,Czechy,Pardubice,Kladno,3,1,4,4,REG,FINAL,2.0,2.0,0,0
+2026-12-06,Czechy,Pilzno,Litwinow,1,2,3,3,REG,FINAL,2.0,2.0,0,0
+2026-12-06,Czechy,Sparta Praga,Liberec,1,5,6,6,REG,FINAL,3.0,2.0,0,0
+2026-12-06,Dania,Herning,Herlev,4,2,6,6,REG,FINAL,4.0,2.0,0,0
+2026-12-06,Finlandia,IFK Helsinki,Sport,3,0,3,3,REG,FINAL,2.0,2.0,0,0
+2026-12-06,Finlandia,JYP,TPS Turku,3,5,8,8,REG,FINAL,1.0,4.0,1,0
+2026-12-06,Slowacja,Presov,B. Bystrica,5,2,7,7,REG,FINAL,7.0,2.0,0,0
+2026-12-06,Slowacja,Spisska Nova Ves,L. Mikulas,2,1,3,2,OT,FINAL,2.0,9.0,0,0
+2026-12-06,Slowacja,Trencin,Michalovce,1,0,1,1,REG,FINAL,7.0,2.0,0,0
+2026-12-06,Slowacja,Zvolen,Slovan Bratyslawa,2,4,6,6,REG,FINAL,2.0,9.0,0,0
+2026-12-07,Dania,Aalborg,Odense,4,2,6,6,REG,FINAL,3.0,3.0,0,0
+2026-12-07,Dania,Rodovre,Esbjerg,2,7,9,9,REG,FINAL,3.0,3.0,0,0
+2026-12-08,Czechy,Karlowe Wary,Vitkovice,4,1,5,5,REG,FINAL,2.0,2.0,0,0
+2026-12-08,Dania,Herlev,Frederikshavn,1,2,3,3,REG,FINAL,2.0,4.0,0,0
+2026-12-08,Dania,Sonderjyske,Rungsted,1,4,5,5,REG,FINAL,4.0,4.0,0,0
+2026-12-08,Finlandia,SaiPa,Kiekko-Espoo,4,2,6,6,REG,FINAL,3.0,3.0,0,0
+2026-12-08,Finlandia,Tappara,Pelicans,3,2,5,5,REG,FINAL,3.0,3.0,0,0
+2026-12-09,Finlandia,Assat,KooKoo,3,2,5,5,REG,FINAL,4.0,4.0,0,0
+2026-12-09,Finlandia,Jokerit,Karpat,4,3,7,6,OT,FINAL,4.0,4.0,0,0
+2026-12-09,Finlandia,Jukurit,IFK Helsinki,4,3,7,7,REG,FINAL,4.0,3.0,0,0
+2026-12-09,Finlandia,KalPa,TPS Turku,6,2,8,8,REG,FINAL,4.0,3.0,0,0
+2026-12-09,Finlandia,Kiekko-Espoo,Hameenlinna,0,3,3,3,REG,FINAL,1.0,4.0,1,0
+2026-12-09,Finlandia,Pelicans,Ilves,0,2,2,2,REG,FINAL,1.0,4.0,1,0
+2026-12-10,Austria,Salzburg,HK Olimpija,3,1,4,4,REG,FINAL,4.0,4.0,0,0
+2026-12-11,Austria,Valpusteria,Klagenfurt,2,0,2,2,REG,FINAL,5.0,5.0,0,0
+2026-12-11,Austria,Vienna,Black Wings Linz,3,2,5,5,REG,FINAL,5.0,5.0,0,0
+2026-12-11,Dania,Esbjerg,Frederikshavn,4,1,5,5,REG,FINAL,4.0,3.0,0,0
+2026-12-11,Dania,Herning,Rodovre,7,0,7,7,REG,FINAL,5.0,4.0,0,0
+2026-12-11,Dania,Rungsted,Herlev,2,3,5,4,SO,FINAL,3.0,3.0,0,0
+2026-12-11,Dania,Sonderjyske,Odense,6,1,7,7,REG,FINAL,3.0,4.0,0,0
+2026-12-11,Finlandia,JYP,Jokerit,1,2,3,2,OT,FINAL,5.0,2.0,0,0
+2026-12-11,Finlandia,Lukko,Assat,1,4,5,5,REG,FINAL,6.0,2.0,0,0
+2026-12-11,Finlandia,Pelicans,Hameenlinna,1,4,5,5,REG,FINAL,2.0,2.0,0,0
+2026-12-11,Finlandia,SaiPa,KalPa,4,1,5,5,REG,FINAL,3.0,2.0,0,0
+2026-12-11,Finlandia,TPS Turku,Tappara,1,5,6,6,REG,FINAL,2.0,3.0,0,0
+2026-12-12,Austria,Graz,Salzburg,2,3,5,5,REG,FINAL,6.0,2.0,0,0
+2026-12-12,Austria,HK Olimpija,Vorarlberg,4,3,7,7,REG,FINAL,2.0,6.0,0,0
+2026-12-12,Finlandia,Assat,Tappara,3,5,8,8,REG,FINAL,1.0,1.0,1,1
+2026-12-12,Finlandia,Hameenlinna,JYP,2,1,3,2,OT,FINAL,1.0,1.0,1,1
+2026-12-12,Finlandia,Kiekko-Espoo,Lukko,3,4,7,6,SO,FINAL,3.0,1.0,0,1
+2026-12-12,Finlandia,KooKoo,Ilves,4,6,10,9,OT,FINAL,3.0,3.0,0,0
+2026-12-13,Austria,Bolzano,Valpusteria,5,3,8,8,REG,FINAL,7.0,2.0,0,0
+2026-12-13,Austria,Klagenfurt,Black Wings Linz,3,4,7,6,OT,FINAL,2.0,2.0,0,0
+2026-12-13,Austria,Villach,Vorarlberg,6,3,9,9,REG,FINAL,7.0,1.0,0,1
+2026-12-13,Dania,Esbjerg,Aalborg,4,1,5,5,REG,FINAL,2.0,6.0,0,0
+2026-12-13,Finlandia,KalPa,Jokerit,2,1,3,2,SO,FINAL,2.0,2.0,0,0
+2026-12-13,Finlandia,Karpat,IFK Helsinki,4,2,6,6,REG,FINAL,4.0,4.0,0,0
+2026-12-13,Finlandia,Kiekko-Espoo,Lukko,3,4,7,6,SO,FINAL,1.0,1.0,1,1
+2026-12-13,Slowacja,Slovan Bratyslawa,Zilina,3,1,4,4,REG,FINAL,7.0,14.0,0,0
+2026-12-14,Dania,Frederikshavn,Rodovre,4,5,9,8,SO,FINAL,3.0,3.0,0,0
+2026-12-14,Finlandia,Kiekko-Espoo,Jukurit,3,0,3,3,REG,FINAL,1.0,5.0,1,0
+2026-12-15,Dania,Odense,Aalborg,1,5,6,6,REG,FINAL,4.0,2.0,0,0
+2026-12-15,Dania,Sonderjyske,Herlev,1,2,3,2,OT,FINAL,4.0,4.0,0,0
+2026-12-15,Finlandia,KooKoo,KalPa,3,1,4,4,REG,FINAL,3.0,2.0,0,0
+2026-12-15,Slowacja,B. Bystrica,Nitra,4,2,6,6,REG,FINAL,9.0,11.0,0,0
+2026-12-15,Slowacja,Michalovce,Spisska Nova Ves,4,1,5,5,REG,FINAL,9.0,9.0,0,0
+2026-12-15,Slowacja,Slovan Bratyslawa,Poprad,4,3,7,6,OT,FINAL,2.0,11.0,0,0
+2026-12-15,Slowacja,Zilina,Kosice,4,5,9,9,REG,FINAL,2.0,14.0,0,0
+2026-12-16,Austria,Bolzano,Ferencvaros,8,5,13,13,REG,FINAL,3.0,10.0,0,0
+2026-12-16,Austria,Graz,Black Wings Linz,3,4,7,7,REG,FINAL,4.0,3.0,0,0
+2026-12-16,Austria,HK Olimpija,Milano,1,4,5,5,REG,FINAL,4.0,10.0,0,0
+2026-12-16,Austria,Klagenfurt,Fehervar AV19,7,2,9,9,REG,FINAL,3.0,10.0,0,0
+2026-12-16,Austria,Valpusteria,Salzburg,5,0,5,5,REG,FINAL,3.0,4.0,0,0
+2026-12-16,Austria,Villach,Innsbruck,4,2,6,6,REG,FINAL,3.0,10.0,0,0
+2026-12-16,Austria,Vorarlberg,Vienna,5,2,7,7,REG,FINAL,3.0,5.0,0,0
+2026-12-16,Czechy,Liberec,Czeskie Budziejowice,7,0,7,7,REG,FINAL,10.0,10.0,0,0
+2026-12-16,Dania,Rungsted,Herning,1,2,3,2,SO,FINAL,5.0,5.0,0,0
+2026-12-16,Finlandia,IFK Helsinki,Pelicans,3,4,7,7,REG,FINAL,3.0,5.0,0,0
+2026-12-16,Finlandia,Jokerit,Lukko,1,3,4,4,REG,FINAL,3.0,3.0,0,0
+2026-12-16,Finlandia,Sport,JYP,2,1,3,3,REG,FINAL,10.0,4.0,0,0
+2026-12-17,Czechy,Karlowe Wary,Trzyniec,4,0,4,4,REG,FINAL,9.0,11.0,0,0
+2026-12-17,Czechy,Vitkovice,Kladno,8,0,8,8,REG,FINAL,9.0,11.0,0,0
+2026-12-17,Finlandia,Ilves,KooKoo,0,2,2,2,REG,FINAL,5.0,2.0,0,0
+2026-12-17,Finlandia,Karpat,Kiekko-Espoo,2,3,5,4,OT,FINAL,4.0,3.0,0,0
+2026-12-17,Norwegia,Ringerike,Frisk Asker,1,5,6,6,REG,FINAL,12.0,12.0,0,0
+2026-12-17,Norwegia,Stavanger,Stjernen,6,1,7,7,REG,FINAL,12.0,12.0,0,0
+2026-12-17,Norwegia,Valerenga,Lillehammer,2,0,2,2,REG,FINAL,12.0,12.0,0,0
+2026-12-17,Szwecja,Farjestad,Orebro,5,1,6,6,REG,FINAL,19.0,47.0,0,0
+2026-12-17,Szwecja,HV 71,Brynas,1,4,5,5,REG,FINAL,12.0,47.0,0,0
+2026-12-17,Szwecja,IF Bjorkloven,Rogle,3,2,5,5,REG,FINAL,12.0,28.0,0,0
+2026-12-17,Szwecja,Linkoping,Djurgarden,1,2,3,3,REG,FINAL,28.0,12.0,0,0
+2026-12-17,Szwecja,Lulea,Frolunda,3,2,5,5,REG,FINAL,14.0,47.0,0,0
+2026-12-17,Szwecja,Skelleftea,Vaxjo,4,2,6,6,REG,FINAL,12.0,35.0,0,0
+2026-12-17,Szwecja,Timra,Malmo,3,2,5,5,REG,FINAL,54.0,12.0,0,0
+2026-12-18,Austria,Fehervar AV19,Vorarlberg,6,1,7,7,REG,FINAL,2.0,2.0,0,0
+2026-12-18,Austria,Ferencvaros,Valpusteria,4,1,5,5,REG,FINAL,2.0,2.0,0,0
+2026-12-18,Austria,Innsbruck,Klagenfurt,1,2,3,3,REG,FINAL,2.0,2.0,0,0
+2026-12-18,Austria,Salzburg,Black Wings Linz,4,1,5,5,REG,FINAL,2.0,2.0,0,0
+2026-12-18,Austria,Villach,Bolzano,2,5,7,7,REG,FINAL,2.0,2.0,0,0
+2026-12-18,Czechy,Czeskie Budziejowice,Mlada Boleslaw,3,2,5,4,OT,FINAL,2.0,12.0,0,0
+2026-12-18,Czechy,Kometa Brno,Litwinow,3,2,5,4,OT,FINAL,12.0,12.0,0,0
+2026-12-18,Czechy,Olomuniec,Sparta Praga,3,4,7,6,OT,FINAL,12.0,12.0,0,0
+2026-12-18,Czechy,Pardubice,Mountfield HK,2,1,3,3,REG,FINAL,12.0,12.0,0,0
+2026-12-18,Czechy,Pilzno,Liberec,4,1,5,5,REG,FINAL,12.0,2.0,0,0
+2026-12-18,Dania,Aalborg,Esbjerg,2,3,5,4,OT,FINAL,3.0,5.0,0,0
+2026-12-18,Dania,Herlev,Frederikshavn,5,1,6,6,REG,FINAL,3.0,4.0,0,0
+2026-12-18,Dania,Herning,Sonderjyske,3,0,3,3,REG,FINAL,2.0,3.0,0,0
+2026-12-18,Dania,Rodovre,Odense,2,6,8,8,REG,FINAL,4.0,3.0,0,0
+2026-12-18,Finlandia,IFK Helsinki,Lukko,5,4,9,9,REG,FINAL,2.0,2.0,0,0
+2026-12-18,Finlandia,JYP,Assat,3,0,3,3,REG,FINAL,2.0,6.0,0,0
+2026-12-18,Finlandia,Pelicans,TPS Turku,2,1,3,3,REG,FINAL,2.0,7.0,0,0
+2026-12-18,Finlandia,SaiPa,Hameenlinna,6,0,6,6,REG,FINAL,7.0,6.0,0,0
+2026-12-18,Finlandia,Tappara,KalPa,1,2,3,2,OT,FINAL,6.0,3.0,0,0
+2026-12-18,Slowacja,B. Bystrica,Zvolen,5,6,11,11,REG,FINAL,3.0,12.0,0,0
+2026-12-18,Slowacja,L. Mikulas,Michalovce,7,0,7,7,REG,FINAL,12.0,3.0,0,0
+2026-12-18,Slowacja,Nitra,Slovan Bratyslawa,2,3,5,5,REG,FINAL,3.0,3.0,0,0
+2026-12-18,Slowacja,Poprad,Spisska Nova Ves,7,2,9,9,REG,FINAL,3.0,3.0,0,0
+2026-12-18,Slowacja,Presov,Kosice,3,1,4,4,REG,FINAL,12.0,3.0,0,0
+2026-12-19,Austria,Milano,Graz,2,6,8,8,REG,FINAL,3.0,3.0,0,0
+2026-12-19,Finlandia,Assat,Kiekko-Espoo,1,3,4,4,REG,FINAL,1.0,2.0,1,0
+2026-12-19,Finlandia,Hameenlinna,IFK Helsinki,2,3,5,5,REG,FINAL,1.0,1.0,1,1
+2026-12-19,Finlandia,Jokerit,SaiPa,6,7,13,13,REG,FINAL,3.0,1.0,0,1
+2026-12-19,Finlandia,KalPa,Tappara,2,3,5,5,REG,FINAL,1.0,1.0,1,1
+2026-12-19,Finlandia,KooKoo,Pelicans,3,2,5,4,SO,FINAL,2.0,1.0,0,1
+2026-12-19,Finlandia,Lukko,Ilves,4,1,5,5,REG,FINAL,1.0,2.0,1,0
+2026-12-19,Finlandia,Sport,Karpat,1,2,3,2,SO,FINAL,3.0,2.0,0,0
+2026-12-19,Norwegia,Frisk Asker,Valerenga,4,1,5,5,REG,FINAL,2.0,2.0,0,0
+2026-12-19,Norwegia,Lillehammer,Stavanger,3,1,4,4,REG,FINAL,2.0,2.0,0,0
+2026-12-19,Norwegia,Nidaros,Ringerike,4,3,7,6,OT,FINAL,16.0,2.0,0,0
+2026-12-19,Norwegia,Storhamar,Narvik,7,2,9,9,REG,FINAL,14.0,14.0,0,0
+2026-12-19,Slowacja,Spisska Nova Ves,L. Mikulas,4,3,7,7,REG,FINAL,1.0,1.0,1,1
+2026-12-19,Szwecja,Brynas,Farjestad,4,2,6,6,REG,FINAL,14.0,2.0,0,0
+2026-12-19,Szwecja,Djurgarden,Rogle,4,2,6,6,REG,FINAL,2.0,72.0,0,0
+2026-12-19,Szwecja,HV 71,Frolunda,1,0,1,0,OT,FINAL,2.0,56.0,0,0
+2026-12-19,Szwecja,Linkoping,Orebro,3,4,7,6,OT,FINAL,14.0,16.0,0,0
+2026-12-19,Szwecja,Lulea,Vaxjo,4,2,6,6,REG,FINAL,2.0,14.0,0,0
+2026-12-19,Szwecja,Malmo,Skelleftea,0,4,4,4,REG,FINAL,2.0,49.0,0,0
+2026-12-19,Szwecja,Timra,IF Bjorkloven,3,6,9,9,REG,FINAL,2.0,2.0,0,0
+2026-12-20,Austria,Black Wings Linz,Innsbruck,4,3,7,7,REG,FINAL,2.0,2.0,0,0
+2026-12-20,Austria,Bolzano,HK Olimpija,2,5,7,7,REG,FINAL,2.0,4.0,0,0
+2026-12-20,Austria,Fehervar AV19,Valpusteria,1,5,6,6,REG,FINAL,2.0,2.0,0,0
+2026-12-20,Austria,Ferencvaros,Villach,5,6,11,11,REG,FINAL,2.0,2.0,0,0
+2026-12-20,Austria,Klagenfurt,Vorarlberg,1,5,6,6,REG,FINAL,2.0,2.0,0,0
+2026-12-20,Austria,Milano,Graz,1,2,3,3,REG,FINAL,1.0,1.0,1,1
+2026-12-20,Austria,Vienna,Salzburg,4,3,7,7,REG,FINAL,4.0,2.0,0,0
+2026-12-20,Czechy,Liberec,Vitkovice,4,1,5,5,REG,FINAL,2.0,3.0,0,0
+2026-12-20,Czechy,Litwinow,Pardubice,4,3,7,6,OT,FINAL,2.0,2.0,0,0
+2026-12-20,Czechy,Mlada Boleslaw,Karlowe Wary,1,4,5,5,REG,FINAL,2.0,3.0,0,0
+2026-12-20,Czechy,Mountfield HK,Czeskie Budziejowice,3,4,7,7,REG,FINAL,2.0,2.0,0,0
+2026-12-20,Czechy,Olomuniec,Pilzno,3,2,5,5,REG,FINAL,2.0,2.0,0,0
+2026-12-20,Czechy,Sparta Praga,Kladno,4,3,7,6,SO,FINAL,2.0,3.0,0,0
+2026-12-20,Czechy,Trzyniec,Kometa Brno,5,2,7,7,REG,FINAL,3.0,2.0,0,0
+2026-12-20,Dania,Odense,Herlev,4,3,7,6,SO,FINAL,2.0,2.0,0,0
+2026-12-20,Slowacja,Kosice,Poprad,3,4,7,6,OT,FINAL,2.0,2.0,0,0
+2026-12-20,Slowacja,Presov,Michalovce,4,1,5,5,REG,FINAL,2.0,2.0,0,0
+2026-12-20,Slowacja,Slovan Bratyslawa,Zvolen,2,5,7,7,REG,FINAL,2.0,2.0,0,0
+2026-12-20,Slowacja,Trencin,B. Bystrica,3,2,5,5,REG,FINAL,14.0,2.0,0,0
+2026-12-21,Czechy,Trzyniec,Pilzno,5,2,7,7,REG,FINAL,1.0,1.0,1,1
+2026-12-21,Dania,Rodovre,Herning,0,4,4,4,REG,FINAL,3.0,3.0,0,0
+2026-12-21,Finlandia,Sport,Tappara,3,2,5,4,OT,FINAL,2.0,2.0,0,0
+2026-12-21,Finlandia,TPS Turku,Karpat,1,3,4,4,REG,FINAL,3.0,2.0,0,0
+2026-12-22,Austria,Black Wings Linz,Milano,5,4,9,9,REG,FINAL,2.0,2.0,0,0
+2026-12-22,Austria,Graz,Valpusteria,2,3,5,5,REG,FINAL,2.0,2.0,0,0
+2026-12-22,Austria,HK Olimpija,Vienna,6,2,8,8,REG,FINAL,2.0,2.0,0,0
+2026-12-22,Austria,Innsbruck,Ferencvaros,4,2,6,6,REG,FINAL,2.0,2.0,0,0
+2026-12-22,Austria,Villach,Fehervar AV19,1,3,4,4,REG,FINAL,2.0,2.0,0,0
+2026-12-22,Austria,Vorarlberg,Bolzano,4,3,7,7,REG,FINAL,2.0,2.0,0,0
+2026-12-22,Czechy,Czeskie Budziejowice,Olomuniec,4,2,6,6,REG,FINAL,2.0,2.0,0,0
+2026-12-22,Czechy,Kometa Brno,Mountfield HK,2,4,6,6,REG,FINAL,2.0,2.0,0,0
+2026-12-22,Czechy,Liberec,Kladno,3,1,4,4,REG,FINAL,2.0,2.0,0,0
+2026-12-22,Czechy,Pardubice,Karlowe Wary,3,2,5,5,REG,FINAL,2.0,2.0,0,0
+2026-12-22,Czechy,Sparta Praga,Mlada Boleslaw,4,1,5,5,REG,FINAL,2.0,2.0,0,0
+2026-12-22,Czechy,Vitkovice,Litwinow,2,1,3,2,OT,FINAL,2.0,2.0,0,0
+2026-12-22,Dania,Frederikshavn,Sonderjyske,4,2,6,6,REG,FINAL,4.0,4.0,0,0
+2026-12-22,Dania,Rungsted,Aalborg,3,0,3,3,REG,FINAL,6.0,4.0,0,0
+2026-12-22,Slowacja,B. Bystrica,Nitra,1,2,3,3,REG,FINAL,2.0,4.0,0,0
+2026-12-22,Slowacja,L. Mikulas,Kosice,3,4,7,7,REG,FINAL,3.0,2.0,0,0
+2026-12-22,Slowacja,Michalovce,Spisska Nova Ves,4,6,10,10,REG,FINAL,2.0,3.0,0,0
+2026-12-22,Slowacja,Zilina,Slovan Bratyslawa,6,3,9,9,REG,FINAL,7.0,2.0,0,0
+2026-12-26,Austria,Black Wings Linz,Fehervar AV19,4,3,7,7,REG,FINAL,4.0,4.0,0,0
+2026-12-26,Austria,Bolzano,Innsbruck,2,1,3,3,REG,FINAL,4.0,4.0,0,0
+2026-12-26,Austria,HK Olimpija,Salzburg,5,4,9,9,REG,FINAL,4.0,6.0,0,0
+2026-12-26,Austria,Valpusteria,Villach,5,3,8,8,REG,FINAL,4.0,4.0,0,0
+2026-12-26,Austria,Vienna,Ferencvaros,7,1,8,8,REG,FINAL,4.0,4.0,0,0
+2026-12-26,Austria,Vorarlberg,Milano,2,1,3,3,REG,FINAL,4.0,4.0,0,0
+2026-12-26,Czechy,Karlowe Wary,Czeskie Budziejowice,4,2,6,6,REG,FINAL,4.0,4.0,0,0
+2026-12-26,Czechy,Kladno,Pilzno,0,5,5,5,REG,FINAL,4.0,5.0,0,0
+2026-12-26,Czechy,Litwinow,Sparta Praga,0,7,7,7,REG,FINAL,4.0,4.0,0,0
+2026-12-26,Czechy,Mlada Boleslaw,Pardubice,2,3,5,4,OT,FINAL,4.0,4.0,0,0
+2026-12-26,Czechy,Mountfield HK,Liberec,1,3,4,4,REG,FINAL,4.0,4.0,0,0
+2026-12-26,Czechy,Olomuniec,Kometa Brno,1,2,3,2,SO,FINAL,4.0,4.0,0,0
+2026-12-26,Czechy,Trzyniec,Vitkovice,3,5,8,8,REG,FINAL,5.0,4.0,0,0
+2026-12-26,Finlandia,Jukurit,SaiPa,6,3,9,9,REG,FINAL,12.0,7.0,0,0
+2026-12-26,Finlandia,KalPa,IFK Helsinki,1,5,6,6,REG,FINAL,7.0,7.0,0,0
+2026-12-26,Finlandia,Karpat,JYP,1,5,6,6,REG,FINAL,5.0,8.0,0,0
+2026-12-26,Finlandia,Kiekko-Espoo,Pelicans,2,4,6,6,REG,FINAL,7.0,7.0,0,0
+2026-12-26,Finlandia,Sport,Lukko,5,1,6,6,REG,FINAL,5.0,7.0,0,0
+2026-12-26,Finlandia,Tappara,KooKoo,3,2,5,4,OT,FINAL,5.0,7.0,0,0
+2026-12-26,Slowacja,Kosice,Michalovce,5,1,6,6,REG,FINAL,4.0,4.0,0,0
+2026-12-26,Slowacja,Nitra,Zvolen,1,3,4,4,REG,FT,4.0,6.0,0,0
+2026-12-26,Slowacja,Poprad,L. Mikulas,2,3,5,4,SO,FINAL,6.0,4.0,0,0
+2026-12-26,Slowacja,Presov,Spisska Nova Ves,2,1,3,3,REG,FINAL,6.0,4.0,0,0
+2026-12-26,Slowacja,Slovan Bratyslawa,Trencin,6,2,8,8,REG,FINAL,4.0,6.0,0,0
+2026-12-26,Slowacja,Zilina,B. Bystrica,0,1,1,1,REG,FINAL,4.0,4.0,0,0
+2026-12-26,Szwecja,Brynas,Timra,5,1,6,6,REG,FINAL,44.0,23.0,0,0
+2026-12-26,Szwecja,Farjestad,IF Bjorkloven,2,1,3,2,SO,FINAL,35.0,7.0,0,0
+2026-12-26,Szwecja,HV 71,Rogle,2,3,5,5,REG,FINAL,7.0,7.0,0,0
+2026-12-26,Szwecja,Malmo,Linkoping,2,0,2,2,REG,FINAL,7.0,35.0,0,0
+2026-12-26,Szwecja,Orebro,Vaxjo,3,0,3,3,REG,FINAL,28.0,28.0,0,0
+2026-12-26,Szwecja,Skelleftea,Lulea,1,3,4,4,REG,FINAL,42.0,7.0,0,0
+2026-12-27,Austria,Graz,Klagenfurt,2,6,8,8,REG,FINAL,5.0,7.0,0,0
