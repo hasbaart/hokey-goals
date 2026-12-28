@@ -28,6 +28,7 @@ REPO_XLSX_CANDIDATES = [
 
 NHL_SCORE_URL = "https://api-web.nhle.com/v1/score/{day}"
 NHL_GITHUB_URL = os.environ.get("NHL_GITHUB_URL", "").strip()
+FIXTURES_DAYS_AHEAD = int(os.environ.get("FIXTURES_DAYS_AHEAD", "7"))
 
 NHL_TEAMS = [
     "ANA", "BOS", "BUF", "CGY", "CAR", "CHI", "COL", "CBJ",
@@ -78,35 +79,12 @@ BETEXPLORER_URLS: dict[str, str] = {
     "Wlochy": os.environ.get("BE_URL_WLOCHY", "").strip(),
 }
 
-TODAY_EU_MATCHES: list[dict[str, Any]] = []
-
-FIELDS = [
-    "date",
-    "league",
-    "home_team",
-    "away_team",
-    "home_goals",
-    "away_goals",
-    "game_state",
-]
-
+FIELDS = ["date", "league", "home_team", "away_team", "home_goals", "away_goals", "game_state"]
 MASTER_FIELDS = [
-    "date",
-    "league",
-    "home_team",
-    "away_team",
-    "home_goals",
-    "away_goals",
-    "total_goals",
-    "reg_total_goals",
-    "finish_type",
-    "game_state",
-    "home_days_rest",
-    "away_days_rest",
-    "home_b2b",
-    "away_b2b",
+    "date", "league", "home_team", "away_team", "home_goals", "away_goals",
+    "total_goals", "reg_total_goals", "finish_type", "game_state",
+    "home_days_rest", "away_days_rest", "home_b2b", "away_b2b",
 ]
-
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -117,17 +95,13 @@ HEADERS = {
 
 
 def _first_existing(candidates: list[Path]) -> Path | None:
-    for p in candidates:
-        if p.exists():
-            return p
-    return None
+    return next((p for p in candidates if p.exists()), None)
 
 
 def _team_name(team_obj: dict[str, Any]) -> str:
     place = (team_obj.get("placeName") or {}).get("default", "")
     common = (team_obj.get("commonName") or {}).get("default", "")
-    full = f"{place} {common}".strip()
-    return full or str(team_obj.get("abbrev", "Unknown"))
+    return f"{place} {common}".strip() or str(team_obj.get("abbrev", "Unknown"))
 
 
 def _canonical_league(raw_league: str) -> str:
@@ -150,14 +124,7 @@ def _parse_date_token(token: str, fallback_year: int) -> str | None:
 
 def _parse_years_env() -> list[int]:
     raw = os.environ.get("HISTORY_YEARS", "").strip()
-    if not raw:
-        return []
-    out: list[int] = []
-    for part in raw.split(","):
-        p = part.strip()
-        if p.isdigit():
-            out.append(int(p))
-    return sorted(set(out))
+    return sorted({int(p.strip()) for p in raw.split(",") if p.strip().isdigit()})
 
 
 def _season_url(base_url: str, start_year: int) -> str:
@@ -166,7 +133,14 @@ def _season_url(base_url: str, start_year: int) -> str:
     return f"{base}-{start_year}-{start_year + 1}/results/"
 
 
-def fetch_betexplorer_league(league: str, url: str) -> list[dict[str, Any]]:
+def _fixtures_url(results_url: str) -> str:
+    clean = results_url.rstrip("/")
+    if clean.endswith("/results"):
+        return clean[: -len("/results")] + "/fixtures/"
+    return clean + "/fixtures/"
+
+
+def fetch_betexplorer_league(league: str, url: str, is_fixture: bool = False) -> list[dict[str, Any]]:
     if not url:
         return []
     resp = requests.get(url, headers=HEADERS, timeout=25)
@@ -183,12 +157,8 @@ def fetch_betexplorer_league(league: str, url: str) -> list[dict[str, Any]]:
             if parsed:
                 current_date = parsed
         cells = [c.get_text(" ", strip=True) for c in tr.find_all(["td", "th"])]
-        if len(cells) < 3:
+        if len(cells) < 2:
             continue
-        score_match = re.search(r"\b(\d{1,2})\s*[:\-]\s*(\d{1,2})\b", " ".join(cells))
-        if not score_match:
-            continue
-        home_goals, away_goals = score_match.group(1), score_match.group(2)
         links = [a.get_text(" ", strip=True) for a in tr.select("a") if a.get_text(strip=True)]
         teams_pair: tuple[str, str] | None = None
         for text in links:
@@ -201,6 +171,7 @@ def fetch_betexplorer_league(league: str, url: str) -> list[dict[str, Any]]:
             teams_pair = (links[0], links[1])
         if not teams_pair:
             continue
+
         row_date = current_date
         for c in cells:
             cand = _parse_date_token(c, fallback_year)
@@ -209,17 +180,21 @@ def fetch_betexplorer_league(league: str, url: str) -> list[dict[str, Any]]:
                 break
         if not row_date:
             continue
-        rows.append(
-            {
-                "date": row_date,
-                "league": league,
-                "home_team": teams_pair[0],
-                "away_team": teams_pair[1],
-                "home_goals": home_goals,
-                "away_goals": away_goals,
+
+        score_match = re.search(r"\b(\d{1,2})\s*[:\-]\s*(\d{1,2})\b", " ".join(cells))
+        if is_fixture:
+            rows.append({
+                "date": row_date, "league": league,
+                "home_team": teams_pair[0], "away_team": teams_pair[1],
+                "home_goals": "", "away_goals": "", "game_state": "NS",
+            })
+        elif score_match:
+            rows.append({
+                "date": row_date, "league": league,
+                "home_team": teams_pair[0], "away_team": teams_pair[1],
+                "home_goals": score_match.group(1), "away_goals": score_match.group(2),
                 "game_state": "FINAL",
-            }
-        )
+            })
     return rows
 
 
@@ -231,35 +206,27 @@ def fetch_nhl_from_github(url: str) -> list[dict[str, Any]]:
         items = payload if isinstance(payload, list) else payload.get("games", [])
         return [
             {
-                "date": str(g.get("date", ""))[:10],
-                "league": "NHL",
+                "date": str(g.get("date", ""))[:10], "league": "NHL",
                 "home_team": str(g.get("home_team", "")).strip(),
                 "away_team": str(g.get("away_team", "")).strip(),
-                "home_goals": g.get("home_goals", ""),
-                "away_goals": g.get("away_goals", ""),
+                "home_goals": g.get("home_goals", ""), "away_goals": g.get("away_goals", ""),
                 "game_state": str(g.get("game_state", "FINAL")),
             }
-            for g in items
-            if str(g.get("date", ""))[:10] and g.get("home_team") and g.get("away_team")
+            for g in items if str(g.get("date", ""))[:10] and g.get("home_team") and g.get("away_team")
         ]
     reader = csv.DictReader(resp.text.splitlines())
-    out: list[dict[str, Any]] = []
+    out = []
     for r in reader:
         home = (r.get("home_team") or r.get("home") or "").strip()
         away = (r.get("away_team") or r.get("away") or "").strip()
         d = (r.get("date") or r.get("game_date") or "")[:10]
         if d and home and away:
-            out.append(
-                {
-                    "date": d,
-                    "league": "NHL",
-                    "home_team": home,
-                    "away_team": away,
-                    "home_goals": r.get("home_goals", r.get("hg", "")),
-                    "away_goals": r.get("away_goals", r.get("ag", "")),
-                    "game_state": (r.get("game_state") or "FINAL").strip(),
-                }
-            )
+            out.append({
+                "date": d, "league": "NHL", "home_team": home, "away_team": away,
+                "home_goals": r.get("home_goals", r.get("hg", "")),
+                "away_goals": r.get("away_goals", r.get("ag", "")),
+                "game_state": (r.get("game_state") or "FINAL").strip(),
+            })
     return out
 
 
@@ -279,30 +246,19 @@ def fetch_nhl_season_backfill(seasons: list[str]) -> list[dict[str, Any]]:
                 print(f"[WARN] NHL backfill {team} {season}: {exc}")
                 continue
             for g in payload.get("games", []):
-                if g.get("gameType") not in (2, 3):
-                    continue
-                if str(g.get("gameState", "")) not in {"FINAL", "OFF"}:
+                if g.get("gameType") not in (2, 3) or str(g.get("gameState", "")) not in {"FINAL", "OFF"}:
                     continue
                 d = str(g.get("gameDate", ""))[:10]
-                home_obj = g.get("homeTeam") or {}
-                away_obj = g.get("awayTeam") or {}
-                home = _team_name(home_obj)
-                away = _team_name(away_obj)
-                key = (d, home, away)
-                if not (d and home and away) or key in seen:
+                h_obj, a_obj = g.get("homeTeam") or {}, g.get("awayTeam") or {}
+                home, away = _team_name(h_obj), _team_name(a_obj)
+                if not (d and home and away) or (d, home, away) in seen:
                     continue
-                seen.add(key)
-                rows.append(
-                    {
-                        "date": d,
-                        "league": "NHL",
-                        "home_team": home,
-                        "away_team": away,
-                        "home_goals": home_obj.get("score", ""),
-                        "away_goals": away_obj.get("score", ""),
-                        "game_state": "FINAL",
-                    }
-                )
+                seen.add((d, home, away))
+                rows.append({
+                    "date": d, "league": "NHL", "home_team": home, "away_team": away,
+                    "home_goals": h_obj.get("score", ""), "away_goals": a_obj.get("score", ""),
+                    "game_state": "FINAL",
+                })
             time.sleep(0.05)
     return rows
 
@@ -311,19 +267,14 @@ def fetch_nhl_day(target_date: str) -> tuple[list[dict[str, Any]], list[dict[str
     resp = requests.get(NHL_SCORE_URL.format(day=target_date), timeout=20)
     resp.raise_for_status()
     data = resp.json()
-    finished: list[dict[str, Any]] = []
-    upcoming: list[dict[str, Any]] = []
+    finished, upcoming = [], []
     for g in data.get("games", []):
-        home = g.get("homeTeam", {})
-        away = g.get("awayTeam", {})
+        h, a = g.get("homeTeam", {}), g.get("awayTeam", {})
         state = str(g.get("gameState", ""))
         row = {
-            "date": target_date,
-            "league": "NHL",
-            "home_team": _team_name(home),
-            "away_team": _team_name(away),
-            "home_goals": home.get("score", ""),
-            "away_goals": away.get("score", ""),
+            "date": target_date, "league": "NHL",
+            "home_team": _team_name(h), "away_team": _team_name(a),
+            "home_goals": h.get("score", ""), "away_goals": a.get("score", ""),
             "game_state": state,
         }
         (finished if state in {"FINAL", "OFF"} else upcoming).append(row)
@@ -358,12 +309,9 @@ def _merge_history_by_year(rows: list[dict[str, Any]]) -> None:
     for yr, new_rows in by_year.items():
         path = MATCHES_DIR / f"hockey_matches_{yr}.csv"
         existing = {
-            (
-                r.get("date", ""),
-                _canonical_league(r.get("league", "")),
-                r.get("home_team", ""),
-                r.get("away_team", ""),
-            ): {**r, "league": _canonical_league(r.get("league", ""))}
+            (r.get("date", ""), _canonical_league(r.get("league", "")), r.get("home_team", ""), r.get("away_team", "")): {
+                **r, "league": _canonical_league(r.get("league", ""))
+            }
             for r in _load_existing(path)
         }
         for r in new_rows:
@@ -378,7 +326,6 @@ def _merge_history_by_year(rows: list[dict[str, Any]]) -> None:
 def _sync_master_csv_and_xlsx(rows: list[dict[str, Any]]) -> None:
     master_path = _first_existing(MASTER_CSV_CANDIDATES) or (DATA_DIR / "hockey_matches_europe_master.csv")
     base_df = pd.read_csv(master_path) if master_path.exists() else pd.DataFrame(columns=MASTER_FIELDS)
-
     new_df = pd.DataFrame(rows)
     if new_df.empty:
         return
@@ -386,6 +333,8 @@ def _sync_master_csv_and_xlsx(rows: list[dict[str, Any]]) -> None:
     new_df["home_goals"] = pd.to_numeric(new_df["home_goals"], errors="coerce")
     new_df["away_goals"] = pd.to_numeric(new_df["away_goals"], errors="coerce")
     new_df = new_df.dropna(subset=["home_goals", "away_goals"])
+    if new_df.empty:
+        return
     new_df["home_goals"] = new_df["home_goals"].astype(int)
     new_df["away_goals"] = new_df["away_goals"].astype(int)
     new_df["total_goals"] = new_df["home_goals"] + new_df["away_goals"]
@@ -394,23 +343,18 @@ def _sync_master_csv_and_xlsx(rows: list[dict[str, Any]]) -> None:
 
     combined = pd.concat([base_df, new_df], ignore_index=True)
     combined["date"] = pd.to_datetime(combined["date"], errors="coerce").dt.strftime("%Y-%m-%d")
-    combined = combined.dropna(subset=["date", "league", "home_team", "away_team"])
-    combined = combined.sort_values(["date", "league", "home_team", "away_team"]).drop_duplicates(
-        subset=["date", "league", "home_team", "away_team"],
-        keep="last",
-    ).reset_index(drop=True)
+    combined = (
+        combined.dropna(subset=["date", "league", "home_team", "away_team"])
+        .sort_values(["date", "league", "home_team", "away_team"])
+        .drop_duplicates(subset=["date", "league", "home_team", "away_team"], keep="last")
+        .reset_index(drop=True)
+    )
 
-    # Przeliczenie dni odpoczynku i B2B per liga
     last_seen: dict[tuple[str, str], pd.Timestamp] = {}
-    rest_h: list[Any] = []
-    rest_a: list[Any] = []
-    b2b_h: list[Any] = []
-    b2b_a: list[Any] = []
+    rest_h, rest_a, b2b_h, b2b_a = [], [], [], []
     for _, r in combined.iterrows():
-        lg = str(r["league"])
-        d_cur = pd.to_datetime(r["date"])
-        kh = (lg, str(r["home_team"]))
-        ka = (lg, str(r["away_team"]))
+        lg, d_cur = str(r["league"]), pd.to_datetime(r["date"])
+        kh, ka = (lg, str(r["home_team"])), (lg, str(r["away_team"]))
         dh = (d_cur - last_seen[kh]).days if kh in last_seen else None
         da = (d_cur - last_seen[ka]).days if ka in last_seen else None
         rest_h.append("" if dh is None else int(dh))
@@ -420,11 +364,8 @@ def _sync_master_csv_and_xlsx(rows: list[dict[str, Any]]) -> None:
         last_seen[kh] = d_cur
         last_seen[ka] = d_cur
 
-    combined["home_days_rest"] = rest_h
-    combined["away_days_rest"] = rest_a
-    combined["home_b2b"] = b2b_h
-    combined["away_b2b"] = b2b_a
-
+    combined["home_days_rest"], combined["away_days_rest"] = rest_h, rest_a
+    combined["home_b2b"], combined["away_b2b"] = b2b_h, b2b_a
     for col in MASTER_FIELDS:
         if col not in combined.columns:
             combined[col] = ""
@@ -433,73 +374,38 @@ def _sync_master_csv_and_xlsx(rows: list[dict[str, Any]]) -> None:
     combined.to_csv(master_path, index=False)
     print(f"[OK] {master_path}: {len(combined)} rekordów")
 
-    repo_xlsx = _first_existing(REPO_XLSX_CANDIDATES)
-    if repo_xlsx is not None and os.environ.get("SYNC_XLSX", "1") == "1":
-        try:
-            import openpyxl
-
-            wb = openpyxl.load_workbook(repo_xlsx)
-            if "Mecze" in wb.sheetnames:
-                ws = wb["Mecze"]
-                for r in range(2, ws.max_row + 1):
-                    for c in range(1, ws.max_column + 1):
-                        ws.cell(r, c, None)
-                for idx, row in combined.iterrows():
-                    r = idx + 2
-                    ws.cell(r, 1, row["date"])
-                    ws.cell(r, 2, row["league"])
-                    ws.cell(r, 3, row["home_team"])
-                    ws.cell(r, 4, row["away_team"])
-                    ws.cell(r, 5, int(row["home_goals"]))
-                    ws.cell(r, 6, int(row["away_goals"]))
-                    ws.cell(r, 7, f"=E{r}+F{r}")
-                    ws.cell(r, 8, f'=IF(OR(I{r}="OT",I{r}="SO"),MAX(0,G{r}-1),G{r})')
-                    ws.cell(r, 9, row["finish_type"] or "REG")
-                    ws.cell(r, 10, row["game_state"] or "FINAL")
-                    ws.cell(r, 11, None if row["home_days_rest"] == "" else int(row["home_days_rest"]))
-                    ws.cell(r, 12, None if row["away_days_rest"] == "" else int(row["away_days_rest"]))
-                    ws.cell(r, 13, f'=IF(ISNUMBER(K{r}),IF(K{r}<=1,1,0),"")')
-                    ws.cell(r, 14, f'=IF(ISNUMBER(L{r}),IF(L{r}<=1,1,0),"")')
-                wb.save(repo_xlsx)
-                print(f"[OK] {repo_xlsx}: zaktualizowano zakładkę Mecze")
-        except Exception as exc:
-            print(f"[WARN] XLSX sync skipped: {exc}")
-
 
 def main() -> None:
     MATCHES_DIR.mkdir(parents=True, exist_ok=True)
     today = date.today()
-    today_str = today.isoformat()
     history_years = _parse_years_env()
     all_finished: list[dict[str, Any]] = []
 
     nhl_seasons = [s.strip() for s in os.environ.get("NHL_BACKFILL_SEASONS", "").split(",") if s.strip()]
     if nhl_seasons:
-        backfill_rows = fetch_nhl_season_backfill(nhl_seasons)
-        all_finished.extend(backfill_rows)
-        print(f"[OK] NHL backfill ({','.join(nhl_seasons)}): {len(backfill_rows)} meczów")
+        all_finished.extend(fetch_nhl_season_backfill(nhl_seasons))
 
     nhl_loaded_from_github = False
     if NHL_GITHUB_URL:
         try:
-            gh_rows = fetch_nhl_from_github(NHL_GITHUB_URL)
-            all_finished.extend(gh_rows)
+            all_finished.extend(fetch_nhl_from_github(NHL_GITHUB_URL))
             nhl_loaded_from_github = True
-            print(f"[OK] NHL GitHub: {len(gh_rows)} rekordów")
         except Exception as exc:
             print(f"[WARN] NHL GitHub fallback -> API: {exc}")
 
     if not nhl_loaded_from_github:
         for offset in range(7, -1, -1):
-            d = today - timedelta(days=offset)
-            d_str = d.isoformat()
+            d_str = (today - timedelta(days=offset)).isoformat()
             try:
-                finished_nhl, _ = fetch_nhl_day(d_str)
-                all_finished.extend(finished_nhl)
+                fin_n, _ = fetch_nhl_day(d_str)
+                all_finished.extend(fin_n)
             except Exception as exc:
                 print(f"[WARN] NHL {d_str}: {exc}")
 
     scraped_leagues: set[str] = set()
+    upcoming_eu: list[dict[str, Any]] = []
+    max_ahead_str = (today + timedelta(days=FIXTURES_DAYS_AHEAD)).isoformat()
+
     for league, url in BETEXPLORER_URLS.items():
         if not url:
             continue
@@ -507,39 +413,52 @@ def main() -> None:
         league_rows: list[dict[str, Any]] = []
         for target_url in targets:
             try:
-                league_rows.extend(fetch_betexplorer_league(league, target_url))
+                league_rows.extend(fetch_betexplorer_league(league, target_url, is_fixture=False))
             except Exception as exc:
                 print(f"[WARN] BetExplorer {league} ({target_url}): {exc}")
         if league_rows:
             all_finished.extend(league_rows)
             scraped_leagues.add(league)
-            print(f"[OK] BetExplorer {league}: {len(league_rows)} meczów")
+
+        try:
+            fx = fetch_betexplorer_league(league, _fixtures_url(url), is_fixture=True)
+            upcoming_eu.extend([r for r in fx if today.isoformat() <= r["date"] <= max_ahead_str])
+        except Exception as exc:
+            print(f"[WARN] BetExplorer fixtures {league}: {exc}")
 
     if all_finished:
         _merge_history_by_year(all_finished)
-        _sync_master_csv_and_xlsx(all_finished)
+        if os.environ.get("SYNC_MASTER_CSV", "0") == "1":
+            _sync_master_csv_and_xlsx(all_finished)
+
+    # Terminarz na 7 dni naprzód (NHL z API + Europa z fixtures / zachowane wpisy)
+    nhl_window: list[dict[str, Any]] = []
+    for offset in range(-1, FIXTURES_DAYS_AHEAD + 1):
+        d_str = (today + timedelta(days=offset)).isoformat()
+        try:
+            fin_n, up_n = fetch_nhl_day(d_str)
+            nhl_window.extend(up_n + fin_n)
+        except Exception as exc:
+            print(f"[WARN] NHL window {d_str}: {exc}")
 
     existing_daily = _load_existing(DAILY_PATH)
-    preserved_manual = [
+    preserved_eu = [
         {**r, "league": _canonical_league(r.get("league", ""))}
         for r in existing_daily
         if str(r.get("league", "")).strip().upper() != "NHL"
         and _canonical_league(r.get("league", "")) not in scraped_leagues
     ]
-    if not preserved_manual:
-        preserved_manual = TODAY_EU_MATCHES
 
-    nhl_today: list[dict[str, Any]] = []
-    try:
-        fin_n, up_n = fetch_nhl_day(today_str)
-        nhl_today = up_n + fin_n
-    except Exception as exc:
-        print(f"[WARN] NHL daily {today_str}: {exc}")
+    by_key: dict[tuple[str, str, str, str], dict[str, Any]] = {}
+    for r in preserved_eu + upcoming_eu + nhl_window:
+        lg = _canonical_league(r.get("league", ""))
+        key = (str(r.get("date", "")), lg, str(r.get("home_team", "")), str(r.get("away_team", "")))
+        by_key[key] = {**r, "league": lg}
 
-    merged_daily = preserved_manual + nhl_today
+    merged_daily = sorted(by_key.values(), key=lambda x: (x["date"], x["league"], x["home_team"]))
     if merged_daily:
         _save_rows(DAILY_PATH, merged_daily)
-        print(f"[OK] {DAILY_PATH.name}: {len(merged_daily)} meczów")
+        print(f"[OK] {DAILY_PATH.name}: {len(merged_daily)} meczów (okno do {max_ahead_str})")
 
 
 if __name__ == "__main__":
