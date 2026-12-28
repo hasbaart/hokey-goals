@@ -16,6 +16,15 @@ DAILY_PATH = DATA_DIR / "daily_matches.csv"
 REGISTRY_PATH = DATA_DIR / "leagues_registry.csv"
 RESULTS_LOG_PATH = DATA_DIR / "results_log.csv"
 
+MASTER_CSV_CANDIDATES = [
+    DATA_DIR / "hockey_matches_europe_master.csv",
+    ROOT / "hockey_matches_europe_master.csv",
+]
+REPO_XLSX_CANDIDATES = [
+    DATA_DIR / "hockey_league_model_europe_repo.xlsx",
+    ROOT / "hockey_league_model_europe_repo.xlsx",
+]
+
 NHL_ABBREV_MAP: dict[str, str] = {
     "ANA": "Anaheim Ducks",
     "ARI": "Arizona Coyotes",
@@ -61,17 +70,22 @@ TEAM_DISPLAY_ALIASES: dict[str, str] = {
 }
 
 LEAGUE_ALIASES: dict[str, str] = {
+    "czechy": "Czechy 1",
     "czechy 1": "Czechy 1",
     "extraliga": "Czechy 1",
     "tipsport extraliga": "Czechy 1",
     "czechy 2": "Czechy 2",
     "1. liga": "Czechy 2",
     "chance liga": "Czechy 2",
+    "slowacja": "Slowacja 1",
+    "słowacja": "Slowacja 1",
     "slowacja 1": "Slowacja 1",
     "tipos extraliga": "Slowacja 1",
     "tipsport liga": "Slowacja 1",
     "slowacja 2": "Slowacja 2",
-    "shl": "Slowacja 2",
+    "shl": "Szwecja",
+    "szwecja": "Szwecja",
+    "finlandia": "Finlandia 1",
     "finlandia 1": "Finlandia 1",
     "liiga": "Finlandia 1",
     "finlandia 2": "Finlandia 2",
@@ -98,6 +112,13 @@ LEAGUE_ALIASES: dict[str, str] = {
     "pro hokey ligasy": "Kazachstan",
     "nhl": "NHL",
 }
+
+
+def _first_existing(candidates: list[Path]) -> Path | None:
+    for p in candidates:
+        if p.exists():
+            return p
+    return None
 
 
 def _strip_accents(text: str) -> str:
@@ -131,8 +152,33 @@ def _norm_team(name: str) -> str:
 
 
 def _season_start_year(dt: pd.Timestamp) -> int:
-    # Sezon hokejowy zaczyna się zwykle jesienią (lipiec-grudzień -> rok startu, styczeń-czerwiec -> rok-1)
     return dt.year if dt.month >= 7 else dt.year - 1
+
+
+def _normalize_matches_df(df: pd.DataFrame, default_season: int | None = None) -> pd.DataFrame:
+    if df.empty:
+        return df
+    out = df.copy()
+    out["date_dt"] = pd.to_datetime(out["date"], errors="coerce")
+    out["home_goals_num"] = pd.to_numeric(out["home_goals"], errors="coerce")
+    out["away_goals_num"] = pd.to_numeric(out["away_goals"], errors="coerce")
+
+    if "total_goals" not in out.columns:
+        out["total_goals"] = out["home_goals_num"] + out["away_goals_num"]
+    if "reg_total_goals" not in out.columns and "finish_type" in out.columns:
+        ot_so = out["finish_type"].astype(str).str.upper().isin(["OT", "SO"])
+        out["reg_total_goals"] = (out["total_goals"] - 1).where(ot_so, out["total_goals"])
+
+    out["league_canon"] = out["league"].map(_norm_league)
+    out["home_display"] = out["home_team"].map(display_team_name)
+    out["away_display"] = out["away_team"].map(display_team_name)
+    out["home_norm"] = out["home_team"].map(_norm_team)
+    out["away_norm"] = out["away_team"].map(_norm_team)
+    out = out.dropna(subset=["date_dt"]).sort_values("date_dt")
+    out["season_key"] = out["date_dt"].map(_season_start_year)
+    if default_season is not None and "season_year" not in out.columns:
+        out["season_year"] = default_season
+    return out
 
 
 @st.cache_data(ttl=3600)
@@ -150,13 +196,29 @@ def load_registry() -> pd.DataFrame:
 @st.cache_data(ttl=3600)
 def load_history(years: tuple[int, ...] = (2022, 2023, 2024, 2025, 2026)) -> pd.DataFrame:
     frames: list[pd.DataFrame] = []
+
+    master_csv = _first_existing(MASTER_CSV_CANDIDATES)
+    if master_csv is not None:
+        tmp = pd.read_csv(master_csv, low_memory=False)
+        tmp["source_file"] = master_csv.name
+        frames.append(tmp)
+
     if MATCHES_DIR.exists():
         for y in years:
             p = MATCHES_DIR / f"hockey_matches_{y}.csv"
             if p.exists():
                 tmp = pd.read_csv(p, low_memory=False)
                 tmp["season_year"] = y
+                tmp["source_file"] = p.name
                 frames.append(tmp)
+
+    if not frames:
+        repo_xlsx = _first_existing(REPO_XLSX_CANDIDATES)
+        if repo_xlsx is not None:
+            tmp = pd.read_excel(repo_xlsx, sheet_name="Mecze")
+            tmp["source_file"] = repo_xlsx.name
+            frames.append(tmp)
+
     if not frames:
         return pd.DataFrame(
             columns=[
@@ -168,21 +230,31 @@ def load_history(years: tuple[int, ...] = (2022, 2023, 2024, 2025, 2026)) -> pd.
                 "home_goals",
                 "away_goals",
                 "game_state",
-                "season_year",
             ]
         )
-    df = pd.concat(frames, ignore_index=True)
-    df["date_dt"] = pd.to_datetime(df["date"], errors="coerce")
-    df["home_goals_num"] = pd.to_numeric(df["home_goals"], errors="coerce")
-    df["away_goals_num"] = pd.to_numeric(df["away_goals"], errors="coerce")
-    df["league_canon"] = df["league"].map(_norm_league)
-    df["home_display"] = df["home_team"].map(display_team_name)
-    df["away_display"] = df["away_team"].map(display_team_name)
-    df["home_norm"] = df["home_team"].map(_norm_team)
-    df["away_norm"] = df["away_team"].map(_norm_team)
-    df = df.dropna(subset=["date_dt"]).sort_values("date_dt")
-    df["season_key"] = df["date_dt"].map(_season_start_year)
-    return df
+
+    combined = pd.concat(frames, ignore_index=True)
+    norm = _normalize_matches_df(combined)
+    norm["date_key"] = norm["date_dt"].dt.strftime("%Y-%m-%d")
+    norm = norm.drop_duplicates(
+        subset=["date_key", "league_canon", "home_norm", "away_norm"],
+        keep="first",
+    )
+    return norm.sort_values("date_dt").reset_index(drop=True)
+
+
+@st.cache_data(ttl=3600)
+def load_repo_workbook_sheets() -> dict[str, pd.DataFrame]:
+    repo_xlsx = _first_existing(REPO_XLSX_CANDIDATES)
+    if repo_xlsx is None:
+        return {}
+    xl = pd.ExcelFile(repo_xlsx)
+    wanted = [
+        s
+        for s in ("Podsumowanie_Lig", "Audyt_Szwecja", "Dzis_28_12_Analiza", "Tabela_Szwecja")
+        if s in xl.sheet_names
+    ]
+    return {name: xl.parse(name) for name in wanted}
 
 
 @st.cache_data(ttl=300)
@@ -267,11 +339,7 @@ def venue_split_stats(
     season_yr = _season_start_year(target_dt)
 
     valid = league_hist.dropna(subset=["home_goals_num", "away_goals_num"])
-    if side == "home":
-        side_df = valid[valid["home_norm"] == tn]
-    else:
-        side_df = valid[valid["away_norm"] == tn]
-
+    side_df = valid[valid["home_norm"] == tn] if side == "home" else valid[valid["away_norm"] == tn]
     if side_df.empty:
         return {"season": empty, "last_n": empty}
 
@@ -364,12 +432,8 @@ def h2h_at_home_summary(
     view = pd.DataFrame(
         {
             "date": sub["date"],
-            "home_team": (
-                sub["home_display"] if "home_display" in sub.columns else sub["home_team"].map(display_team_name)
-            ),
-            "away_team": (
-                sub["away_display"] if "away_display" in sub.columns else sub["away_team"].map(display_team_name)
-            ),
+            "home_team": sub["home_display"],
+            "away_team": sub["away_display"],
             "wynik": [f"{int(hg)}:{int(ag)}" for hg, ag in zip(sub["home_goals_num"], sub["away_goals_num"])],
             "suma": (sub["home_goals_num"] + sub["away_goals_num"]).astype(int),
         }
@@ -423,7 +487,9 @@ def append_coupon_log(coupon_rows: list[dict[str, object]], ako: float, stake: f
             )
 
 
-def _fmt_stats(stats: tuple[float | None, float | None, float | None, int], label_empty: str = "brak danych") -> tuple[str, str]:
+def _fmt_stats(
+    stats: tuple[float | None, float | None, float | None, int], label_empty: str = "brak danych"
+) -> tuple[str, str]:
     gf, ga, tot, n = stats
     if gf is None or ga is None or tot is None:
         return "—", label_empty
@@ -437,6 +503,7 @@ def main() -> None:
     registry = load_registry()
     hist = load_history()
     daily = load_daily()
+    sheets = load_repo_workbook_sheets()
 
     if "coupon" not in st.session_state:
         st.session_state.coupon = []
@@ -446,18 +513,23 @@ def main() -> None:
         if "league_canon" in registry.columns and not registry.empty
         else []
     )
+    leagues_from_hist = (
+        hist["league_canon"].dropna().astype(str).tolist()
+        if "league_canon" in hist.columns and not hist.empty
+        else []
+    )
     leagues_from_daily = (
         daily["league_canon"].dropna().astype(str).tolist()
         if "league_canon" in daily.columns and not daily.empty
         else []
     )
-    league_options = list(dict.fromkeys(leagues_from_reg + leagues_from_daily)) or ["NHL"]
+    league_options = list(dict.fromkeys(leagues_from_hist + leagues_from_reg + leagues_from_daily)) or ["NHL"]
 
     with st.sidebar:
         st.header("Liga i filtry")
         selected_league = st.selectbox("Liga", league_options)
-        prior_strength = st.slider("Siła ściągania do ligi (prior)", min_value=2.0, max_value=30.0, value=12.0, step=1.0)
-        h2h_weight = st.slider("Waga H2H u gospodarza w sygnale", min_value=0.0, max_value=0.40, value=0.15, step=0.05)
+        prior_strength = st.slider("Siła ściągania do ligi (prior)", 2.0, 30.0, 12.0, 1.0)
+        h2h_weight = st.slider("Waga H2H u gospodarza w sygnale", 0.0, 0.40, 0.15, 0.05)
 
         daily_filtered = (
             daily[daily["league_canon"].astype(str) == selected_league]
@@ -468,7 +540,14 @@ def main() -> None:
             f"{display_team_name(r['home_team'])} vs {display_team_name(r['away_team'])}"
             for _, r in daily_filtered.iterrows()
         ]
-        st.text_area("Lista na dziś", value="\n".join(today_pairs[:20]), height=160)
+        st.text_area("Lista na dziś", value="\n".join(today_pairs[:20]), height=140)
+
+        master_used = _first_existing(MASTER_CSV_CANDIDATES)
+        xlsx_used = _first_existing(REPO_XLSX_CANDIDATES)
+        st.caption(
+            f"Master CSV: {master_used.name if master_used else 'brak'} • "
+            f"XLSX: {xlsx_used.name if xlsx_used else 'brak'}"
+        )
 
     league_hist = (
         hist[hist["league_canon"].astype(str) == selected_league]
@@ -493,6 +572,15 @@ def main() -> None:
     with col_left:
         st.subheader("Mecz dnia")
 
+        teams_pool = sorted(
+            list(
+                dict.fromkeys(
+                    (league_hist["home_display"].dropna().astype(str).tolist() if not league_hist.empty else [])
+                    + (league_hist["away_display"].dropna().astype(str).tolist() if not league_hist.empty else [])
+                )
+            )
+        )
+
         if match_choices:
             match_labels = list(match_choices.keys())
             picked_label = st.selectbox(
@@ -503,31 +591,21 @@ def main() -> None:
             )
             home_team, away_team, match_date = match_choices[picked_label]
         else:
-            st.warning("Brak dzisiejszych meczów w pliku dla wybranej ligi.")
-            teams_pool = sorted(
-                list(
-                    dict.fromkeys(
-                        (league_hist["home_display"].dropna().astype(str).tolist() if not league_hist.empty else [])
-                        + (league_hist["away_display"].dropna().astype(str).tolist() if not league_hist.empty else [])
-                    )
-                )
-            )
-            home_team = teams_pool[0] if teams_pool else "Home"
-            away_team = teams_pool[1] if len(teams_pool) > 1 else home_team
-            match_date = datetime.today().strftime("%Y-%m-%d")
+            st.info("Brak wpisu w daily_matches.csv — wybierz pary ręcznie z archiwum ligi.")
+            c_h, c_a, c_d = st.columns(3)
+            home_team = c_h.selectbox("Gospodarze", teams_pool, index=0 if teams_pool else None)
+            away_default = 1 if len(teams_pool) > 1 else 0
+            away_team = c_a.selectbox("Goście", teams_pool, index=away_default if teams_pool else None)
+            match_date = c_d.text_input("Data", value=datetime.today().strftime("%Y-%m-%d"))
 
         st.caption(
             f"Liga: {selected_league}  •  Data: {match_date}  •  Średnia ligowa (na drużynę): {league_team_avg:.2f} GF"
         )
 
-        # L10 w lidze
         h_l10 = league_last_n_stats(league_hist, home_team, last_n=10)
         a_l10 = league_last_n_stats(league_hist, away_team, last_n=10)
-
-        # Split dom/wyjazd: sezon + L10
         h_home_split = venue_split_stats(league_hist, home_team, "home", match_date, last_n=10)
         a_away_split = venue_split_stats(league_hist, away_team, "away", match_date, last_n=10)
-
         h_rest, h_b2b = team_rest_days(league_hist, home_team, match_date)
         a_rest, a_b2b = team_rest_days(league_hist, away_team, match_date)
 
@@ -561,7 +639,7 @@ def main() -> None:
             h2h_stats, h2h_df, h2h_scope = h2h_at_home_summary(hist, home_team, away_team, limit=10)
 
         if int(h2h_stats["games"] or 0) == 0:
-            st.caption("Brak meczów H2H w załadowanym archiwum (do uzupełnienia backfill NHL 2022–2026).")
+            st.caption("Brak meczów H2H w załadowanym archiwum.")
         else:
             st.caption(f"Źródło: {h2h_scope}  •  Wyniki (suma): {h2h_stats['goals_seq']}")
             h1, h2, h3 = st.columns(3)
@@ -570,7 +648,6 @@ def main() -> None:
             h3.metric(f"GF {away_team} (H2H)", f"{float(h2h_stats['away_gf_avg']):.2f}", "u gospodarza")
             st.dataframe(h2h_df, use_container_width=True, hide_index=True)
 
-        # Sygnał łączony ze ściąganiem do średniej ligi
         h_l10_gf, h_l10_ga, _, h_l10_n = h_l10
         a_l10_gf, a_l10_ga, _, a_l10_n = a_l10
         hs_gf, hs_ga, _, hs_n = h_home_split["season"]
@@ -685,6 +762,11 @@ def main() -> None:
             if b2.button("Wyczyść kupon"):
                 st.session_state.coupon = []
                 st.rerun()
+
+        if sheets:
+            with st.expander("Audyt / tabele z XLSX"):
+                sheet_name = st.selectbox("Arkusz", list(sheets.keys()))
+                st.dataframe(sheets[sheet_name], use_container_width=True, hide_index=True)
 
 
 if __name__ == "__main__":
