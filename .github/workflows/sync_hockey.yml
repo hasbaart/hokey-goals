@@ -10,6 +10,10 @@ on:
         description: "Opcjonalny backfill sezonów NHL, np. 20222023,20232024,20242025,20252026,20262027"
         required: false
         default: ""
+      days_ahead:
+        description: "Ile dni terminarza naprzód pobierać (domyślnie 7)"
+        required: false
+        default: "7"
   schedule:
     - cron: "0 10 * * *"
 permissions:
@@ -22,10 +26,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests beautifulsoup4 pandas openpyxl
+      - run: pip install -r requirements.txt
       - env:
           HISTORY_YEARS: ${{ inputs.history_years }}
           NHL_BACKFILL_SEASONS: ${{ inputs.nhl_seasons }}
+          FIXTURES_DAYS_AHEAD: ${{ inputs.days_ahead || '7' }}
+          SYNC_MASTER_CSV: "0"
           NHL_GITHUB_URL: ${{ vars.NHL_GITHUB_URL }}
           BE_URL_AUSTRIA: ${{ vars.BE_URL_AUSTRIA }}
           BE_URL_CZECHY_1: ${{ vars.BE_URL_CZECHY_1 }}
@@ -47,11 +53,5 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add \
-            data/hockey/ \
-            data/daily_matches.csv \
-            data/hockey_matches_europe_master.csv \
-            data/hockey_league_model_europe_repo.xlsx \
-            hockey_matches_europe_master.csv \
-            hockey_league_model_europe_repo.xlsx 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "chore: sync hockey csv and repo files" && git push)
+          git add data/hockey/ data/daily_matches.csv || true
+          git diff --cached --quiet || (git commit -m "chore: sync hockey schedule and results" && git push)
