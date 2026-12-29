@@ -288,6 +288,10 @@ date,league,home_team,away_team,home_goals,away_goals,game_state
 2027-01-24,Czechy 1,Olomouc,Mlada Boleslav,,,NS
 2027-01-24,Czechy 1,Trinec,Ceske Budejovice,,,NS
 2027-01-24,Czechy 1,Vitkovice,Kometa Brno,,,NS
+2026-12-29,Finlandia 2,TUTO,K-Vantaa,,,NS
+2026-12-29,Finlandia 2,Hermes,RoKi,,,NS
+2026-12-29,Finlandia 2,Kiekko-Pojat,IPK,,,NS
+2026-12-29,Finlandia 2,Kettera,Pyry,,,NS
 date,league,home_team,away_team,home_goals,away_goals,game_state
 2026-12-27,Niemcy,Wolfsburg,Eisbaren Berlin,5,7,FINAL
 2026-12-27,Niemcy,Augsburg,Nurnberg,4,5,FINAL
@@ -382,7 +386,3 @@ date,league,home_team,away_team,home_goals,away_goals,game_state
 2026-12-28,Szwecja,Rogle,Farjestad,3,2,FINAL
 2026-12-28,Szwecja,Timra,Skelleftea,3,6,FINAL
 2026-12-28,Szwecja,Vaxjo,Brynas,2,3,FINAL
-2026-12-29,Finlandia 2,TUTO,K-Vantaa,,,NS
-2026-12-29,Finlandia 2,Hermes,RoKi,,,NS
-2026-12-29,Finlandia 2,Kiekko-Pojat,IPK,,,NS
-2026-12-29,Finlandia 2,Kettera,Pyry,,,NS
