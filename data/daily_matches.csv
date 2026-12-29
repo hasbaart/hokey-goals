@@ -330,3 +330,41 @@ date,league,home_team,away_team,home_goals,away_goals,game_state
 2026-08-23,Niemcy,Eisbaren Berlin,Augsburg,7,0,FINAL
 2026-01-27,Niemcy,Augsburg,Eisbaren Berlin,2,1,FINAL
 2026-01-04,Niemcy,Eisbaren Berlin,Augsburg,6,3,FINAL
+date,league,home_team,away_team,home_goals,away_goals,game_state
+2026-12-28,Austria,Graz,HK Olimpija,4,2,FINAL
+2026-12-28,Austria,Fehervar AV19,Ferencvaros,4,3,FINAL
+2026-12-28,Austria,Innsbruck,Vorarlberg,5,2,FINAL
+2026-12-28,Austria,Villach,Vienna,0,6,FINAL
+2026-12-28,Austria,Bolzano,Salzburg,3,2,FINAL
+2026-12-28,Austria,Milano,Valpusteria,2,3,FINAL
+2026-12-28,Czechy 1,Ceske Budejovice,Litvinov,5,2,FINAL
+2026-12-28,Czechy 1,Plzen,Mountfield HK,2,1,FINAL
+2026-12-28,Czechy 1,Vitkovice,Mlada Boleslav,0,3,FINAL
+2026-12-28,Czechy 1,Kladno,Olomouc,4,7,FINAL
+2026-12-28,Czechy 1,Kometa Brno,Pardubice,5,2,FINAL
+2026-12-28,Czechy 1,Liberec,Trinec,4,2,FINAL
+2026-12-28,Czechy 1,Sparta Prague,Karlovy Vary,4,1,FINAL
+2026-12-28,Dania,Odense,Herning,2,5,FINAL
+2026-12-28,Dania,Sonderjyske,Esbjerg,1,2,FINAL
+2026-12-28,Dania,Frederikshavn,Aalborg,5,2,FINAL
+2026-12-28,Dania,Rodovre,Rungsted,2,6,FINAL
+2026-12-28,Finlandia 1,Kiekko-Espoo,Tappara,3,6,FINAL
+2026-12-28,Finlandia 1,JYP,IFK Helsinki,3,2,FINAL
+2026-12-28,Finlandia 1,KooKoo,Karpat,1,2,FINAL
+2026-12-28,Finlandia 1,Lukko,KalPa,2,5,FINAL
+2026-12-28,Finlandia 1,SaiPa,Pelicans,3,2,FINAL
+2026-12-28,Norwegia,Narvik,Stavanger,2,3,FINAL
+2026-12-28,Norwegia,Nidaros,Lillehammer,4,1,FINAL
+2026-12-28,Norwegia,Ringerike,Stjernen,2,5,FINAL
+2026-12-28,Norwegia,Frisk Asker,Storhamar,0,3,FINAL
+2026-12-28,Slowacja 1,B. Bystrica,Slovan Bratislava,1,2,FINAL
+2026-12-28,Slowacja 1,Michalovce,Poprad,1,2,FINAL
+2026-12-28,Slowacja 1,Spisska Nova Ves,Kosice,0,3,FINAL
+2026-12-28,Slowacja 1,L. Mikulas,Presov,2,1,FINAL
+2026-12-28,Slowacja 1,Trencin,Nitra,2,1,FINAL
+2026-12-28,Szwecja,Djurgarden,HV 71,6,2,FINAL
+2026-12-28,Szwecja,IF Bjorkloven,Malmo,3,5,FINAL
+2026-12-28,Szwecja,Linkoping,Lulea,0,3,FINAL
+2026-12-28,Szwecja,Rogle,Farjestad,3,2,FINAL
+2026-12-28,Szwecja,Timra,Skelleftea,3,6,FINAL
+2026-12-28,Szwecja,Vaxjo,Brynas,2,3,FINAL
