@@ -1,58 +1,114 @@
 date,league,home_team,away_team,home_goals,away_goals,game_state
-2026-12-27,NHL,ANA,COL,4,3,OFF
-2026-12-27,NHL,CBJ,EDM,3,4,OFF
-2026-12-27,NHL,CHI,PHI,3,1,OFF
-2026-12-27,NHL,MTL,DAL,3,2,OFF
-2026-12-27,NHL,NJD,BOS,1,4,OFF
-2026-12-27,NHL,NYI,OTT,2,1,OFF
-2026-12-27,NHL,STL,NYR,2,4,OFF
-2026-12-28,Austria,Bolzano,Salzburg,,,NS
-2026-12-28,Austria,Fehervar AV19,Ferencvaros,,,NS
-2026-12-28,Austria,Graz,HK Olimpija,,,NS
-2026-12-28,Austria,Innsbruck,Vorarlberg,,,NS
-2026-12-28,Austria,Milano,Valpusteria,,,NS
-2026-12-28,Austria,Villach,Vienna,,,NS
-2026-12-28,Czechy 1,Ceske Budejovice,Litvinov,,,NS
-2026-12-28,Czechy 1,Kladno,Olomouc,,,NS
-2026-12-28,Czechy 1,Kometa Brno,Pardubice,,,NS
-2026-12-28,Czechy 1,Liberec,Trinec,,,NS
-2026-12-28,Czechy 1,Plzen,Mountfield HK,,,NS
-2026-12-28,Czechy 1,Sparta Prague,Karlovy Vary,,,NS
-2026-12-28,Czechy 1,Vitkovice,Mlada Boleslav,,,NS
-2026-12-28,Dania,Frederikshavn,Aalborg,,,NS
-2026-12-28,Dania,Odense,Herning,,,NS
-2026-12-28,Dania,Rodovre,Rungsted,,,NS
-2026-12-28,Dania,Sonderjyske,Esbjerg,,,NS
-2026-12-28,Finlandia 1,JYP,IFK Helsinki,,,NS
-2026-12-28,Finlandia 1,KooKoo,Karpat,,,NS
-2026-12-28,Finlandia 1,Lukko,KalPa,,,NS
-2026-12-28,Finlandia 1,SaiPa,Pelicans,,,NS
-2026-12-28,NHL,BUF,DET,,,FUT
-2026-12-28,NHL,CAR,TBL,,,FUT
-2026-12-28,NHL,FLA,NSH,,,FUT
-2026-12-28,NHL,MIN,VGK,3,1,LIVE
-2026-12-28,NHL,VAN,LAK,,,FUT
-2026-12-28,NHL,WPG,SJS,,,FUT
-2026-12-28,NHL,WSH,EDM,,,FUT
-2026-12-28,Norwegia,Frisk Asker,Storhamar,,,NS
-2026-12-28,Norwegia,Narvik,Stavanger,,,NS
-2026-12-28,Norwegia,Nidaros,Lillehammer,,,NS
-2026-12-28,Norwegia,Ringerike,Stjernen,,,NS
-2026-12-28,Slowacja 1,B. Bystrica,Slovan Bratislava,,,NS
-2026-12-28,Slowacja 1,L. Mikulas,Presov,,,NS
-2026-12-28,Slowacja 1,Michalovce,Poprad,,,NS
-2026-12-28,Slowacja 1,Spisska Nova Ves,Kosice,,,NS
-2026-12-28,Slowacja 1,Trencin,Nitra,,,NS
-2026-12-28,Szwecja,Djurgarden,HV 71,,,NS
-2026-12-28,Szwecja,IF Bjorkloven,Malmo,,,NS
-2026-12-28,Szwecja,Linkoping,Lulea,,,NS
-2026-12-28,Szwecja,Rogle,Farjestad,,,NS
-2026-12-28,Szwecja,Timra,Skelleftea,,,NS
-2026-12-28,Szwecja,Vaxjo,Brynas,,,NS
+2026-01-04,Niemcy,Eisbaren Berlin,Augsburg,6,3,FINAL
+2026-01-27,Niemcy,Augsburg,Eisbaren Berlin,2,1,FINAL
+2026-08-23,Niemcy,Eisbaren Berlin,Augsburg,7,0,FINAL
+2026-09-18,Niemcy,Nurnberg,Augsburg,4,1,FINAL
+2026-09-20,Niemcy,Augsburg,Schwenninger,7,3,FINAL
+2026-09-24,Niemcy,Iserlohn,Augsburg,2,3,FINAL
+2026-09-27,Niemcy,Augsburg,Koeln,4,6,FINAL
+2026-10-02,Niemcy,Augsburg,Wolfsburg,5,2,FINAL
+2026-10-04,Niemcy,Munchen,Augsburg,4,2,FINAL
+2026-10-09,Niemcy,Augsburg,Bremerhaven,3,0,FINAL
+2026-10-09,Niemcy,Eisbaren Berlin,Wolfsburg,5,0,FINAL
+2026-10-11,Niemcy,Bremerhaven,Eisbaren Berlin,0,3,FINAL
+2026-10-11,Niemcy,Krefeld,Augsburg,1,2,FINAL
+2026-10-16,Niemcy,Augsburg,Mannheim,3,6,FINAL
+2026-10-16,Niemcy,Eisbaren Berlin,Munchen,3,4,FINAL
+2026-10-18,Niemcy,Ingolstadt,Augsburg,6,3,FINAL
+2026-10-18,Niemcy,Krefeld,Eisbaren Berlin,0,4,FINAL
+2026-10-23,Niemcy,Eisbaren Berlin,Augsburg,2,1,FINAL
+2026-10-25,Niemcy,Augsburg,Straubing,2,4,FINAL
+2026-10-25,Niemcy,Schwenninger,Eisbaren Berlin,1,4,FINAL
+2026-10-29,Niemcy,Augsburg,Frankfurt Lowen,3,2,FINAL
+2026-10-30,Niemcy,Ingolstadt,Eisbaren Berlin,3,5,FINAL
+2026-11-01,Niemcy,Eisbaren Berlin,Mannheim,1,3,FINAL
+2026-11-01,Niemcy,Wolfsburg,Augsburg,0,4,FINAL
+2026-11-13,Niemcy,Augsburg,Munchen,4,5,FINAL
+2026-11-13,Niemcy,Wolfsburg,Eisbaren Berlin,4,3,FINAL
+2026-11-15,Niemcy,Bremerhaven,Augsburg,5,2,FINAL
+2026-11-15,Niemcy,Eisbaren Berlin,Schwenninger,2,4,FINAL
+2026-11-20,Niemcy,Augsburg,Nurnberg,5,4,FINAL
+2026-11-20,Niemcy,Eisbaren Berlin,Ingolstadt,5,3,FINAL
+2026-11-22,Niemcy,Schwenninger,Augsburg,4,5,FINAL
+2026-11-22,Niemcy,Straubing,Eisbaren Berlin,4,6,FINAL
+2026-11-24,Niemcy,Augsburg,Krefeld,5,1,FINAL
+2026-11-24,Niemcy,Eisbaren Berlin,Frankfurt Lowen,7,1,FINAL
+2026-11-27,Niemcy,Augsburg,Eisbaren Berlin,2,6,FINAL
+2026-11-29,Niemcy,Eisbaren Berlin,Bremerhaven,2,1,FINAL
+2026-11-29,Niemcy,Mannheim,Augsburg,1,3,FINAL
+2026-12-03,Niemcy,Straubing,Augsburg,1,4,FINAL
+2026-12-04,Niemcy,Nurnberg,Eisbaren Berlin,3,2,FINAL
+2026-12-06,Niemcy,Augsburg,Ingolstadt,2,1,FINAL
+2026-12-06,Niemcy,Eisbaren Berlin,Koeln,1,4,FINAL
+2026-12-09,Niemcy,Eisbaren Berlin,Iserlohn,3,2,FINAL
+2026-12-09,Niemcy,Frankfurt Lowen,Augsburg,5,4,FINAL
+2026-12-11,Niemcy,Koeln,Augsburg,8,3,FINAL
+2026-12-11,Niemcy,Munchen,Eisbaren Berlin,5,2,FINAL
+2026-12-13,Niemcy,Augsburg,Iserlohn,5,3,FINAL
+2026-12-13,Niemcy,Eisbaren Berlin,Krefeld,3,2,FINAL
+2026-12-18,Niemcy,Augsburg,Krefeld,2,1,FINAL
+2026-12-18,Niemcy,Eisbaren Berlin,Nurnberg,4,1,FINAL
+2026-12-20,Niemcy,Augsburg,Bremerhaven,3,2,FINAL
+2026-12-20,Niemcy,Eisbaren Berlin,Ingolstadt,3,4,FINAL
+2026-12-23,Niemcy,Iserlohn,Eisbaren Berlin,2,3,FINAL
+2026-12-23,Niemcy,Koeln,Augsburg,1,4,FINAL
+2026-12-27,Niemcy,Augsburg,Nurnberg,4,5,FINAL
+2026-12-27,Niemcy,Wolfsburg,Eisbaren Berlin,5,7,FINAL
+2026-12-28,Austria,Bolzano,Salzburg,3,2,FINAL
+2026-12-28,Austria,Fehervar AV19,Ferencvaros,4,3,FINAL
+2026-12-28,Austria,Graz,HK Olimpija,4,2,FINAL
+2026-12-28,Austria,Innsbruck,Vorarlberg,5,2,FINAL
+2026-12-28,Austria,Milano,Valpusteria,2,3,FINAL
+2026-12-28,Austria,Villach,Vienna,0,6,FINAL
+2026-12-28,Czechy 1,Ceske Budejovice,Litvinov,5,2,FINAL
+2026-12-28,Czechy 1,Kladno,Olomouc,4,7,FINAL
+2026-12-28,Czechy 1,Kometa Brno,Pardubice,5,2,FINAL
+2026-12-28,Czechy 1,Liberec,Trinec,4,2,FINAL
+2026-12-28,Czechy 1,Plzen,Mountfield HK,2,1,FINAL
+2026-12-28,Czechy 1,Sparta Prague,Karlovy Vary,4,1,FINAL
+2026-12-28,Czechy 1,Vitkovice,Mlada Boleslav,0,3,FINAL
+2026-12-28,Dania,Frederikshavn,Aalborg,5,2,FINAL
+2026-12-28,Dania,Odense,Herning,2,5,FINAL
+2026-12-28,Dania,Rodovre,Rungsted,2,6,FINAL
+2026-12-28,Dania,Sonderjyske,Esbjerg,1,2,FINAL
+2026-12-28,Finlandia 1,JYP,IFK Helsinki,3,2,FINAL
+2026-12-28,Finlandia 1,Kiekko-Espoo,Tappara,3,6,FINAL
+2026-12-28,Finlandia 1,KooKoo,Karpat,1,2,FINAL
+2026-12-28,Finlandia 1,Lukko,KalPa,2,5,FINAL
+2026-12-28,Finlandia 1,SaiPa,Pelicans,3,2,FINAL
+2026-12-28,NHL,BUF,DET,2,6,OFF
+2026-12-28,NHL,CAR,TBL,6,2,OFF
+2026-12-28,NHL,FLA,NSH,3,2,OFF
+2026-12-28,NHL,MIN,VGK,4,3,OFF
+2026-12-28,NHL,VAN,LAK,2,3,OFF
+2026-12-28,NHL,WPG,SJS,0,5,OFF
+2026-12-28,NHL,WSH,EDM,4,2,OFF
+2026-12-28,Norwegia,Frisk Asker,Storhamar,0,3,FINAL
+2026-12-28,Norwegia,Narvik,Stavanger,2,3,FINAL
+2026-12-28,Norwegia,Nidaros,Lillehammer,4,1,FINAL
+2026-12-28,Norwegia,Ringerike,Stjernen,2,5,FINAL
+2026-12-28,Slowacja 1,B. Bystrica,Slovan Bratislava,1,2,FINAL
+2026-12-28,Slowacja 1,L. Mikulas,Presov,2,1,FINAL
+2026-12-28,Slowacja 1,Michalovce,Poprad,1,2,FINAL
+2026-12-28,Slowacja 1,Spisska Nova Ves,Kosice,0,3,FINAL
+2026-12-28,Slowacja 1,Trencin,Nitra,2,1,FINAL
+2026-12-28,Szwecja,Djurgarden,HV 71,6,2,FINAL
+2026-12-28,Szwecja,IF Bjorkloven,Malmo,3,5,FINAL
+2026-12-28,Szwecja,Linkoping,Lulea,0,3,FINAL
+2026-12-28,Szwecja,Rogle,Farjestad,3,2,FINAL
+2026-12-28,Szwecja,Timra,Skelleftea,3,6,FINAL
+2026-12-28,Szwecja,Vaxjo,Brynas,2,3,FINAL
 2026-12-28,Szwecja - HockeyEttan Norra,Arlanda,Vasby,,,NS
 2026-12-28,Szwecja - HockeyEttan Norra,Norrtalje,Stromsbro IF,,,NS
 2026-12-28,Szwecja - HockeyEttan Norra,Sollentuna,Vallentuna,,,NS
 2026-12-28,Szwecja - HockeyEttan Norra,Sundsvall,Hudiksvalls,,,NS
+2026-12-29,Czechy 2,Chomutov,Tabor,,,NS
+2026-12-29,Czechy 2,Frydek-Mistek,Przerow,,,NS
+2026-12-29,Czechy 2,Jihlava,Vsetin,,,NS
+2026-12-29,Czechy 2,Pardubice B,Litomerice,,,NS
+2026-12-29,Czechy 2,Slavia Praga,Sokolov,,,NS
+2026-12-29,Czechy 2,Trebic,AZ Hawierzow,,,NS
+2026-12-29,Czechy 2,Zlin,Kolin,,,NS
 2026-12-29,Dania,Aalborg,Frederikshavn,,,NS
 2026-12-29,Dania,Esbjerg,Sonderjyske,,,NS
 2026-12-29,Dania,Herning,Odense,,,NS
@@ -61,6 +117,10 @@ date,league,home_team,away_team,home_goals,away_goals,game_state
 2026-12-29,Finlandia 1,Hameenlinna,TPS Turku,,,NS
 2026-12-29,Finlandia 1,Jokerit,Kiekko-Espoo,,,NS
 2026-12-29,Finlandia 1,Pelicans,KalPa,,,NS
+2026-12-29,Finlandia 2,Hermes,RoKi,,,NS
+2026-12-29,Finlandia 2,Kettera,Pyry,,,NS
+2026-12-29,Finlandia 2,Kiekko-Pojat,IPK,,,NS
+2026-12-29,Finlandia 2,TUTO,K-Vantaa,,,NS
 2026-12-29,NHL,ANA,TOR,,,FUT
 2026-12-29,NHL,CGY,SJS,,,FUT
 2026-12-29,NHL,CHI,VGK,,,FUT
@@ -79,6 +139,13 @@ date,league,home_team,away_team,home_goals,away_goals,game_state
 2026-12-29,Niemcy,Straubing,Wolfsburg,,,NS
 2026-12-29,Szwecja - HockeyEttan Norra,Asploven,Ornskoldsvik,,,NS
 2026-12-29,Szwecja - HockeyEttan Norra,Pitea,Boden,,,NS
+2026-12-29,Szwecja 2,Almtuna,Modo,,,NS
+2026-12-29,Szwecja 2,BIK Karlskoga,Kalmar,,,NS
+2026-12-29,Szwecja 2,Leksand,Vasteras,,,NS
+2026-12-29,Szwecja 2,Oskarshamn,Nybro,,,NS
+2026-12-29,Szwecja 2,Ostersund,Mora,,,NS
+2026-12-29,Szwecja 2,Vimmerby,AIK,,,NS
+2026-12-29,Szwecja 2,Visby-Roma,Sodertalje,,,NS
 2026-12-30,Austria,Black Wings Linz,Villach,,,NS
 2026-12-30,Austria,Ferencvaros,Graz,,,NS
 2026-12-30,Austria,HK Olimpija,Fehervar AV19,,,NS
@@ -110,21 +177,6 @@ date,league,home_team,away_team,home_goals,away_goals,game_state
 2026-12-30,Norwegia,Stjernen,Frisk Asker,,,NS
 2026-12-30,Norwegia,Storhamar,Valerenga,,,NS
 2026-12-30,Slowacja 1,Michalovce,L. Mikulas,,,NS
-2026-12-29,Czechy 2,Zlin,Kolin,,,NS
-2026-12-29,Czechy 2,Jihlava,Vsetin,,,NS
-2026-12-29,Czechy 2,Frydek-Mistek,Przerow,,,NS
-2026-12-29,Czechy 2,Trebic,AZ Hawierzow,,,NS
-2026-12-29,Czechy 2,Chomutov,Tabor,,,NS
-2026-12-29,Czechy 2,Slavia Praga,Sokolov,,,NS
-2026-12-29,Czechy 2,Pardubice B,Litomerice,,,NS
-2026-12-29,Szwecja 2,Leksand,Vasteras,,,NS
-2026-12-29,Szwecja 2,BIK Karlskoga,Kalmar,,,NS
-2026-12-29,Szwecja 2,Oskarshamn,Nybro,,,NS
-2026-12-29,Szwecja 2,Almtuna,Modo,,,NS
-2026-12-29,Szwecja 2,Ostersund,Mora,,,NS
-2026-12-29,Szwecja 2,Vimmerby,AIK,,,NS
-2026-12-29,Szwecja 2,Visby-Roma,Sodertalje,,,NS
-2026-12-30,Szwecja 2,Leksand,Kalmar,,,NS
 2026-12-30,Slowacja 1,Slovan Bratislava,Nitra,,,NS
 2026-12-30,Slowacja 1,Spisska Nova Ves,Poprad,,,NS
 2026-12-30,Slowacja 1,Trencin,Zilina,,,NS
@@ -140,6 +192,7 @@ date,league,home_team,away_team,home_goals,away_goals,game_state
 2026-12-30,Szwecja - HockeyEttan Norra,Jarfalla,Enkoping,,,NS
 2026-12-30,Szwecja - HockeyEttan Norra,Vallentuna,Sollentuna,,,NS
 2026-12-30,Szwecja - HockeyEttan Norra,Vasby,Arlanda,,,NS
+2026-12-30,Szwecja 2,Leksand,Kalmar,,,NS
 2026-12-31,NHL,CBJ,WSH,,,FUT
 2026-12-31,NHL,CGY,WPG,,,FUT
 2026-12-31,NHL,DAL,NYR,,,FUT
@@ -226,6 +279,15 @@ date,league,home_team,away_team,home_goals,away_goals,game_state
 2027-01-05,Finlandia 1,IFK Helsinki,Sport,,,NS
 2027-01-05,Finlandia 1,Ilves,Lukko,,,NS
 2027-01-05,Finlandia 1,SaiPa,KalPa,,,NS
+2027-01-05,NHL,ANA,MIN,,,FUT
+2027-01-05,NHL,BOS,BUF,,,FUT
+2027-01-05,NHL,CAR,STL,,,FUT
+2027-01-05,NHL,CBJ,NYR,,,FUT
+2027-01-05,NHL,CGY,FLA,,,FUT
+2027-01-05,NHL,NSH,EDM,,,FUT
+2027-01-05,NHL,SEA,TBL,,,FUT
+2027-01-05,NHL,UTA,OTT,,,FUT
+2027-01-05,NHL,VAN,NYI,,,FUT
 2027-01-06,Finlandia 1,Jokerit,Pelicans,,,NS
 2027-01-06,Finlandia 1,Lukko,JYP,,,NS
 2027-01-06,Finlandia 1,TPS Turku,Sport,,,NS
@@ -288,101 +350,4 @@ date,league,home_team,away_team,home_goals,away_goals,game_state
 2027-01-24,Czechy 1,Olomouc,Mlada Boleslav,,,NS
 2027-01-24,Czechy 1,Trinec,Ceske Budejovice,,,NS
 2027-01-24,Czechy 1,Vitkovice,Kometa Brno,,,NS
-2026-12-29,Finlandia 2,TUTO,K-Vantaa,,,NS
-2026-12-29,Finlandia 2,Hermes,RoKi,,,NS
-2026-12-29,Finlandia 2,Kiekko-Pojat,IPK,,,NS
-2026-12-29,Finlandia 2,Kettera,Pyry,,,NS
 date,league,home_team,away_team,home_goals,away_goals,game_state
-2026-12-27,Niemcy,Wolfsburg,Eisbaren Berlin,5,7,FINAL
-2026-12-27,Niemcy,Augsburg,Nurnberg,4,5,FINAL
-2026-12-23,Niemcy,Iserlohn,Eisbaren Berlin,2,3,FINAL
-2026-12-23,Niemcy,Koeln,Augsburg,1,4,FINAL
-2026-12-20,Niemcy,Eisbaren Berlin,Ingolstadt,3,4,FINAL
-2026-12-20,Niemcy,Augsburg,Bremerhaven,3,2,FINAL
-2026-12-18,Niemcy,Eisbaren Berlin,Nurnberg,4,1,FINAL
-2026-12-18,Niemcy,Augsburg,Krefeld,2,1,FINAL
-2026-12-13,Niemcy,Eisbaren Berlin,Krefeld,3,2,FINAL
-2026-12-13,Niemcy,Augsburg,Iserlohn,5,3,FINAL
-2026-12-11,Niemcy,Munchen,Eisbaren Berlin,5,2,FINAL
-2026-12-11,Niemcy,Koeln,Augsburg,8,3,FINAL
-2026-12-09,Niemcy,Eisbaren Berlin,Iserlohn,3,2,FINAL
-2026-12-09,Niemcy,Frankfurt Lowen,Augsburg,5,4,FINAL
-2026-12-06,Niemcy,Eisbaren Berlin,Koeln,1,4,FINAL
-2026-12-06,Niemcy,Augsburg,Ingolstadt,2,1,FINAL
-2026-12-04,Niemcy,Nurnberg,Eisbaren Berlin,3,2,FINAL
-2026-12-03,Niemcy,Straubing,Augsburg,1,4,FINAL
-2026-11-29,Niemcy,Eisbaren Berlin,Bremerhaven,2,1,FINAL
-2026-11-29,Niemcy,Mannheim,Augsburg,1,3,FINAL
-2026-11-27,Niemcy,Augsburg,Eisbaren Berlin,2,6,FINAL
-2026-11-24,Niemcy,Eisbaren Berlin,Frankfurt Lowen,7,1,FINAL
-2026-11-24,Niemcy,Augsburg,Krefeld,5,1,FINAL
-2026-11-22,Niemcy,Straubing,Eisbaren Berlin,4,6,FINAL
-2026-11-22,Niemcy,Schwenninger,Augsburg,4,5,FINAL
-2026-11-20,Niemcy,Eisbaren Berlin,Ingolstadt,5,3,FINAL
-2026-11-20,Niemcy,Augsburg,Nurnberg,5,4,FINAL
-2026-11-15,Niemcy,Eisbaren Berlin,Schwenninger,2,4,FINAL
-2026-11-15,Niemcy,Bremerhaven,Augsburg,5,2,FINAL
-2026-11-13,Niemcy,Wolfsburg,Eisbaren Berlin,4,3,FINAL
-2026-11-13,Niemcy,Augsburg,Munchen,4,5,FINAL
-2026-11-01,Niemcy,Eisbaren Berlin,Mannheim,1,3,FINAL
-2026-11-01,Niemcy,Wolfsburg,Augsburg,0,4,FINAL
-2026-10-30,Niemcy,Ingolstadt,Eisbaren Berlin,3,5,FINAL
-2026-10-29,Niemcy,Augsburg,Frankfurt Lowen,3,2,FINAL
-2026-10-25,Niemcy,Schwenninger,Eisbaren Berlin,1,4,FINAL
-2026-10-25,Niemcy,Augsburg,Straubing,2,4,FINAL
-2026-10-23,Niemcy,Eisbaren Berlin,Augsburg,2,1,FINAL
-2026-10-18,Niemcy,Krefeld,Eisbaren Berlin,0,4,FINAL
-2026-10-18,Niemcy,Ingolstadt,Augsburg,6,3,FINAL
-2026-10-16,Niemcy,Eisbaren Berlin,Munchen,3,4,FINAL
-2026-10-16,Niemcy,Augsburg,Mannheim,3,6,FINAL
-2026-10-11,Niemcy,Bremerhaven,Eisbaren Berlin,0,3,FINAL
-2026-10-11,Niemcy,Krefeld,Augsburg,1,2,FINAL
-2026-10-09,Niemcy,Eisbaren Berlin,Wolfsburg,5,0,FINAL
-2026-10-09,Niemcy,Augsburg,Bremerhaven,3,0,FINAL
-2026-10-04,Niemcy,Munchen,Augsburg,4,2,FINAL
-2026-10-02,Niemcy,Augsburg,Wolfsburg,5,2,FINAL
-2026-09-27,Niemcy,Augsburg,Koeln,4,6,FINAL
-2026-09-24,Niemcy,Iserlohn,Augsburg,2,3,FINAL
-2026-09-20,Niemcy,Augsburg,Schwenninger,7,3,FINAL
-2026-09-18,Niemcy,Nurnberg,Augsburg,4,1,FINAL
-2026-08-23,Niemcy,Eisbaren Berlin,Augsburg,7,0,FINAL
-2026-01-27,Niemcy,Augsburg,Eisbaren Berlin,2,1,FINAL
-2026-01-04,Niemcy,Eisbaren Berlin,Augsburg,6,3,FINAL
-date,league,home_team,away_team,home_goals,away_goals,game_state
-2026-12-28,Austria,Graz,HK Olimpija,4,2,FINAL
-2026-12-28,Austria,Fehervar AV19,Ferencvaros,4,3,FINAL
-2026-12-28,Austria,Innsbruck,Vorarlberg,5,2,FINAL
-2026-12-28,Austria,Villach,Vienna,0,6,FINAL
-2026-12-28,Austria,Bolzano,Salzburg,3,2,FINAL
-2026-12-28,Austria,Milano,Valpusteria,2,3,FINAL
-2026-12-28,Czechy 1,Ceske Budejovice,Litvinov,5,2,FINAL
-2026-12-28,Czechy 1,Plzen,Mountfield HK,2,1,FINAL
-2026-12-28,Czechy 1,Vitkovice,Mlada Boleslav,0,3,FINAL
-2026-12-28,Czechy 1,Kladno,Olomouc,4,7,FINAL
-2026-12-28,Czechy 1,Kometa Brno,Pardubice,5,2,FINAL
-2026-12-28,Czechy 1,Liberec,Trinec,4,2,FINAL
-2026-12-28,Czechy 1,Sparta Prague,Karlovy Vary,4,1,FINAL
-2026-12-28,Dania,Odense,Herning,2,5,FINAL
-2026-12-28,Dania,Sonderjyske,Esbjerg,1,2,FINAL
-2026-12-28,Dania,Frederikshavn,Aalborg,5,2,FINAL
-2026-12-28,Dania,Rodovre,Rungsted,2,6,FINAL
-2026-12-28,Finlandia 1,Kiekko-Espoo,Tappara,3,6,FINAL
-2026-12-28,Finlandia 1,JYP,IFK Helsinki,3,2,FINAL
-2026-12-28,Finlandia 1,KooKoo,Karpat,1,2,FINAL
-2026-12-28,Finlandia 1,Lukko,KalPa,2,5,FINAL
-2026-12-28,Finlandia 1,SaiPa,Pelicans,3,2,FINAL
-2026-12-28,Norwegia,Narvik,Stavanger,2,3,FINAL
-2026-12-28,Norwegia,Nidaros,Lillehammer,4,1,FINAL
-2026-12-28,Norwegia,Ringerike,Stjernen,2,5,FINAL
-2026-12-28,Norwegia,Frisk Asker,Storhamar,0,3,FINAL
-2026-12-28,Slowacja 1,B. Bystrica,Slovan Bratislava,1,2,FINAL
-2026-12-28,Slowacja 1,Michalovce,Poprad,1,2,FINAL
-2026-12-28,Slowacja 1,Spisska Nova Ves,Kosice,0,3,FINAL
-2026-12-28,Slowacja 1,L. Mikulas,Presov,2,1,FINAL
-2026-12-28,Slowacja 1,Trencin,Nitra,2,1,FINAL
-2026-12-28,Szwecja,Djurgarden,HV 71,6,2,FINAL
-2026-12-28,Szwecja,IF Bjorkloven,Malmo,3,5,FINAL
-2026-12-28,Szwecja,Linkoping,Lulea,0,3,FINAL
-2026-12-28,Szwecja,Rogle,Farjestad,3,2,FINAL
-2026-12-28,Szwecja,Timra,Skelleftea,3,6,FINAL
-2026-12-28,Szwecja,Vaxjo,Brynas,2,3,FINAL
