@@ -76,13 +76,6 @@ date,league,home_team,away_team,home_goals,away_goals,game_state
 2026-12-28,Finlandia 1,KooKoo,Karpat,1,2,FINAL
 2026-12-28,Finlandia 1,Lukko,KalPa,2,5,FINAL
 2026-12-28,Finlandia 1,SaiPa,Pelicans,3,2,FINAL
-2026-12-28,NHL,BUF,DET,2,6,OFF
-2026-12-28,NHL,CAR,TBL,6,2,OFF
-2026-12-28,NHL,FLA,NSH,3,2,OFF
-2026-12-28,NHL,MIN,VGK,4,3,OFF
-2026-12-28,NHL,VAN,LAK,2,3,OFF
-2026-12-28,NHL,WPG,SJS,0,5,OFF
-2026-12-28,NHL,WSH,EDM,4,2,OFF
 2026-12-28,Norwegia,Frisk Asker,Storhamar,0,3,FINAL
 2026-12-28,Norwegia,Narvik,Stavanger,2,3,FINAL
 2026-12-28,Norwegia,Nidaros,Lillehammer,4,1,FINAL
@@ -121,17 +114,17 @@ date,league,home_team,away_team,home_goals,away_goals,game_state
 2026-12-29,Finlandia 2,Kettera,Pyry,,,NS
 2026-12-29,Finlandia 2,Kiekko-Pojat,IPK,,,NS
 2026-12-29,Finlandia 2,TUTO,K-Vantaa,,,NS
-2026-12-29,NHL,ANA,TOR,,,FUT
-2026-12-29,NHL,CGY,SJS,,,FUT
-2026-12-29,NHL,CHI,VGK,,,FUT
-2026-12-29,NHL,COL,STL,,,FUT
-2026-12-29,NHL,MTL,CBJ,,,FUT
-2026-12-29,NHL,NYR,DET,,,FUT
-2026-12-29,NHL,OTT,DAL,,,FUT
-2026-12-29,NHL,PIT,CAR,,,FUT
-2026-12-29,NHL,SEA,PHI,,,FUT
-2026-12-29,NHL,TBL,NSH,,,FUT
-2026-12-29,NHL,UTA,NJD,,,FUT
+2026-12-29,NHL,ANA,TOR,2,5,OFF
+2026-12-29,NHL,CGY,SJS,5,1,OFF
+2026-12-29,NHL,CHI,VGK,2,5,OFF
+2026-12-29,NHL,COL,STL,5,3,OFF
+2026-12-29,NHL,MTL,CBJ,3,4,OFF
+2026-12-29,NHL,NYR,DET,5,4,OFF
+2026-12-29,NHL,OTT,DAL,5,2,OFF
+2026-12-29,NHL,PIT,CAR,4,7,OFF
+2026-12-29,NHL,SEA,PHI,3,1,OFF
+2026-12-29,NHL,TBL,NSH,4,5,OFF
+2026-12-29,NHL,UTA,NJD,5,2,OFF
 2026-12-29,Niemcy,Eisbaren Berlin,Augsburg,,,NS
 2026-12-29,Niemcy,Koeln,Munchen,,,NS
 2026-12-29,Niemcy,Krefeld,Bremerhaven,,,NS
@@ -169,7 +162,7 @@ date,league,home_team,away_team,home_goals,away_goals,game_state
 2026-12-30,NHL,BOS,EDM,,,FUT
 2026-12-30,NHL,FLA,BUF,,,FUT
 2026-12-30,NHL,LAK,TOR,,,FUT
-2026-12-30,NHL,NYI,WSH,,,FUT
+2026-12-30,NHL,NYI,WSH,,,PRE
 2026-12-30,NHL,VAN,SEA,,,FUT
 2026-12-30,Niemcy,Ingolstadt,Iserlohn,,,NS
 2026-12-30,Norwegia,Lillehammer,Ringerike,,,NS
@@ -292,6 +285,10 @@ date,league,home_team,away_team,home_goals,away_goals,game_state
 2027-01-06,Finlandia 1,Lukko,JYP,,,NS
 2027-01-06,Finlandia 1,TPS Turku,Sport,,,NS
 2027-01-06,Finlandia 1,Tappara,Assat,,,NS
+2027-01-06,NHL,COL,OTT,,,FUT
+2027-01-06,NHL,LAK,WSH,,,FUT
+2027-01-06,NHL,MTL,BOS,,,FUT
+2027-01-06,NHL,SJS,DAL,,,FUT
 2027-01-07,Finlandia 1,Kiekko-Espoo,KalPa,,,NS
 2027-01-07,Norwegia,Frisk Asker,Ringerike,,,NS
 2027-01-07,Norwegia,Lillehammer,Valerenga,,,NS
