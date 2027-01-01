@@ -148,11 +148,6 @@ date,league,home_team,away_team,home_goals,away_goals,game_state
 2026-12-30,Finlandia 1,KooKoo,Jokerit,,,NS
 2026-12-30,Finlandia 1,SaiPa,Lukko,,,NS
 2026-12-30,Finlandia 1,TPS Turku,Hameenlinna,,,NS
-2026-12-30,NHL,BOS,EDM,1,4,OFF
-2026-12-30,NHL,FLA,BUF,4,3,OFF
-2026-12-30,NHL,LAK,TOR,3,2,OFF
-2026-12-30,NHL,NYI,WSH,2,4,OFF
-2026-12-30,NHL,VAN,SEA,3,1,OFF
 2026-12-30,Niemcy,Ingolstadt,Iserlohn,,,NS
 2026-12-30,Norwegia,Lillehammer,Ringerike,,,NS
 2026-12-30,Norwegia,Stavanger,Nidaros,,,NS
@@ -175,14 +170,14 @@ date,league,home_team,away_team,home_goals,away_goals,game_state
 2026-12-30,Szwecja - HockeyEttan Norra,Vallentuna,Sollentuna,,,NS
 2026-12-30,Szwecja - HockeyEttan Norra,Vasby,Arlanda,,,NS
 2026-12-30,Szwecja 2,Leksand,Kalmar,,,NS
-2026-12-31,NHL,CBJ,WSH,,,FUT
-2026-12-31,NHL,CGY,WPG,,,FUT
-2026-12-31,NHL,DAL,NYR,,,FUT
-2026-12-31,NHL,DET,CAR,,,FUT
-2026-12-31,NHL,OTT,PIT,,,FUT
-2026-12-31,NHL,TBL,MTL,,,FUT
-2026-12-31,NHL,UTA,COL,,,FUT
-2026-12-31,NHL,VGK,STL,,,FUT
+2026-12-31,NHL,CBJ,WSH,3,8,OFF
+2026-12-31,NHL,CGY,WPG,5,2,OFF
+2026-12-31,NHL,DAL,NYR,4,5,OFF
+2026-12-31,NHL,DET,CAR,3,5,OFF
+2026-12-31,NHL,OTT,PIT,6,3,OFF
+2026-12-31,NHL,TBL,MTL,1,4,OFF
+2026-12-31,NHL,UTA,COL,2,1,OFF
+2026-12-31,NHL,VGK,STL,2,4,OFF
 2026-12-31,Niemcy,Koeln,Bremerhaven,,,NS
 2027-01-01,Austria,Graz,Salzburg,,,NS
 2027-01-01,NHL,ANA,NJD,,,FUT
@@ -304,6 +299,11 @@ date,league,home_team,away_team,home_goals,away_goals,game_state
 2027-01-08,Finlandia 1,KooKoo,Ilves,,,NS
 2027-01-08,Finlandia 1,Pelicans,Hameenlinna,,,NS
 2027-01-08,Finlandia 1,Tappara,SaiPa,,,NS
+2027-01-08,NHL,ANA,DAL,,,FUT
+2027-01-08,NHL,CBJ,BUF,,,FUT
+2027-01-08,NHL,COL,SEA,,,FUT
+2027-01-08,NHL,SJS,WSH,,,FUT
+2027-01-08,NHL,STL,OTT,,,FUT
 2027-01-09,Norwegia,Narvik,Frisk Asker,,,NS
 2027-01-09,Norwegia,Ringerike,Storhamar,,,NS
 2027-01-09,Norwegia,Stjernen,Nidaros,,,NS
