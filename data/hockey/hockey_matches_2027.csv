@@ -1,0 +1,6 @@
+date,league,home_team,away_team,home_goals,away_goals,game_state
+2027-01-01,NHL,ANA,NJD,3,1,OFF
+2027-01-01,NHL,CHI,BOS,3,2,OFF
+2027-01-01,NHL,NSH,FLA,4,3,OFF
+2027-01-01,NHL,PIT,MIN,2,5,OFF
+2027-01-01,NHL,SJS,PHI,1,2,OFF
